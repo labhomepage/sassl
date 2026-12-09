@@ -4,6 +4,7 @@
 #  실행되는 경우
 #   ① main에 직접 수정(커밋)했을 때            → 바로 배포 (기존과 동일)
 #   ② 논문 자동갱신(on-push / on-schedule) 종료 → 갱신된 논문목록으로 한 번 더 배포
+#      (자동갱신이 새 커밋을 만든 경우만. 변경 없으면 건너뜀)
 #   ③ Actions 탭 → 이 워크플로 → [Run workflow] → 수동 배포
 # =====================================================================
 name: Build and Deploy to GitHub Pages
@@ -37,7 +38,32 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # ②(논문 자동갱신 종료)로 실행됐을 때, 자동갱신이 새 커밋을 만들지 않았으면 배포를 건너뜀
+  #   → 커밋 1개에 배포가 두 번씩 돌다가 서로 겹쳐 실패하는 일을 막음
+  #   (①·③은 항상 배포)
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      go: ${{ steps.check.outputs.go }}
+    steps:
+      - name: Check whether a new commit needs deploying
+        id: check
+        run: |
+          if [ "${{ github.event_name }}" != "workflow_run" ]; then
+            echo "go=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          HEAD_NOW=$(git ls-remote "https://github.com/${{ github.repository }}" refs/heads/main | cut -f1)
+          if [ "$HEAD_NOW" = "${{ github.event.workflow_run.head_sha }}" ]; then
+            echo "논문 목록 변경 없음 → 이미 배포된 커밋이라 건너뜀"
+            echo "go=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "go=true" >> "$GITHUB_OUTPUT"
+          fi
+
   build:
+    needs: check
+    if: needs.check.outputs.go == 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -70,4 +96,15 @@ jobs:
       name: github-pages
     steps:
       - name: Deploy to GitHub Pages
+        id: deploy
+        uses: actions/deploy-pages@v4
+        # 바로 앞 배포가 GitHub 쪽에서 아직 마무리 중이면 실패할 수 있음 → 아래에서 한 번 더 시도
+        continue-on-error: true
+
+      - name: Wait for the previous deployment to finish
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 90
+
+      - name: Deploy to GitHub Pages (retry)
+        if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v4
