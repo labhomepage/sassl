@@ -122,85 +122,185 @@ nav:
   transform: translateX(4px);
 }
 
+/* 버튼 안 사진 개수 */
+.more-photo-btn .photo-n {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 8px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.22);
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
 /* 원본 사진 목록 보관용 — 화면에는 절대 안 보임 (수정 불필요) */
 .photo-source {
   display: none;
 }
 
 /* =====================================================
-   [3] 모달 팝업 창
+   [3] 사진 보기 창 : 큰 사진 1장 + 아래 작은 사진 줄
+       ← → 버튼 / 키보드 / 손가락으로 밀어서 넘김
    ===================================================== */
 .photo-modal {
-  display: none;
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background: rgba(0, 0, 0, 0.65);   /* ← 배경 어둡기 (0~1) */
-  padding: 40px 20px;
-  overflow-y: auto;
-}
-.photo-modal.open {
   display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 14, 20, 0.9);     /* ← 배경 어둡기 (0~1) */
+  padding: 24px;
+}
+.photo-modal[hidden] {
+  display: none;
 }
 
 .photo-modal-inner {
-  position: relative;
-  max-width: 1000px;                 /* ← 팝업 최대 너비 */
-  width: 100%;      
-  margin: auto;
-  max-height: calc(100vh - 80px);     /* ← 추가 : 화면보다 길면 팝업 내부만 스크롤 */
-  overflow-y: auto;                   /* ← 추가 */
-  background: #ffffff;
-  border-radius: 14px;
-  padding: 28px;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
-}
-
-.photo-modal-title {
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: #111;
-  margin: 0 0 18px 0;
-  padding-right: 44px;               /* X 버튼과 겹치지 않게 */
-}
-
-/* 우측 상단 X 버튼 */
-.photo-modal-close {
-  position: sticky; 
-  top: 16px;
-  right: 16px;
-  width: 36px;
-  height: 36px;
-  border: none;
-  border-radius: 50%;
-  background: #f1f3f6;
-  color: #333;
-  font-size: 1.35rem;
-  line-height: 1;
-  cursor: pointer;
-  transition: background 0.2s, color 0.2s;
-  float: right;
-}
-.photo-modal-close:hover {
-  background: #1b5fc1;
-  color: #ffffff;
-}
-
-/* 팝업 안 3열 바둑판 */
-.photo-modal-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);   /* ← 열 개수 변경 지점 */
+  width: 100%;
+  max-width: 1100px;                      /* ← 창 최대 너비 */
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
   gap: 12px;
 }
 
-.photo-modal-grid img,
-.photo-modal-grid video {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  border-radius: 8px;
-  background: #000;
+/* 윗줄 : 제목 · 몇 번째 사진 · 닫기 */
+.photo-modal-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.photo-modal-title {
+  flex: 1;
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #ffffff;
+  text-align: left;
+}
+.photo-modal-count {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.75);
+  white-space: nowrap;
+}
+.photo-modal-close {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.photo-modal-close:hover {
+  background: #1b5fc1;
+}
+
+/* 큰 사진 칸 */
+.photo-stage {
+  position: relative;
+  height: 68vh;                           /* ← 큰 사진 높이 */
+  max-height: 720px;
+  background: #000000;
+  border-radius: 12px;
+  overflow: hidden;
+  touch-action: pan-y;
+  user-select: none;
+}
+.photo-media {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.photo-media img,
+.photo-media video {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;                    /* 사진이 잘리지 않고 전체가 보임 */
   display: block;
+}
+
+/* 좌우 화살표 */
+.photo-nav {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  transform: translateY(-50%);
+  width: 52px;
+  height: 52px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  color: #111111;
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  transition: background 0.2s, color 0.2s;
+}
+.photo-nav:hover {
+  background: #ffffff;
+  color: #1b5fc1;
+}
+.photo-nav.prev { left: 16px; }
+.photo-nav.next { right: 16px; }
+.photo-nav[hidden] { display: none; }
+
+/* 아래 작은 사진 줄 (옆으로 스크롤) */
+.photo-thumbs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px 2px 8px;
+}
+.photo-thumb {
+  position: relative;
+  flex: 0 0 auto;
+  width: 96px;                            /* ← 작은 사진 크기 */
+  height: 72px;
+  padding: 0;
+  border: 3px solid transparent;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #222222;
+  cursor: pointer;
+  opacity: 0.55;
+  transition: opacity 0.15s, border-color 0.15s;
+}
+.photo-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.photo-thumb:hover {
+  opacity: 0.9;
+}
+.photo-thumb.active {
+  border-color: #4f8fff;                  /* ← 지금 보는 사진 테두리 색 */
+  opacity: 1;
+}
+.photo-thumb .play {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 1.3rem;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+}
+
+/* 카드의 대표 사진을 눌러도 사진 보기가 열림 */
+.activity-cover {
+  cursor: zoom-in;
 }
 
 /* =====================================================
@@ -216,14 +316,19 @@ nav:
     flex: none;
   }
   .photo-modal {
-    padding: 20px 12px;
+    padding: 12px;
   }
-  .photo-modal-inner {
-    padding: 20px;
+  .photo-stage {
+    height: 58vh;
   }
-  .photo-modal-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 8px;
+  .photo-nav {
+    width: 42px;
+    height: 42px;
+    font-size: 1.6rem;
+  }
+  .photo-thumb {
+    width: 72px;
+    height: 54px;
   }
 }   /* ← 모바일 대응 끝 : 이 닫는 괄호가 꼭 있어야 함 */
 
@@ -394,455 +499,8 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 });
 </script>
-<div class="activity-list" markdown="0">
-   <!-- ============================================================
-       카드 1 : 2026 가을 건춛ㄱ학회
-       ============================================================ -->
-  <div class="activity-item">
 
-    <div class="activity-row">
-      <img src="https://labhomepage.github.io/sassl/images/2026 건축공학과 학술제_0.jpg" alt="2026 가을 건축학회_2">
-      <div class="activity-text">
-        <span class="activity-year">2026</span>
-        <h3 class="activity-title">2026 건축공학과 학술제 </h3>
-        <p class="activity-date">2026.11.11(수) ~ 2026.11.12(목) </p>
-        <p class="activity-desc">
-          2026 국립한국교통대학교 건축공학과 50주년 기념 학술제가 진행되어 4학년 학부연구생이 발표를 하였습니다.<br>
-         
-        </p>
-      </div>
-    </div>
-
-    <!-- ▼▼▼ 추가 사진 블록 (없으면 아래 두 div 를 통째로 삭제) ▼▼▼ -->
-    <div class="more-photo-wrap">
-      <button class="more-photo-btn" onclick="openPhotos(this)">More photo <span class="arrow">→</span></button>
-    </div>
-
-    <div class="photo-source">
-      <img src="https://labhomepage.github.io/sassl/images/2026 건축공학과 학술제_0.jpg" alt="사진1" loading="lazy">
-      <img src="https://labhomepage.github.io/sassl/images/2026 건축공학과 학술제_1.jpg" alt="사진2" loading="lazy">
-      <img src="https://labhomepage.github.io/sassl/images/2026 건축공학과 학술제_2.jpg" alt="사진3" loading="lazy">
-    </div>
-    <!-- ▲▲▲ 여기까지 삭제 ▲▲▲ -->
-
-  </div>  <!-- ★ 카드 닫는 태그는 반드시 사진블록 다음에 -->
-  
-  <!-- ============================================================
-       카드 1 : 2026 가을 콘크리트학회
-       ============================================================ -->
-  <div class="activity-item">
-
-    <div class="activity-row">
-      <img src="https://labhomepage.github.io/sassl/images/2026 가을 콘크리트학회_4.jpg" alt="2026 가을 콘크리트학회_4">
-      <div class="activity-text">
-        <span class="activity-year">2026</span>
-        <h3 class="activity-title">2026 한국콘크리트학회 가을학술대회 </h3>
-        <p class="activity-date">2026.11.4(수) ~ 2026.11.6(금) </p>
-        <p class="activity-desc">
-          평창 알펜시아리조트에서 개최된 2026년 한국콘크리트학회 가을학술대회에 참석하여 
-          손동희 교수, 정성훈 석사과정이 학술논문 발표를 하였으며 학부연구생이 캡스톤디자인, 우수졸업논문전, 기술경연대회에 참여하였습니다.<br>
-          <strong>발표논문 :</strong> 손동희, 이문석, 최창식, 배백일, 이종 전이학습을 활용한 전단보강근이 없는 강섬유 보강 콘크리트 보의 전단강도 예측<br>
-          <strong>발표논문 :</strong> 정성훈, 손동희, 굵은 순환골재 치환율에 따른 CO2 반응경화 콘크리트의 역학적 특성 평가<br>
-          
-          <!-- 수상 : 금색 배지(award-badge) 안의 글자만 바꾸면 됨 -->
-          <strong>콘크리트기술경연대회 :</strong>
-          <span class="award-badge"><i class="fa-solid fa-trophy"></i>한국콘크리트학회장상</span>
-          금승우, 손현우, 백종우, 윤성수, 조현민, 순환굵은골재를 활용한 철근콘크리트 보의 휨 성능 평가<br>
-          <strong>캡스톤디자인 :</strong>
-          <span class="award-badge"><i class="fa-solid fa-trophy"></i>우수상</span>
-          김주영, 허진영, 이산화탄소 양생에 따른 순환골재 콘크리트의 압축 및 인장거동에 대한 실험적 연구<br>
-          <strong>우수졸업논문전 :</strong>
-          <span class="award-badge"><i class="fa-solid fa-trophy"></i>최우수상</span>
-          정민경, 박채영, 황해원, 유한요소해석을 통한 대체상세를 갖는 철근콘크리트 연결보의 내진성능 평가
-        </p>
-      </div>
-    </div>
-
-    <!-- ▼▼▼ 추가 사진 블록 (없으면 아래 두 div 를 통째로 삭제) ▼▼▼ -->
-    <div class="more-photo-wrap">
-      <button class="more-photo-btn" onclick="openPhotos(this)">More photo <span class="arrow">→</span></button>
-    </div>
-
-    <div class="photo-source">
-      <img src="https://labhomepage.github.io/sassl/images/2026 가을 콘크리트학회_10.jpg" alt="사진1" loading="lazy">
-      <img src="https://labhomepage.github.io/sassl/images/2026 가을 콘크리트학회_1.jpg" alt="사진1" loading="lazy">
-      <img src="https://labhomepage.github.io/sassl/images/2026 가을 콘크리트학회_2.jpg" alt="사진2" loading="lazy">
-      <img src="https://labhomepage.github.io/sassl/images/2026 가을 콘크리트학회_3.jpg" alt="사진3" loading="lazy">
-      <img src="https://labhomepage.github.io/sassl/images/2026 가을 콘크리트학회_4.jpg" alt="사진3" loading="lazy">
-      <img src="https://labhomepage.github.io/sassl/images/2026 가을 콘크리트학회_5.jpg" alt="사진3" loading="lazy">
-      <img src="https://labhomepage.github.io/sassl/images/2026 가을 콘크리트학회_6.jpg" alt="사진3" loading="lazy">
-      <img src="https://labhomepage.github.io/sassl/images/2026 가을 콘크리트학회_7.jpg" alt="사진3" loading="lazy">
-      <img src="https://labhomepage.github.io/sassl/images/2026 가을 콘크리트학회_8.jpg" alt="사진3" loading="lazy">
-      <img src="https://labhomepage.github.io/sassl/images/2026 가을 콘크리트학회_9.jpg" alt="사진3" loading="lazy">
-    </div>
-    <!-- ▲▲▲ 여기까지 삭제 ▲▲▲ -->
-  </div>  <!-- ★ 카드 닫는 태그는 반드시 사진블록 다음에 -->
-  
-  <!-- ============================================================
-       카드 1 : 2026 가을 건춛ㄱ학회
-       ============================================================ -->
-  <div class="activity-item">
-
-    <div class="activity-row">
-      <img src="https://labhomepage.github.io/sassl/images/2026 가을 건축학회_2.jpg" alt="2026 가을 건축학회_2">
-      <div class="activity-text">
-        <span class="activity-year">2026</span>
-        <h3 class="activity-title">2026 대한건축학회 추계학술발표대회</h3>
-        <p class="activity-date">2026.10.19(월) ~ 2026.10.23(금) </p>
-        <p class="activity-desc">
-          대전 컨벤션센터에서 개최된 제15회 아시아건축교류국제심포지엄 및 2026년 대한건축학회 추계학술발표대회에 
-          참석하여 손동희 교수, 정성훈 석사과정 및 학부연구생이 학술논문 발표를 하였습니다.<br>
-          <strong>발표논문 :</strong> 손동희, Data-Efficient Shear Strength Prediction of SFRC Beams without Stirrups Using Transfer Learning from Reinforced Concrete<br>
-          <strong>발표논문 :</strong> 정성훈, 손동희, CO2 탄산화 양생에 따른 순환골재 콘크리트의 일축압축거동 평가<br>
-          <strong>발표논문 :</strong> 김주영, 허진영, 손동희, 탄산화 양생한 순환 굵은골재 콘크리트의 치환율별 역학적 성능평가<br>
-          <strong>발표논문 :</strong> 박채영, 정민경, 황해원, 손동희, 유한요소해석을 통한 대체 상세를 갖는 철근콘크리트 연결보의 내진성능 평가
-        </p>
-      </div>
-    </div>
-
-    <!-- ▼▼▼ 추가 사진 블록 (없으면 아래 두 div 를 통째로 삭제) ▼▼▼ -->
-    <div class="more-photo-wrap">
-      <button class="more-photo-btn" onclick="openPhotos(this)">More photo <span class="arrow">→</span></button>
-    </div>
-
-    <div class="photo-source">
-      <img src="https://labhomepage.github.io/sassl/images/2026 가을 건축학회_1.jpg" alt="사진1" loading="lazy">
-      <img src="https://labhomepage.github.io/sassl/images/2026 가을 건축학회_2.jpg" alt="사진2" loading="lazy">
-      <img src="https://labhomepage.github.io/sassl/images/2026 가을 건축학회_6.jpg" alt="사진3" loading="lazy">
-      <img src="https://labhomepage.github.io/sassl/images/2026 가을 건축학회_7.jpg" alt="사진3" loading="lazy">
-    </div>
-    <!-- ▲▲▲ 여기까지 삭제 ▲▲▲ -->
-
-  </div>  <!-- ★ 카드 닫는 태그는 반드시 사진블록 다음에 -->
-
-  
-  <!-- ============================================================
-       카드 1 : 2026 가을 구조물 진단
-       ============================================================ -->
-  <div class="activity-item">
-
-    <div class="activity-row">
-      <img src="https://labhomepage.github.io/sassl/images/2026 가을 진단학회4.jpg" alt="2026 내진설계경진대회">
-      <div class="activity-text">
-        <span class="activity-year">2026</span>
-        <h3 class="activity-title">2026 가을 한국구조물진단유지관리공학회 학술발표회</h3>
-        <p class="activity-date">2026.09.30(수) ~ 2026.10.02(금) </p>
-        <p class="activity-desc">
-          제주 휘닉스아일랜드에서 개최된 2026 가을 한국구조물진단유지관리공학회 학술발표회에 
-          참석하여 손동희 교수, 정성훈 석사과정이 학술논문 발표를 하였습니다.<br>
-          <strong>발표논문 :</strong> 손동희, 공동주택 수직증축 리모델링을 위한 기존 철근콘크리트 전단벽 보강기술<br>
-          <strong>발표논문 :</strong> 정성훈, 손동희, CO2 반응경화에 따른 굵은 순환골재 콘크리트의 역학적 특성 평가
-        </p>
-      </div>
-    </div>
-
-    <!-- ▼▼▼ 추가 사진 블록 (없으면 아래 두 div 를 통째로 삭제) ▼▼▼ -->
-    <div class="more-photo-wrap">
-      <button class="more-photo-btn" onclick="openPhotos(this)">More photo <span class="arrow">→</span></button>
-    </div>
-
-    <div class="photo-source">
-      <img src="https://labhomepage.github.io/sassl/images/2026 가을 진단학회6.jpg" alt="사진1" loading="lazy">
-      <img src="https://labhomepage.github.io/sassl/images/2026 가을 진단학회7.jpg" alt="사진2" loading="lazy">
-      <img src="https://labhomepage.github.io/sassl/images/2026 가을 진단학회9.jpg" alt="사진3" loading="lazy">
-    </div>
-    <!-- ▲▲▲ 여기까지 삭제 ▲▲▲ -->
-
-  </div>  <!-- ★ 카드 닫는 태그는 반드시 사진블록 다음에 -->
-
-  
-  <!-- ============================================================
-       카드 1 : 2026 내진설계경진대회
-       ============================================================ -->
-  <div class="activity-item">
-
-    <div class="activity-row">
-      <img src="https://labhomepage.github.io/sassl/images/2026 내진설계경진대회 8.jpg" alt="2026 내진설계경진대회">
-      <div class="activity-text">
-        <span class="activity-year">2026</span>
-        <h3 class="activity-title">2026 구조물 내진설계 경진대회 참가 및 입상</h3>
-        <p class="activity-date">2026.07.24(금)</p>
-        <p class="activity-desc">
-          부산대학교 지진방재연구센터에서 진행된 2026 구조물 내진설계 경진대회에 참가하였으며
-          신지수(팀장), 김호수, 전희경, 임효성 학생이 장려상을 수상하였습니다.
-        </p>
-      </div>
-    </div>
-
-    <!-- ▼▼▼ 추가 사진 블록 (없으면 아래 두 div 를 통째로 삭제) ▼▼▼ -->
-    <div class="more-photo-wrap">
-      <button class="more-photo-btn" onclick="openPhotos(this)">More photo <span class="arrow">→</span></button>
-    </div>
-
-    <div class="photo-source">
-      <img src="https://labhomepage.github.io/sassl/images/2026 내진설계경진대회 7.jpg" alt="사진1" loading="lazy">
-      <img src="https://labhomepage.github.io/sassl/images/2026 내진설계경진대회 1.jpg" alt="사진2" loading="lazy">
-      <img src="https://labhomepage.github.io/sassl/images/2026 내진설계경진대회 2.jpg" alt="사진3" loading="lazy">
-    </div>
-    <!-- ▲▲▲ 여기까지 삭제 ▲▲▲ -->
-
-  </div>  <!-- ★ 카드 닫는 태그는 반드시 사진블록 다음에 -->
-
-  <!-- ============================================================
-       카드 1 : 2026 국토교통기술대전 코엑스
-       ============================================================ -->
-  <div class="activity-item">
-
-   <div class="activity-row">
-      <img src="https://labhomepage.github.io/sassl/images/코엑스 국토교통기술대전.jpg" alt="코엑스 국토교통기술대전">
-      <div class="activity-text">
-        <span class="activity-year">2026</span>
-        <h3 class="activity-title">2026 국토교통기술대전</h3>
-        <p class="activity-date">2026.06.25(목)</p>
-        <p class="activity-desc">
-          4학년 학부생들과 함께 2026 국토교통기술대전에 참여하여 최신 연구 및 기술 동향에 대한 지식을 습득하였습니다.
-        </p>
-      </div>
-    </div>
- </div>
-
-  <!-- ============================================================
-       카드 1 : 2026년 한국콘크리트학회 봄 학술대회
-       ============================================================ -->
-  <div class="activity-item">
-
-   <div class="activity-row">
-      <img src="https://labhomepage.github.io/sassl/images/2026 봄 콘학.jpg" alt="2026 봄 콘학">
-      <div class="activity-text">
-        <span class="activity-year">2026</span>
-        <h3 class="activity-title">2026년 한국콘크리트학회 봄 학술대회</h3>
-        <p class="activity-date">2026.05.06(수) ~ 2026.05.08(금)</p>
-        <p class="activity-desc">
-          연구실 인원들과 함께 2026년 콘크리트학회 봄 학술대회에 참석하였으며,
-          손동희 교수가 학술교류 활동 및 세션 좌장을 하였습니다.
-        </p>
-      </div>
-    </div>
-
-    <!-- ▼▼▼ 추가 사진 블록 (없으면 아래 두 div 를 통째로 삭제) ▼▼▼ -->
-   <div class="more-photo-wrap">
-      <button class="more-photo-btn" onclick="openPhotos(this)">More photo <span class="arrow">→</span></button>
-    </div>
-
-   <div class="photo-source">
-      <img src="https://labhomepage.github.io/sassl/images/2026 봄 콘학.jpg" alt="사진1" loading="lazy">
-      <img src="https://labhomepage.github.io/sassl/images/2026 봄 콘학 1.jpg" alt="사진1" loading="lazy">
-      <img src="https://labhomepage.github.io/sassl/images/2026 봄 콘학 2.jpg" alt="사진2" loading="lazy">
-  </div>
-    <!-- ▲▲▲ 여기까지 삭제 ▲▲▲ -->
-
-  </div>
-
-  <!-- ============================================================
-       카드 2 : 2026년 한국구조물진단유지관리공학회 봄 학술대회
-       ============================================================ -->
-  <div class="activity-item">
-
-   <div class="activity-row">
-      <img src="https://labhomepage.github.io/sassl/images/2026 봄 진단학회.jpg" alt="2026 봄 진단학회">
-      <div class="activity-text">
-        <span class="activity-year">2026</span>
-        <h3 class="activity-title">2026년 한국구조물진단유지관리공학회 봄 학술대회</h3>
-        <p class="activity-date">2026.04.08(수) ~ 2026.04.10(금)</p>
-        <p class="activity-desc">
-          2026년 한국구조물진단유지관리공학회 봄 학술대회 및 30주년 행사에 참석하였습니다.
-        </p>
-      </div>
-    </div>
-
-    <!-- ▼▼▼ 추가 사진 블록 (없으면 삭제) ▼▼▼ -->
-    <div class="more-photo-wrap">
-      <button class="more-photo-btn" onclick="openPhotos(this)">More photo <span class="arrow">→</span></button>
-    </div>
-
-    <div class="photo-source">
-      <img src="https://labhomepage.github.io/sassl/images/2026 봄 진단학회.jpg" alt="사진1" loading="lazy">
-      <img src="https://labhomepage.github.io/sassl/images/2026 봄 진단학회 1.jpg" alt="사진1" loading="lazy">
-      <img src="https://labhomepage.github.io/sassl/images/2026 봄 진단학회 2.jpg" alt="사진2" loading="lazy">
-      <img src="https://labhomepage.github.io/sassl/images/2026 봄 진단학회 3.jpg" alt="사진3" loading="lazy">
-    </div>
-    <!-- ▲▲▲ 여기까지 ▲▲▲ -->
-
-  </div>
-
-  <!-- ============================================================
-       카드 3 : 2025년 한국콘크리트학회 가을 학술대회
-       ============================================================ -->
-  <div class="activity-item">
-
-    <div class="activity-row">
-      <img src="https://labhomepage.github.io/sassl/images/gallery2.png" alt="2025년 가을 학술대회">
-      <div class="activity-text">
-        <span class="activity-year">2025</span>
-        <h3 class="activity-title">2025년 한국콘크리트학회 가을 학술대회</h3>
-        <p class="activity-date">2025.11.05(수) ~ 2025.11.07(금)</p>
-        <p class="activity-desc">
-          2025년 콘크리트학회 가을 학술대회에 참석하여 손동희 교수가 학술논문 발표를 하였습니다.<br>
-         <strong>발표논문 :</strong> 데이터 필터링에 기반한 강섬유 보강 콘크리트 보의 크기효과 저감에 대한 통계적 분석
-        </p>
-      </div>
-    </div>
-
-    <!-- ▼▼▼ 추가 사진 블록 (없으면 삭제) ▼▼▼ -->
-    <div class="more-photo-wrap">
-      <button class="more-photo-btn" onclick="openPhotos(this)">More photo <span class="arrow">→</span></button>
-    </div>
-
-    <div class="photo-source">
-      <img src="https://labhomepage.github.io/sassl/images/gallery2.png" alt="사진1" loading="lazy">
-      <img src="https://labhomepage.github.io/sassl/images/2025 가을 콘학 1.jpg" alt="사진2" loading="lazy">
-      <img src="https://labhomepage.github.io/sassl/images/2025 가을 콘학 2.jpg" alt="사진3" loading="lazy">
-    </div>
-    <!-- ▲▲▲ 여기까지 ▲▲▲ -->
-
-  </div>
-
-  <!-- ============================================================
-       카드 4 : KNUT RISE Capstone X-Road 2025
-       ============================================================ -->
-  <div class="activity-item">
-
-    <div class="activity-row">
-      <img src="https://labhomepage.github.io/sassl/images/gallery3.png" alt="교내 캡스톤디자인 경진대회">
-      <div class="activity-text">
-        <span class="activity-year">2025</span>
-        <h3 class="activity-title">「KNUT RISE Capstone X-Road 2025」참가</h3>
-        <p class="activity-date">2025.11.20(금)</p>
-        <p class="activity-desc">
-          교내 캡스톤 디자인 경진대회 「KNUT RISE Capstone X-Road 2025」에서
-          박성진(팀장), 박성훈, 윤성수, 금승우, 백종우 학생이 우수상을 수상하였습니다.
-        </p>
-      </div>
-    </div>
-
-    <!-- ▼▼▼ 추가 사진 블록 (없으면 삭제) ▼▼▼ -->
-    <div class="more-photo-wrap">
-      <button class="more-photo-btn" onclick="openPhotos(this)">More photo <span class="arrow">→</span></button>
-    </div>
-
-    <div class="photo-source">
-      <img src="https://labhomepage.github.io/sassl/images/gallery3.png" alt="사진1" loading="lazy">
-      <img src="https://labhomepage.github.io/sassl/images/KNUT RISE_1.jpg" alt="사진2" loading="lazy">
-      <img src="https://labhomepage.github.io/sassl/images/KNUT RISE_2.jpg" alt="사진3" loading="lazy">
-      <img src="https://labhomepage.github.io/sassl/images/KNUT RISE_3.jpg" alt="사진3" loading="lazy">
-      <img src="https://labhomepage.github.io/sassl/images/KNUT RISE_4.jpg" alt="사진3" loading="lazy">
-    </div>
-    <!-- ▲▲▲ 여기까지 ▲▲▲ -->
-
-  </div>
-
-  <!-- ============================================================
-       카드 5 : 2025 구조물 내진설계 경진대회
-       ============================================================ -->
-  <div class="activity-item">
-
-    <div class="activity-row">
-      <img src="https://labhomepage.github.io/sassl/images/gallery4.png" alt="구조물 내진설계경진대회">
-      <div class="activity-text">
-        <span class="activity-year">2025</span>
-        <h3 class="activity-title">2025 구조물 내진설계 경진대회 참가</h3>
-        <p class="activity-date">2025.07.25(금)</p>
-        <p class="activity-desc">
-          부산에서 개최된 2025 구조물 내진설계 경진대회에서
-          정성훈(팀장), 천우진, 김연우, 정원철 학생이 아이디어 우수상을 수상하였습니다.
-        </p>
-      </div>
-    </div>
-
-    <!-- ▼▼▼ 추가 사진 블록 (없으면 삭제) ▼▼▼ -->
-    <div class="more-photo-wrap">
-      <button class="more-photo-btn" onclick="openPhotos(this)">More photo <span class="arrow">→</span></button>
-    </div>
-
-    <div class="photo-source">
-      <img src="https://labhomepage.github.io/sassl/images/gallery4.png" alt="사진2" loading="lazy">
-      <img src="https://labhomepage.github.io/sassl/images/2025 내진설계경진대회_1.png" alt="사진1" loading="lazy">
-      <img src="https://labhomepage.github.io/sassl/images/2025 내진설계경진대회_2.png" alt="사진2" loading="lazy">
-      <img src="https://labhomepage.github.io/sassl/images/2026 내진설계경진대회 3.jpg" alt="사진1" loading="lazy">
-      <img src="https://labhomepage.github.io/sassl/images/2026 내진설계경진대회 4.jpg" alt="사진2" loading="lazy">
-      <img src="https://labhomepage.github.io/sassl/images/2026 내진설계경진대회 5.jpg" alt="사진3" loading="lazy">
-      <img src="https://labhomepage.github.io/sassl/images/2026 내진설계경진대회 6.jpg" alt="사진3" loading="lazy">
-
-      <video src="https://labhomepage.github.io/sassl/images/2025 내진설계경진대회.mp4"
-           poster="https://labhomepage.github.io/sassl/images/2025 내진설계경진대회 3.png"
-           controls preload="metadata" muted playsinline></video>
-    </div>
-    <!-- ▲▲▲ 여기까지 ▲▲▲ -->
-
-  </div>
-
-  <!-- ============================================================
-       카드 6 : 2025년 한국콘크리트학회 봄 학술대회
-       ============================================================ -->
-  <div class="activity-item">
-
-    <div class="activity-row">
-      <img src="https://labhomepage.github.io/sassl/images/gallery1.png" alt="2025년 봄 학술대회">
-      <div class="activity-text">
-        <span class="activity-year">2025</span>
-        <h3 class="activity-title">2025년 한국콘크리트학회 봄 학술대회</h3>
-        <p class="activity-date">2025.05.07(수) ~ 2025.05.09(금)</p>
-        <p class="activity-desc">
-          2025년 콘크리트학회 봄 학술대회에 참석하여 손동희 교수가 콘크리트연구회 특별세션 발표를 하였습니다.<br>
-          <strong>발표논문 :</strong> 수직분할공법을 적용한 기존 철근콘크리트 벽식구조의 하중 재분배 효과
-        </p>
-      </div>
-    </div>
-
-    <!-- ▼▼▼ 추가 사진 블록 (없으면 삭제) ▼▼▼ -->
-    <div class="more-photo-wrap">
-      <button class="more-photo-btn" onclick="openPhotos(this)">More photo <span class="arrow">→</span></button>
-    </div>
-
-    <div class="photo-source">
-      <img src="https://labhomepage.github.io/sassl/images/gallery1.png" alt="사진1" loading="lazy">
-      <img src="https://labhomepage.github.io/sassl/images/2025 봄 콘학 1.jpg" alt="사진2" loading="lazy">
-      <img src="https://labhomepage.github.io/sassl/images/2025 봄 콘학 2.jpg" alt="사진3" loading="lazy">
-    </div>
-    <!-- ▲▲▲ 여기까지 ▲▲▲ -->
-
-  </div>
-
-</div>
-
-<!-- ================================================================
-     모달 팝업 (페이지에 딱 하나만 존재 / 카드 추가해도 수정 불필요)
-     ================================================================ -->
-<div class="photo-modal" id="photoModal" onclick="modalBackdrop(event)" markdown="0">
-  <div class="photo-modal-inner">
-    <button class="photo-modal-close" onclick="closePhotos()" aria-label="닫기">&times;</button>
-    <h4 class="photo-modal-title" id="photoModalTitle"></h4>
-    <div class="photo-modal-grid" id="photoModalGrid"></div>
-  </div>
-</div>
-
-<script>
-/* More photo 버튼 클릭 → 해당 카드의 .photo-source 내용을 팝업으로 복사 */
-function openPhotos(btn) {
-  var item   = btn.closest('.activity-item');
-  var title  = item.querySelector('.activity-title').textContent;
-  var source = item.querySelector('.photo-source');
-
-  document.getElementById('photoModalTitle').textContent = title;
-  document.getElementById('photoModalGrid').innerHTML = source.innerHTML;
-  document.getElementById('photoModal').classList.add('open');
-  document.body.style.overflow = 'hidden';   /* 뒤 배경 스크롤 잠금 */
-}
-
-/* 팝업 닫기 (X 버튼 / ESC / 바깥 클릭) */
-function closePhotos() {
-  document.getElementById('photoModal').classList.remove('open');
-  document.getElementById('photoModalGrid').innerHTML = '';   /* 영상 정지 겸 초기화 */
-  document.body.style.overflow = '';
-}
-
-/* 어두운 바깥 영역 클릭 시에만 닫기 */
-function modalBackdrop(e) {
-  if (e.target.id === 'photoModal') closePhotos();
-}
-
-/* ESC 키로 닫기 */
-document.addEventListener('keydown', function (e) {
-  if (e.key === 'Escape') closePhotos();
-});
-</script>
+<!-- 활동 카드 목록 + 사진 보기 창
+     - 내용(제목·날짜·설명·사진)은 _data/activity.json → 관리자 페이지(/sassl/admin/)에서 편집
+     - 카드 모양(틀)은 _includes/activity-list.html, 색·크기는 위 <style> 에서 수정 -->
+{% include activity-list.html %}

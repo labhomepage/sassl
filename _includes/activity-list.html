@@ -1,0 +1,229 @@
+{%- comment -%}
+  Activity 카드 목록 + 사진 보기 창
+  - 내용은 _data/activity.json 에 있음 → 관리자 페이지(/sassl/admin/)에서 편집
+  - 모양(색·크기)은 gallery/index.md 의 <style> 에서 수정
+  - 작은 사진 줄은 images/thumbs/ 의 미리보기 파일을 씀 (없으면 원본으로 대신 표시)
+{%- endcomment -%}
+{%- capture base %}{{ site.url }}{{ site.baseurl }}/{% endcapture -%}
+<div class="activity-list" markdown="0">
+{%- for item in site.data.activity.items %}
+{%- unless item.hidden %}
+{%- assign nmedia = item.photos.size | plus: item.videos.size %}
+  <div class="activity-item">
+    <div class="activity-row">
+      {%- if item.cover and item.cover != "" %}
+      {%- assign src = item.cover %}{% unless src contains '://' %}{% assign src = base | append: src %}{% endunless %}
+      <img src="{{ src }}" alt="{{ item.title | escape }}"{% if nmedia > 0 %} class="activity-cover" title="사진 크게 보기"{% endif %}>
+      {%- endif %}
+      <div class="activity-text">
+        <span class="activity-year">{{ item.year }}</span>
+        <h3 class="activity-title">{{ item.title }}</h3>
+        <p class="activity-date">{{ item.date }}</p>
+        <p class="activity-desc">
+          {{ item.desc }}
+        </p>
+      </div>
+    </div>
+    {%- if nmedia > 0 %}
+    <div class="more-photo-wrap">
+      <button class="more-photo-btn" type="button">More photo <span class="photo-n">{{ nmedia }}</span> <span class="arrow">→</span></button>
+    </div>
+    <div class="photo-source">
+      {%- for p in item.photos %}
+      {%- assign src = p %}{% unless src contains '://' %}{% assign src = base | append: src %}{% endunless %}
+      <img src="{{ src }}" alt="{{ item.title | escape }} 사진 {{ forloop.index }}" loading="lazy">
+      {%- endfor %}
+      {%- for v in item.videos %}
+      {%- assign src = v.src %}{% unless src contains '://' %}{% assign src = base | append: src %}{% endunless %}
+      {%- assign poster = v.poster %}{% if poster and poster != "" %}{% unless poster contains '://' %}{% assign poster = base | append: poster %}{% endunless %}{% endif %}
+      <video src="{{ src }}"{% if poster and poster != "" %} poster="{{ poster }}"{% endif %} controls preload="metadata" muted playsinline></video>
+      {%- endfor %}
+    </div>
+    {%- endif %}
+  </div>
+{%- endunless %}
+{%- endfor %}
+</div>
+
+<!-- 사진 보기 창 (페이지에 하나만 있음) -->
+<div class="photo-modal" id="photoModal" hidden markdown="0">
+  <div class="photo-modal-inner" role="dialog" aria-modal="true" aria-labelledby="photoModalTitle">
+    <div class="photo-modal-head">
+      <h4 class="photo-modal-title" id="photoModalTitle"></h4>
+      <span class="photo-modal-count" id="photoModalCount"></span>
+      <button class="photo-modal-close" id="photoModalClose" type="button" aria-label="닫기">&times;</button>
+    </div>
+    <div class="photo-stage" id="photoStage">
+      <button class="photo-nav prev" id="photoPrev" type="button" aria-label="이전 사진">&#8249;</button>
+      <div class="photo-media" id="photoMedia"></div>
+      <button class="photo-nav next" id="photoNext" type="button" aria-label="다음 사진">&#8250;</button>
+    </div>
+    <div class="photo-thumbs" id="photoThumbs" role="tablist" aria-label="사진 목록"></div>
+  </div>
+</div>
+
+<script>
+/* 사진 보기: More photo 버튼이나 대표 사진을 누르면 열림
+   ← → 키, 화살표 버튼, 아래 작은 사진, 손가락 밀기로 넘김 / Esc·바깥 클릭·× 로 닫기
+   (주의: 이 파일은 .md 가 아니라서 세로막대 문자 문제는 없지만, 습관대로 쓰지 않음) */
+(function () {
+  var modal = document.getElementById('photoModal');
+  if (!modal) return;
+  var titleEl = document.getElementById('photoModalTitle');
+  var countEl = document.getElementById('photoModalCount');
+  var mediaEl = document.getElementById('photoMedia');
+  var thumbsEl = document.getElementById('photoThumbs');
+  var prevBtn = document.getElementById('photoPrev');
+  var nextBtn = document.getElementById('photoNext');
+  var closeBtn = document.getElementById('photoModalClose');
+  var stage = document.getElementById('photoStage');
+  var list = [];
+  var cur = 0;
+  var lastFocus = null;
+
+  /* 원본 경로 → 미리보기 경로 (images/xxx.jpg → images/thumbs/xxx.jpg) */
+  function thumbOf(src) {
+    return src.replace(/\/images\/(.+)\.[A-Za-z0-9]+$/, '/images/thumbs/$1.jpg');
+  }
+
+  function collect(item) {
+    var out = [];
+    var box = item.querySelector('.photo-source');
+    if (!box) return out;
+    var nodes = box.querySelectorAll('img, video');
+    for (var i = 0; i < nodes.length; i++) {
+      var n = nodes[i];
+      if (n.tagName === 'VIDEO') {
+        out.push({ video: true, src: n.getAttribute('src'), poster: n.getAttribute('poster') });
+      } else {
+        out.push({ video: false, src: n.getAttribute('src'), alt: n.getAttribute('alt') });
+      }
+    }
+    return out;
+  }
+
+  function buildThumbs() {
+    thumbsEl.innerHTML = '';
+    list.forEach(function (m, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'photo-thumb';
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-label', (i + 1) + '번째 ' + (m.video ? '영상' : '사진'));
+      var pic = m.video ? m.poster : m.src;
+      if (pic) {
+        var im = document.createElement('img');
+        im.loading = 'lazy';
+        im.alt = '';
+        im.src = thumbOf(pic);
+        /* 미리보기 파일이 없으면 원본으로, 원본도 없으면 빈 칸(영상은 ▶만) */
+        im.onerror = function () {
+          if (im.getAttribute('data-fallback')) { im.remove(); return; }
+          im.setAttribute('data-fallback', '1');
+          im.src = pic;
+        };
+        b.appendChild(im);
+      }
+      if (m.video) {
+        var play = document.createElement('span');
+        play.className = 'play';
+        play.textContent = '▶';
+        b.appendChild(play);
+      }
+      b.addEventListener('click', function () { show(i); });
+      thumbsEl.appendChild(b);
+    });
+  }
+
+  function show(i) {
+    var n = list.length;
+    cur = (i + n) % n;
+    var m = list[cur];
+    mediaEl.innerHTML = '';
+    var el;
+    if (m.video) {
+      el = document.createElement('video');
+      el.src = m.src;
+      if (m.poster) el.poster = m.poster;
+      el.controls = true;
+      el.playsInline = true;
+      el.preload = 'metadata';
+    } else {
+      el = document.createElement('img');
+      el.src = m.src;
+      el.alt = m.alt ? m.alt : '';
+      el.decoding = 'async';
+      el.draggable = false;
+    }
+    mediaEl.appendChild(el);
+    countEl.textContent = (cur + 1) + ' / ' + n;
+    var bs = thumbsEl.children;
+    for (var k = 0; k < bs.length; k++) {
+      bs[k].classList.toggle('active', k === cur);
+      bs[k].setAttribute('aria-selected', k === cur ? 'true' : 'false');
+    }
+    if (bs[cur]) bs[cur].scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+    var nx = list[(cur + 1) % n];
+    if (n > 1 && !nx.video) { var pre = new Image(); pre.src = nx.src; }
+  }
+
+  function open(item, start) {
+    list = collect(item);
+    if (!list.length) return;
+    var t = item.querySelector('.activity-title');
+    titleEl.textContent = t ? t.textContent : '';
+    prevBtn.hidden = list.length < 2;
+    nextBtn.hidden = list.length < 2;
+    buildThumbs();
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    show(start);
+    closeBtn.focus();
+  }
+
+  function close() {
+    if (modal.hidden) return;
+    modal.hidden = true;
+    mediaEl.innerHTML = '';
+    thumbsEl.innerHTML = '';
+    document.body.style.overflow = '';
+    if (lastFocus) lastFocus.focus();
+  }
+
+  document.addEventListener('click', function (e) {
+    var trigger = e.target.closest('.more-photo-btn, .activity-cover');
+    if (!trigger) return;
+    var item = trigger.closest('.activity-item');
+    if (item) open(item, 0);
+  });
+  prevBtn.addEventListener('click', function () { show(cur - 1); });
+  nextBtn.addEventListener('click', function () { show(cur + 1); });
+  closeBtn.addEventListener('click', close);
+  modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
+  document.addEventListener('keydown', function (e) {
+    if (modal.hidden) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowLeft') show(cur - 1);
+    else if (e.key === 'ArrowRight') show(cur + 1);
+  });
+
+  /* 손가락(또는 마우스)으로 옆으로 밀어서 넘기기 */
+  var sx = null;
+  var sy = 0;
+  stage.addEventListener('pointerdown', function (e) {
+    if (e.target.closest('.photo-nav')) return;
+    sx = e.clientX;
+    sy = e.clientY;
+  });
+  stage.addEventListener('pointerup', function (e) {
+    if (sx === null) return;
+    var dx = e.clientX - sx;
+    var dy = e.clientY - sy;
+    sx = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) && list.length > 1) show(dx < 0 ? cur + 1 : cur - 1);
+  });
+  stage.addEventListener('pointercancel', function () { sx = null; });
+  stage.addEventListener('dragstart', function (e) { e.preventDefault(); });
+})();
+</script>

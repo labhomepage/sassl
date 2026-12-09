@@ -1,0 +1,201 @@
+{
+  "about": "Activity 페이지 카드 목록입니다. 관리자 페이지(labhomepage.github.io/sassl/admin/)에서 편집하세요. 위에 있을수록 먼저 보이고, photos(사진)·videos(영상)는 'More photo' 사진 보기에 순서대로 나옵니다.",
+  "items": [
+    {
+      "year": "2026",
+      "title": "2026 건축공학과 학술제",
+      "date": "2026.11.11(수) ~ 2026.11.12(목)",
+      "cover": "images/2026 건축공학과 학술제_0.jpg",
+      "desc": "2026 국립한국교통대학교 건축공학과 50주년 기념 학술제가 진행되어 4학년 학부연구생이 발표를 하였습니다.",
+      "photos": [
+        "images/2026 건축공학과 학술제_0.jpg",
+        "images/2026 건축공학과 학술제_1.jpg",
+        "images/2026 건축공학과 학술제_2.jpg"
+      ],
+      "videos": [],
+      "note": "",
+      "hidden": false
+    },
+    {
+      "year": "2026",
+      "title": "2026 한국콘크리트학회 가을학술대회",
+      "date": "2026.11.4(수) ~ 2026.11.6(금)",
+      "cover": "images/2026 가을 콘크리트학회_4.jpg",
+      "desc": "평창 알펜시아리조트에서 개최된 2026년 한국콘크리트학회 가을학술대회에 참석하여 손동희 교수, 정성훈 석사과정이 학술논문 발표를 하였으며 학부연구생이 캡스톤디자인, 우수졸업논문전, 기술경연대회에 참여하였습니다.<br><strong>발표논문 :</strong> 손동희, 이문석, 최창식, 배백일, 이종 전이학습을 활용한 전단보강근이 없는 강섬유 보강 콘크리트 보의 전단강도 예측<br><strong>발표논문 :</strong> 정성훈, 손동희, 굵은 순환골재 치환율에 따른 CO2 반응경화 콘크리트의 역학적 특성 평가<br><strong>콘크리트기술경연대회 :</strong> <span class=\"award-badge\"><i class=\"fa-solid fa-trophy\"></i>한국콘크리트학회장상</span> 금승우, 손현우, 백종우, 윤성수, 조현민, 순환굵은골재를 활용한 철근콘크리트 보의 휨 성능 평가<br><strong>캡스톤디자인 :</strong> <span class=\"award-badge\"><i class=\"fa-solid fa-trophy\"></i>우수상</span> 김주영, 허진영, 이산화탄소 양생에 따른 순환골재 콘크리트의 압축 및 인장거동에 대한 실험적 연구<br><strong>우수졸업논문전 :</strong> <span class=\"award-badge\"><i class=\"fa-solid fa-trophy\"></i>최우수상</span> 정민경, 박채영, 황해원, 유한요소해석을 통한 대체상세를 갖는 철근콘크리트 연결보의 내진성능 평가",
+      "photos": [
+        "images/2026 가을 콘크리트학회_10.jpg",
+        "images/2026 가을 콘크리트학회_1.jpg",
+        "images/2026 가을 콘크리트학회_2.jpg",
+        "images/2026 가을 콘크리트학회_3.jpg",
+        "images/2026 가을 콘크리트학회_4.jpg",
+        "images/2026 가을 콘크리트학회_5.jpg",
+        "images/2026 가을 콘크리트학회_6.jpg",
+        "images/2026 가을 콘크리트학회_7.jpg",
+        "images/2026 가을 콘크리트학회_8.jpg",
+        "images/2026 가을 콘크리트학회_9.jpg"
+      ],
+      "videos": [],
+      "note": "",
+      "hidden": false
+    },
+    {
+      "year": "2026",
+      "title": "2026 대한건축학회 추계학술발표대회",
+      "date": "2026.10.19(월) ~ 2026.10.23(금)",
+      "cover": "images/2026 가을 건축학회_2.jpg",
+      "desc": "대전 컨벤션센터에서 개최된 제15회 아시아건축교류국제심포지엄 및 2026년 대한건축학회 추계학술발표대회에 참석하여 손동희 교수, 정성훈 석사과정 및 학부연구생이 학술논문 발표를 하였습니다.<br><strong>발표논문 :</strong> 손동희, Data-Efficient Shear Strength Prediction of SFRC Beams without Stirrups Using Transfer Learning from Reinforced Concrete<br><strong>발표논문 :</strong> 정성훈, 손동희, CO2 탄산화 양생에 따른 순환골재 콘크리트의 일축압축거동 평가<br><strong>발표논문 :</strong> 김주영, 허진영, 손동희, 탄산화 양생한 순환 굵은골재 콘크리트의 치환율별 역학적 성능평가<br><strong>발표논문 :</strong> 박채영, 정민경, 황해원, 손동희, 유한요소해석을 통한 대체 상세를 갖는 철근콘크리트 연결보의 내진성능 평가",
+      "photos": [
+        "images/2026 가을 건축학회_1.jpg",
+        "images/2026 가을 건축학회_2.jpg",
+        "images/2026 가을 건축학회_6.jpg",
+        "images/2026 가을 건축학회_7.jpg"
+      ],
+      "videos": [],
+      "note": "",
+      "hidden": false
+    },
+    {
+      "year": "2026",
+      "title": "2026 가을 한국구조물진단유지관리공학회 학술발표회",
+      "date": "2026.09.30(수) ~ 2026.10.02(금)",
+      "cover": "images/2026 가을 진단학회4.jpg",
+      "desc": "제주 휘닉스아일랜드에서 개최된 2026 가을 한국구조물진단유지관리공학회 학술발표회에 참석하여 손동희 교수, 정성훈 석사과정이 학술논문 발표를 하였습니다.<br><strong>발표논문 :</strong> 손동희, 공동주택 수직증축 리모델링을 위한 기존 철근콘크리트 전단벽 보강기술<br><strong>발표논문 :</strong> 정성훈, 손동희, CO2 반응경화에 따른 굵은 순환골재 콘크리트의 역학적 특성 평가",
+      "photos": [
+        "images/2026 가을 진단학회6.jpg",
+        "images/2026 가을 진단학회7.jpg",
+        "images/2026 가을 진단학회9.jpg"
+      ],
+      "videos": [],
+      "note": "",
+      "hidden": false
+    },
+    {
+      "year": "2026",
+      "title": "2026 구조물 내진설계 경진대회 참가 및 입상",
+      "date": "2026.07.24(금)",
+      "cover": "images/2026 내진설계경진대회 8.jpg",
+      "desc": "부산대학교 지진방재연구센터에서 진행된 2026 구조물 내진설계 경진대회에 참가하였으며 신지수(팀장), 김호수, 전희경, 임효성 학생이 장려상을 수상하였습니다.",
+      "photos": [
+        "images/2026 내진설계경진대회 7.jpg",
+        "images/2026 내진설계경진대회 1.jpg",
+        "images/2026 내진설계경진대회 2.jpg"
+      ],
+      "videos": [],
+      "note": "",
+      "hidden": false
+    },
+    {
+      "year": "2026",
+      "title": "2026 국토교통기술대전",
+      "date": "2026.06.25(목)",
+      "cover": "images/코엑스 국토교통기술대전.jpg",
+      "desc": "4학년 학부생들과 함께 2026 국토교통기술대전에 참여하여 최신 연구 및 기술 동향에 대한 지식을 습득하였습니다.",
+      "photos": [],
+      "videos": [],
+      "note": "",
+      "hidden": false
+    },
+    {
+      "year": "2026",
+      "title": "2026년 한국콘크리트학회 봄 학술대회",
+      "date": "2026.05.06(수) ~ 2026.05.08(금)",
+      "cover": "images/2026 봄 콘학.jpg",
+      "desc": "연구실 인원들과 함께 2026년 콘크리트학회 봄 학술대회에 참석하였으며, 손동희 교수가 학술교류 활동 및 세션 좌장을 하였습니다.",
+      "photos": [
+        "images/2026 봄 콘학.jpg",
+        "images/2026 봄 콘학 1.jpg",
+        "images/2026 봄 콘학 2.jpg"
+      ],
+      "videos": [],
+      "note": "",
+      "hidden": false
+    },
+    {
+      "year": "2026",
+      "title": "2026년 한국구조물진단유지관리공학회 봄 학술대회",
+      "date": "2026.04.08(수) ~ 2026.04.10(금)",
+      "cover": "images/2026 봄 진단학회.jpg",
+      "desc": "2026년 한국구조물진단유지관리공학회 봄 학술대회 및 30주년 행사에 참석하였습니다.",
+      "photos": [
+        "images/2026 봄 진단학회.jpg",
+        "images/2026 봄 진단학회 1.jpg",
+        "images/2026 봄 진단학회 2.jpg",
+        "images/2026 봄 진단학회 3.jpg"
+      ],
+      "videos": [],
+      "note": "",
+      "hidden": false
+    },
+    {
+      "year": "2025",
+      "title": "2025년 한국콘크리트학회 가을 학술대회",
+      "date": "2025.11.05(수) ~ 2025.11.07(금)",
+      "cover": "images/gallery2.png",
+      "desc": "2025년 콘크리트학회 가을 학술대회에 참석하여 손동희 교수가 학술논문 발표를 하였습니다.<br><strong>발표논문 :</strong> 데이터 필터링에 기반한 강섬유 보강 콘크리트 보의 크기효과 저감에 대한 통계적 분석",
+      "photos": [
+        "images/gallery2.png",
+        "images/2025 가을 콘학 1.jpg",
+        "images/2025 가을 콘학 2.jpg"
+      ],
+      "videos": [],
+      "note": "",
+      "hidden": false
+    },
+    {
+      "year": "2025",
+      "title": "「KNUT RISE Capstone X-Road 2025」참가",
+      "date": "2025.11.20(금)",
+      "cover": "images/gallery3.png",
+      "desc": "교내 캡스톤 디자인 경진대회 「KNUT RISE Capstone X-Road 2025」에서 박성진(팀장), 박성훈, 윤성수, 금승우, 백종우 학생이 우수상을 수상하였습니다.",
+      "photos": [
+        "images/gallery3.png",
+        "images/KNUT RISE_1.jpg",
+        "images/KNUT RISE_2.jpg",
+        "images/KNUT RISE_3.jpg",
+        "images/KNUT RISE_4.jpg"
+      ],
+      "videos": [],
+      "note": "",
+      "hidden": false
+    },
+    {
+      "year": "2025",
+      "title": "2025 구조물 내진설계 경진대회 참가",
+      "date": "2025.07.25(금)",
+      "cover": "images/gallery4.png",
+      "desc": "부산에서 개최된 2025 구조물 내진설계 경진대회에서 정성훈(팀장), 천우진, 김연우, 정원철 학생이 아이디어 우수상을 수상하였습니다.",
+      "photos": [
+        "images/gallery4.png",
+        "images/2025 내진설계경진대회_1.png",
+        "images/2025 내진설계경진대회_2.png",
+        "images/2026 내진설계경진대회 3.jpg",
+        "images/2026 내진설계경진대회 4.jpg",
+        "images/2026 내진설계경진대회 5.jpg",
+        "images/2026 내진설계경진대회 6.jpg"
+      ],
+      "videos": [
+        {
+          "src": "images/2025 내진설계경진대회.mp4",
+          "poster": "images/2025 내진설계경진대회 3.png"
+        }
+      ],
+      "note": "",
+      "hidden": false
+    },
+    {
+      "year": "2025",
+      "title": "2025년 한국콘크리트학회 봄 학술대회",
+      "date": "2025.05.07(수) ~ 2025.05.09(금)",
+      "cover": "images/gallery1.png",
+      "desc": "2025년 콘크리트학회 봄 학술대회에 참석하여 손동희 교수가 콘크리트연구회 특별세션 발표를 하였습니다.<br><strong>발표논문 :</strong> 수직분할공법을 적용한 기존 철근콘크리트 벽식구조의 하중 재분배 효과",
+      "photos": [
+        "images/gallery1.png",
+        "images/2025 봄 콘학 1.jpg",
+        "images/2025 봄 콘학 2.jpg"
+      ],
+      "videos": [],
+      "note": "",
+      "hidden": false
+    }
+  ]
+}
