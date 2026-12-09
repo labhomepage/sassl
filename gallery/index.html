@@ -1269,6 +1269,8 @@ document.addEventListener('DOMContentLoaded', function () {
 (function () {
   var modal = document.getElementById('photoModal');
   if (!modal) return;
+  /* 사이트 위쪽 메뉴 막대보다 위에 뜨도록 창을 페이지 맨 바깥(body)으로 옮김 */
+  if (modal.parentNode !== document.body) document.body.appendChild(modal);
   var titleEl = document.getElementById('photoModalTitle');
   var countEl = document.getElementById('photoModalCount');
   var mediaEl = document.getElementById('photoMedia');
