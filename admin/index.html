@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SASSL 홈페이지 관리</title>
+<style>
+/* =====================================================================
+   SASSL 홈페이지 관리 페이지  (labhomepage.github.io/sassl/admin/)
+   - 이 파일 하나에 화면(HTML)·모양(CSS)·동작(JS)이 모두 들어 있음
+   - 저장: GitHub API로 저장소의 _data/news.json 을 직접 고침(커밋 1개)
+   - 반영: 커밋되면 pages.yml 워크플로가 사이트를 다시 만들어 배포 (1~3분)
+   - 앞부분 front matter(---)가 없어서 Jekyll이 손대지 않고 그대로 복사함
+   ===================================================================== */
+:root{
+  --pri:#0795d9; --pri-dark:#05679a; --pri-soft:#e7f5fd;
+  --ink:#15202b; --muted:#5b6876; --line:#e1e7ed; --bg:#f2f5f8; --card:#fff;
+  --ok:#12804a; --ok-soft:#e7f6ee; --bad:#c0392b; --bad-soft:#fdeeee; --warn:#9a5b06; --warn-soft:#fff5e0;
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",Arial,sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 var(--font);-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit;color:inherit}
+a{color:var(--pri-dark)}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #8fd0f2;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* 버튼·입력칸 공통 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:38px;padding:0 14px;border:1px solid var(--line);border-radius:9px;background:#fff;cursor:pointer;font-weight:600;font-size:14px;white-space:nowrap;text-decoration:none;color:var(--ink)}
+.btn:hover{border-color:#c5d0da;background:#fafcfd}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.sm{height:32px;padding:0 10px;font-size:13px;border-radius:8px}
+.btn.icon{width:32px;padding:0;font-size:15px}
+.btn.pri{background:var(--pri);border-color:var(--pri);color:#fff}
+.btn.pri:hover{background:var(--pri-dark);border-color:var(--pri-dark)}
+.btn.danger{color:var(--bad)}
+.btn.danger:hover{background:var(--bad-soft);border-color:#f2c4bf}
+.btn.inv{background:transparent;border-color:#ffffff55;color:#fff}
+.btn.wide{width:100%;height:44px;font-size:15px}
+.in{width:100%;border:1px solid #cfd8e1;border-radius:9px;background:#fff;padding:9px 12px;font-size:16px;line-height:1.5}
+.in:focus{border-color:var(--pri);outline:none;box-shadow:0 0 0 3px var(--pri-soft)}
+.lb{display:block;font-weight:700;font-size:13px;margin:0 0 6px}
+.lb .opt{font-style:normal;font-weight:500;color:var(--muted);margin-left:4px}
+.muted{color:var(--muted)}
+.spin{width:15px;height:15px;border:2px solid #b9dff4;border-top-color:var(--pri);border-radius:50%;display:inline-block;animation:sp .8s linear infinite;flex:none}
+@keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+
+<!-- ===== 상단 바 ===== -->
+<style>
+.top{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--line)}
+.top-in{max-width:1140px;margin:0 auto;height:60px;padding:0 20px;display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto;font-weight:800;letter-spacing:-.01em;font-size:16px;line-height:1.2}
+.brand small{display:block;font-weight:500;color:var(--muted);font-size:12px;letter-spacing:0}
+.mark{width:34px;height:34px;border-radius:9px;background:var(--pri);color:#fff;display:grid;place-items:center;font-weight:800;font-size:16px;flex:none}
+.who{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px}
+.who img{width:28px;height:28px;border-radius:50%;background:var(--line)}
+@media (max-width:600px){.who span,.top .site-btn,.brand small{display:none}.top-in{padding:0 14px}}
+</style>
+<header class="top">
+  <div class="top-in">
+    <div class="brand"><div class="mark">S</div><div>SASSL 홈페이지 관리<small>Sustainable and Advanced Structural System Lab.</small></div></div>
+    <div class="who" id="who" hidden><img id="who-img" alt=""><span id="who-name"></span></div>
+    <a class="btn sm site-btn" href="https://labhomepage.github.io/sassl/" target="_blank" rel="noopener">홈페이지 열기 ↗</a>
+    <button class="btn sm" id="logout" type="button" hidden>로그아웃</button>
+  </div>
+</header>
+
+<!-- ===== 로그인(토큰 입력) ===== -->
+<style>
+.login{min-height:calc(100vh - 60px);display:grid;place-items:center;padding:32px 16px}
+.login-card{width:100%;max-width:480px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:32px 28px;box-shadow:0 10px 30px #0f2a4010}
+.login-card h1{font-size:24px;line-height:1.25;margin:16px 0 8px;letter-spacing:-.02em}
+.login-card .lead{color:var(--muted);margin:0 0 22px}
+.mark.lg{width:46px;height:46px;border-radius:12px;font-size:22px}
+.tok-row{display:flex;gap:8px}
+.chk{display:flex;align-items:center;gap:8px;margin:12px 0 18px;font-size:14px}
+.chk input{width:18px;height:18px;accent-color:var(--pri)}
+.chk small{color:var(--muted)}
+.err{background:var(--bad-soft);color:var(--bad);border-radius:9px;padding:10px 12px;font-size:14px;margin:0 0 14px}
+.howto{margin-top:22px;border-top:1px solid var(--line);padding-top:16px}
+.howto summary{cursor:pointer;font-weight:700;color:var(--pri-dark)}
+.howto ol{padding-left:22px;margin:14px 0 10px}
+.howto li{margin:0 0 10px}
+.howto small,.howto p{color:var(--muted);font-size:13px}
+</style>
+<section id="login" class="login" hidden>
+  <div class="login-card">
+    <div class="mark lg">S</div>
+    <h1>SASSL 홈페이지 관리</h1>
+    <p class="lead">GitHub 토큰을 한 번 넣으면, 이 화면에서 홈페이지 내용을 바로 고치고 저장할 수 있어요.</p>
+    <form id="login-form" autocomplete="off">
+      <label class="lb" for="tok">GitHub 토큰</label>
+      <div class="tok-row">
+        <input id="tok" class="in" type="password" spellcheck="false" placeholder="github_pat_로 시작하는 값">
+        <button class="btn" id="tok-eye" type="button">보기</button>
+      </div>
+      <label class="chk"><input type="checkbox" id="remember" checked> 이 기기에서 기억하기 <small>(공용 PC에서는 해제)</small></label>
+      <p id="login-err" class="err" role="alert" hidden></p>
+      <button class="btn pri wide" id="login-btn" type="submit">연결하기</button>
+    </form>
+    <details class="howto" id="howto">
+      <summary>토큰이 없어요 — 만드는 법 (처음 한 번, 2분)</summary>
+      <ol>
+        <li><a id="tok-link" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener"><b>토큰 만들기 페이지 열기 ↗</b></a><br><small>이름·권한(Contents 쓰기, Actions 읽기)·기간(1년)이 미리 채워져 있어요.</small></li>
+        <li><b>Resource owner</b>가 <b>labhomepage</b>인지 확인</li>
+        <li><b>Repository access</b> → <b>Only select repositories</b> → <b>sassl</b> 선택</li>
+        <li>맨 아래 <b>Generate token</b> → 나온 값(github_pat_…)을 복사해서 위 칸에 붙여넣기</li>
+      </ol>
+      <p>토큰은 이 기기 브라우저에만 저장되고, GitHub 말고는 어디에도 보내지지 않아요. 1년 뒤 만료되면 같은 방법으로 새로 만들면 돼요.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ===== 편집 화면 ===== -->
+<style>
+.layout{max-width:1140px;margin:0 auto;padding:24px 20px 80px;display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px}
+.side{position:sticky;top:84px;align-self:start;display:flex;flex-direction:column;gap:6px}
+.nav{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--ink);font-weight:700}
+.nav.on{background:#fff;border:1px solid var(--line);box-shadow:0 1px 2px #0f2a400d}
+.nav .dot{width:8px;height:8px;border-radius:50%;background:var(--pri)}
+.side-note{margin-top:14px;padding:14px;border-radius:12px;background:#e9eff5;font-size:13px;color:#384654}
+.side-note b{display:block;margin-bottom:4px;color:var(--ink)}
+.side-note p{margin:0}
+.side-link{font-size:13px;padding:4px 12px;text-decoration:none}
+.side-link:hover{text-decoration:underline}
+@media (max-width:820px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:16px;padding-top:16px}
+  .side{position:static;flex-direction:row;flex-wrap:wrap;align-items:center}
+  .side-note{display:none}
+}
+</style>
+<div class="layout" id="app" hidden>
+  <nav class="side" aria-label="메뉴">
+    <a class="nav on" href="#news" aria-current="page"><span class="dot"></span>최근 소식</a>
+    <div class="side-note"><b>메뉴 늘리기</b><p>구성원, 연구과제, 활동 사진, 직접 입력하는 논문도 여기서 고칠 수 있게 만들 수 있어요. Claude에게 “관리 페이지에 구성원 편집 추가해줘”처럼 말하면 돼요.</p></div>
+    <a class="side-link" id="hist-link" href="https://github.com/labhomepage/sassl/commits/main/_data/news.json" target="_blank" rel="noopener">수정 기록 보기 ↗</a>
+  </nav>
+
+  <main id="news">
+    <style>
+    .head{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+    .head h1{margin:0;font-size:30px;line-height:1.15;letter-spacing:-.02em}
+    .head p{margin:6px 0 0;color:var(--muted)}
+    .head .stats{font-size:13px;margin-top:8px;color:var(--muted)}
+    .head .stats b{color:var(--ink)}
+    .head .btn{margin-left:auto}
+    .sitepv{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:16px}
+    .sitepv summary{cursor:pointer;padding:12px 16px;font-weight:700;font-size:14px;color:var(--pri-dark)}
+    .sitepv-body{padding:4px 22px 18px;border-top:1px solid var(--line);font-family:Arial,sans-serif;font-size:16px;color:#000}
+    </style>
+    <div class="head">
+      <div>
+        <h1>최근 소식</h1>
+        <p>홈 화면 맨 위 <b>Recent News</b> 목록이에요. 위에 있을수록 먼저 보여요.</p>
+        <div class="stats" id="stats"></div>
+      </div>
+      <button class="btn pri" id="add" type="button">+ 새 소식</button>
+    </div>
+
+    <!-- 저장 바: 변경사항이 있거나 반영 중일 때만 보임 (위쪽에 붙어 따라다님) -->
+    <style>
+    .bar{position:sticky;top:72px;z-index:25;margin:0 0 14px;background:#fff;border:1px solid #b9def3;border-radius:12px;box-shadow:0 8px 22px #0f2a4016;padding:10px 12px 10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .bar-msg{display:flex;align-items:center;gap:10px;margin-right:auto;font-size:14px;line-height:1.4}
+    .bar-msg small{display:block;color:var(--muted);font-size:12.5px}
+    .bar.is-ok{border-color:#bfe5cf;background:#fbfefc}
+    .bar.is-bad{border-color:#f0c2bc;background:#fffafa}
+    .bar .ok{color:var(--ok);font-weight:800}
+    .bar .bad{color:var(--bad);font-weight:800}
+    .card{scroll-margin-top:150px}
+    </style>
+    <div class="bar" id="bar" role="status" hidden></div>
+
+    <details class="sitepv" id="sitepv">
+      <summary>홈 화면에서 보이는 모습 미리보기</summary>
+      <div class="sitepv-body" id="sitepv-body"></div>
+    </details>
+
+    <style>
+    .list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:14px;transition:box-shadow .15s,border-color .15s}
+    .card:hover{box-shadow:0 4px 14px #0f2a4012}
+    .card.is-open{border-color:#9fd3f0;box-shadow:0 0 0 3px var(--pri-soft)}
+    .card.is-hidden{background:#f7f9fb}
+    .card.is-hidden .pv{opacity:.55}
+    .card-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 18px;padding:14px 16px;align-items:start}
+    .pv{display:flex;gap:8px;font-family:Arial,sans-serif;font-size:15.5px;line-height:1.7;color:#000}
+    .pv-ico{flex:none}
+    .pv-sub{color:#666;font-size:.85em;margin-top:4px;line-height:1.6}
+    .pv-empty{color:#9aa6b2}
+    .meta{grid-column:1;display:flex;gap:6px;flex-wrap:wrap}
+    .meta:empty{display:none}
+    .bd{font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px}
+    .bd-new{background:var(--ok-soft);color:var(--ok)}
+    .bd-mod{background:var(--warn-soft);color:var(--warn)}
+    .bd-hid{background:#e6ebf0;color:#53606d}
+    .acts{grid-column:2;grid-row:1/span 2;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:290px}
+    .empty,.loading{background:#fff;border:1px dashed #c9d4de;border-radius:14px;padding:36px 20px;text-align:center;color:var(--muted)}
+    .loading{display:flex;gap:10px;align-items:center;justify-content:center}
+    @media (max-width:640px){
+      .card-row{grid-template-columns:minmax(0,1fr)}
+      .acts{grid-column:1;grid-row:auto;justify-content:flex-start;max-width:none}
+    }
+    </style>
+    <ol class="list" id="list" aria-live="polite"></ol>
+
+    <style>
+    .ed{border-top:1px dashed #cfe3f0;background:#fafdff;border-radius:0 0 14px 14px;padding:18px 16px 16px;display:flex;flex-direction:column;gap:16px}
+    .ed-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:16px}
+    .date-row{display:flex;gap:8px}
+    .date-row .in{max-width:140px}
+    .chips{display:flex;flex-wrap:wrap;gap:6px}
+    .chip{display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 10px;border:1px solid var(--line);border-radius:99px;background:#fff;cursor:pointer;font-size:13px}
+    .chip span{font-size:16px}
+    .chip.on{border-color:var(--pri);background:var(--pri-soft);color:var(--pri-dark);font-weight:700}
+    .icon-in{width:76px!important;height:34px;padding:4px 10px;border-radius:99px;text-align:center}
+    .rt-bar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+    .rt{min-height:76px;font-family:Arial,sans-serif;line-height:1.7;cursor:text}
+    .rt:empty::before{content:"예: Juyoung Kim and Jinyoung Heo won Excellence Award at 「2026 KCI Capstone Design Competition」.";color:#9aa6b2}
+    textarea.in{resize:vertical;min-height:60px}
+    .hint{margin:6px 0 0;font-size:13px;color:var(--muted)}
+    .warn-line{margin:6px 0 0;font-size:13px;color:var(--warn)}
+    .tog{display:flex;gap:10px;align-items:flex-start;align-self:end;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;font-weight:600;font-size:14px;line-height:1.35}
+    .tog input{width:18px;height:18px;margin-top:1px;accent-color:var(--pri);flex:none}
+    .tog small{font-weight:500;color:var(--muted)}
+    .ed-foot{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+    .ed-tip{font-size:13px;color:var(--muted);margin-left:6px}
+    @media (max-width:640px){.ed-grid{grid-template-columns:minmax(0,1fr)}}
+    </style>
+  </main>
+</div>
+
+<!-- ===== 아래 알림 ===== -->
+<style>
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:50;background:#1d2833;color:#fff;border-radius:12px;padding:10px 12px 10px 16px;display:flex;gap:12px;align-items:center;font-size:14px;box-shadow:0 10px 24px #0005;width:max-content;max-width:calc(100% - 24px)}
+</style>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+(() => {
+'use strict';
+
+/* ---------------- 설정 ---------------- */
+const CFG = {
+  owner: 'labhomepage',
+  repo: 'sassl',
+  branch: 'main',
+  newsPath: '_data/news.json',
+  site: 'https://labhomepage.github.io/sassl/',
+  deployWorkflow: '.github/workflows/pages.yml',
+  tokenKey: 'sassl-admin-token',
+};
+const API = 'https://api.github.com';
+const REPO = '/repos/' + CFG.owner + '/' + CFG.repo;
+const TOKEN_URL = 'https://github.com/settings/personal-access-tokens/new'
+  + '?name=SASSL+admin+page'
+  + '&description=' + encodeURIComponent('SASSL homepage admin page (labhomepage.github.io/sassl/admin/)')
+  + '&target_name=' + CFG.owner + '&expires_in=366&contents=write&actions=read';
+const ICONS = [['🏆', '수상'], ['📑', '과제'], ['📄', '논문'], ['🎤', '발표'], ['🎓', '학위·졸업'], ['📢', '소식']];
+const FIELDS = ['date', 'icon', 'text', 'sub', 'note', 'hidden'];
+
+const $ = (sel, root) => (root || document).querySelector(sel);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+/* ---------------- 상태 ---------------- */
+const S = {
+  token: null, user: null,
+  doc: null,            // news.json 전체 (about 등 다른 값도 그대로 보존)
+  items: [], base: [],  // 지금 화면의 목록 / 마지막으로 불러온(저장된) 목록
+  sha: null, lastEdit: null,
+  open: null, snap: null, isNew: false,
+  saving: false, deploy: null, key: 1,
+};
+
+/* ---------------- 글자 처리 ----------------
+   사이트 틀(_includes/news.html)은 값을 그대로 HTML로 출력하므로
+   날짜·아이콘·작은 설명은 & < > 를 바꿔서 저장하고, 내용은 굵게/기울임만 남김 */
+const escText = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function unesc(s) { const t = document.createElement('textarea'); t.innerHTML = String(s); return t.value; }
+const plain = html => unesc(String(html).replace(/<[^>]*>/g, '')).trim();
+
+function cleanRich(html) {
+  const box = document.createElement('template');
+  box.innerHTML = String(html);
+  let out = '';
+  const walk = (node, inB, inI) => {
+    node.childNodes.forEach(n => {
+      if (n.nodeType === 3) { out += escText(n.nodeValue); return; }
+      if (n.nodeType !== 1) return;
+      const tag = n.tagName.toLowerCase();
+      if (tag === 'br') { out += ' '; return; }
+      if (tag === 'script' || tag === 'style') return;
+      const st = (n.getAttribute('style') || '').toLowerCase();
+      const b = tag === 'b' || tag === 'strong' || /font-weight:\s*(bold|[6-9]00)/.test(st);
+      const i = tag === 'i' || tag === 'em' || /font-style:\s*italic/.test(st);
+      const ob = b && !inB, oi = i && !inI;
+      if (ob) out += '<strong>';
+      if (oi) out += '<em>';
+      walk(n, inB || b, inI || i);
+      if (oi) out += '</em>';
+      if (ob) out += '</strong>';
+      if (tag === 'div' || tag === 'p') out += ' ';
+    });
+  };
+  walk(box.content, false, false);
+  return out.replace(/ /g, ' ').replace(/\s+/g, ' ')
+    .replace(/<(strong|em)>(\s*)<\/\1>/g, '$2')
+    .replace(/<\/strong>(\s*)<strong>/g, '$1').replace(/<\/em>(\s*)<em>/g, '$1')
+    .trim();
+}
+
+/* ---------------- GitHub API ---------------- */
+async function gh(path, opts) {
+  opts = opts || {};
+  const headers = { Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + S.token };
+  if (opts.body) headers['Content-Type'] = 'application/json';
+  let res;
+  try { res = await fetch(API + path, Object.assign({}, opts, { headers, cache: 'no-store' })); }
+  catch (e) { const err = new Error('network'); err.status = 0; throw err; }
+  if (!res.ok) {
+    const err = new Error('HTTP ' + res.status); err.status = res.status;
+    try { err.body = await res.json(); } catch (_) { /* 본문 없음 */ }
+    throw err;
+  }
+  return res.status === 204 ? null : res.json();
+}
+function toB64(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  return btoa(bin);
+}
+function fromB64(b64) {
+  const bin = atob(String(b64).replace(/\s/g, ''));
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+function errText(e) {
+  if (!e || e.status === 0) return '인터넷 연결을 확인해 주세요.';
+  if (e.status === 401) return '토큰이 올바르지 않거나 만료됐어요. 새 토큰을 넣어 주세요.';
+  if (e.status === 403 || e.status === 404) return '이 토큰으로는 저장할 권한이 없어요 (' + e.status + '). 토큰의 Repository access에 sassl이 있고 Contents가 “Read and write”인지 확인해 주세요.';
+  if (e.status === 409) return '다른 곳(GitHub 등)에서 이 파일이 먼저 바뀌었어요.';
+  return '오류가 났어요 (' + e.status + '). 잠시 뒤 다시 해 보세요.';
+}
+
+/* ---------------- 토큰 보관 (이 브라우저에만) ---------------- */
+function loadToken() { try { return localStorage.getItem(CFG.tokenKey) || sessionStorage.getItem(CFG.tokenKey); } catch (_) { return null; } }
+function keepToken(t, remember) { try { (remember ? localStorage : sessionStorage).setItem(CFG.tokenKey, t); } catch (_) { /* 저장 불가: 이번만 사용 */ } }
+function dropToken() { try { localStorage.removeItem(CFG.tokenKey); sessionStorage.removeItem(CFG.tokenKey); } catch (_) { /* 무시 */ } }
+
+/* ---------------- 목록 데이터 ---------------- */
+const str = v => (v == null ? '' : String(v));
+function toItem(x) {
+  const extra = Object.assign({}, x);
+  FIELDS.concat('_k').forEach(k => delete extra[k]);
+  return Object.assign({ date: str(x.date), icon: str(x.icon), text: str(x.text), sub: str(x.sub), note: str(x.note), hidden: !!x.hidden }, extra, { _k: S.key++ });
+}
+function strip(x) { const o = Object.assign({}, x); delete o._k; return o; }
+const pack = list => JSON.stringify(list.map(strip));
+const isDirty = () => pack(S.items) !== pack(S.base);
+const byKey = k => S.items.find(x => x._k === k);
+const idxOf = k => S.items.findIndex(x => x._k === k);
+function itemState(it) {
+  const b = S.base.find(x => x._k === it._k);
+  if (!b) return 'new';
+  return JSON.stringify(strip(b)) === JSON.stringify(strip(it)) ? '' : 'mod';
+}
+function summary() {
+  const baseMap = new Map(S.base.map(x => [x._k, JSON.stringify(strip(x))]));
+  const keys = new Set(S.items.map(x => x._k));
+  let add = 0, mod = 0;
+  S.items.forEach(x => { if (!baseMap.has(x._k)) add++; else if (baseMap.get(x._k) !== JSON.stringify(strip(x))) mod++; });
+  const del = S.base.filter(x => !keys.has(x._k)).length;
+  const a = S.items.filter(x => baseMap.has(x._k)).map(x => x._k).join();
+  const b = S.base.filter(x => keys.has(x._k)).map(x => x._k).join();
+  return { add, mod, del, order: a !== b };
+}
+function sumText(s) {
+  const parts = [];
+  if (s.add) parts.push('추가 ' + s.add);
+  if (s.mod) parts.push('수정 ' + s.mod);
+  if (s.del) parts.push('삭제 ' + s.del);
+  if (s.order) parts.push('순서 변경');
+  return parts.join(' · ') || '변경 없음';
+}
+function thisMonth() { const d = new Date(); return d.getFullYear() + '.' + String(d.getMonth() + 1).padStart(2, '0'); }
+
+/* ---------------- 그리기 ---------------- */
+function pvHTML(it) {
+  const date = cleanRich(it.date) || '날짜';
+  const text = cleanRich(it.text) || '<span class="pv-empty">내용을 입력하세요</span>';
+  const sub = it.sub && plain(it.sub) ? '<div class="pv-sub">' + cleanRich(it.sub) + '</div>' : '';
+  return '<span class="pv-ico">' + esc(unesc(it.icon) || '📢') + '</span><div><strong>[' + date + ']</strong> ' + text + sub + '</div>';
+}
+function badgesHTML(it) {
+  const st = itemState(it);
+  return (st === 'new' ? '<span class="bd bd-new">새 항목</span>' : st === 'mod' ? '<span class="bd bd-mod">수정됨</span>' : '')
+    + (it.hidden ? '<span class="bd bd-hid">숨김 · 사이트에 안 보임</span>' : '');
+}
+function cardHTML(it, i, n) {
+  const open = S.open === it._k;
+  return '<li class="card' + (it.hidden ? ' is-hidden' : '') + (open ? ' is-open' : '') + '" data-k="' + it._k + '">'
+    + '<div class="card-row">'
+    + '<div class="pv">' + pvHTML(it) + '</div>'
+    + '<div class="meta">' + badgesHTML(it) + '</div>'
+    + '<div class="acts">'
+    + (open ? '' : '<button class="btn sm" type="button" data-act="edit">수정</button>')
+    + '<button class="btn sm icon" type="button" data-act="up" title="위로" aria-label="위로 올리기"' + (i === 0 ? ' disabled' : '') + '>↑</button>'
+    + '<button class="btn sm icon" type="button" data-act="down" title="아래로" aria-label="아래로 내리기"' + (i === n - 1 ? ' disabled' : '') + '>↓</button>'
+    + '<button class="btn sm" type="button" data-act="hide">' + (it.hidden ? '보이기' : '숨기기') + '</button>'
+    + '<button class="btn sm danger" type="button" data-act="del">삭제</button>'
+    + '</div></div>'
+    + (open ? editorHTML(it) : '')
+    + '</li>';
+}
+function editorHTML(it) {
+  const icon = unesc(it.icon);
+  const known = ICONS.some(x => x[0] === icon);
+  const chips = ICONS.map(x => '<button type="button" class="chip' + (x[0] === icon ? ' on' : '') + '" data-icon="' + x[0] + '"><span>' + x[0] + '</span>' + x[1] + '</button>').join('');
+  return '<div class="ed" data-k="' + it._k + '">'
+    + '<div class="ed-grid">'
+    +   '<div><label class="lb" for="ed-date">날짜</label>'
+    +     '<div class="date-row"><input id="ed-date" class="in" data-f="date" value="' + esc(unesc(it.date)) + '" placeholder="2026.12" autocomplete="off">'
+    +     '<button type="button" class="btn sm" data-act="month">이번 달</button></div>'
+    +     '<p class="warn-line" data-w="date" hidden>보통 2026.12처럼 “연도.월”로 써요.</p></div>'
+    +   '<div><span class="lb">아이콘</span><div class="chips">' + chips
+    +     '<input class="in icon-in" data-f="icon" value="' + (known ? '' : esc(icon)) + '" placeholder="직접" maxlength="4" aria-label="아이콘 직접 입력"></div></div>'
+    + '</div>'
+    + '<div><span class="lb" id="ed-text-lb">내용</span>'
+    +   '<div class="rt-bar" role="toolbar" aria-label="글자 서식">'
+    +     '<button type="button" class="btn sm" data-cmd="bold"><b>B</b> 굵게</button>'
+    +     '<button type="button" class="btn sm" data-cmd="italic"><i>I</i> 기울임</button>'
+    +     '<button type="button" class="btn sm" data-cmd="brackets">「 」 넣기</button>'
+    +     '<button type="button" class="btn sm" data-cmd="removeFormat">서식 지우기</button></div>'
+    +   '<div class="rt in" contenteditable="true" role="textbox" aria-labelledby="ed-text-lb" data-f="text"></div>'
+    +   '<p class="hint">상 이름은 <b>굵게</b>, 과제명은 <i>기울임</i>으로 써 왔어요. 엔터 없이 한 문단으로 쓰면 돼요.</p>'
+    +   '<p class="warn-line" data-w="text" hidden>내용을 입력해 주세요.</p></div>'
+    + '<div><label class="lb" for="ed-sub">작은 설명 <em class="opt">선택 · 내용 아래 작은 회색 글씨</em></label>'
+    +   '<textarea id="ed-sub" class="in" data-f="sub" rows="2" placeholder="예: 과제 국문명">' + esc(unesc(it.sub)) + '</textarea></div>'
+    + '<div class="ed-grid">'
+    +   '<div><label class="lb" for="ed-note">메모 <em class="opt">사이트엔 안 보여요</em></label>'
+    +     '<input id="ed-note" class="in" data-f="note" value="' + esc(it.note) + '" placeholder="예: 한국콘크리트학회 캡스톤디자인 우수상 (김주영, 허진영)"></div>'
+    +   '<label class="tog"><input type="checkbox" data-f="hidden"' + (it.hidden ? ' checked' : '') + '><span>사이트에서 숨기기<br><small>지우지 않고 보관만 해요</small></span></label>'
+    + '</div>'
+    + '<div class="ed-foot"><button type="button" class="btn pri" data-act="done">완료</button>'
+    +   '<button type="button" class="btn" data-act="cancel">취소</button>'
+    +   '<span class="ed-tip">완료해도 아직 저장 전이에요. 위쪽 <b>저장하고 사이트에 반영</b>을 눌러야 올라가요.</span></div>'
+    + '</div>';
+}
+
+function renderList() {
+  const list = $('#list');
+  if (!S.items.length) { list.innerHTML = '<li class="empty">아직 소식이 없어요. 오른쪽 위 <b>+ 새 소식</b>을 눌러 보세요.</li>'; return; }
+  list.innerHTML = S.items.map((it, i) => cardHTML(it, i, S.items.length)).join('');
+  if (S.open != null) {
+    const it = byKey(S.open);
+    const rt = $('.ed .rt', list);
+    if (it && rt) rt.innerHTML = cleanRich(it.text);
+  }
+}
+function updateCard(k) {
+  const it = byKey(k), card = $('.card[data-k="' + k + '"]');
+  if (!it || !card) return;
+  $('.pv', card).innerHTML = pvHTML(it);
+  $('.meta', card).innerHTML = badgesHTML(it);
+  card.classList.toggle('is-hidden', it.hidden);
+  const hb = $('[data-act="hide"]', card);
+  if (hb) hb.textContent = it.hidden ? '보이기' : '숨기기';
+}
+function renderHead() {
+  const shown = S.items.filter(x => !x.hidden).length;
+  let s = '전체 <b>' + S.items.length + '</b>개 · 사이트에 보이는 소식 <b>' + shown + '</b>개';
+  if (S.lastEdit) {
+    const d = new Date(S.lastEdit.when);
+    s += ' · 마지막 저장 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + ' (' + esc(S.lastEdit.who) + ')';
+  }
+  $('#stats').innerHTML = s;
+}
+function renderPreview() {
+  if (!$('#sitepv').open) return;
+  const rows = S.items.filter(x => !x.hidden).map(it =>
+    '<div style="margin-bottom:18px; display:flex; align-items:flex-start;"><span style="margin-right:8px;">' + esc(unesc(it.icon)) + '</span><div>'
+    + '<strong>[' + cleanRich(it.date) + ']</strong> ' + cleanRich(it.text)
+    + (it.sub && plain(it.sub) ? '<div style="color:#666; font-size:0.85em; margin-top:4px; line-height:1.6;">' + cleanRich(it.sub) + '</div>' : '')
+    + '</div></div>').join('');
+  $('#sitepv-body').innerHTML = '<div style="line-height:1.8; text-align:left;"><h3 style="display:inline-block; border-bottom:2px solid #333; padding-bottom:5px; margin:18px 0 25px;">Recent News</h3>' + (rows || '<p>보이는 소식이 없어요.</p>') + '</div>';
+}
+
+let tick = null;
+function renderBar() {
+  const bar = $('#bar');
+  bar.classList.remove('is-ok', 'is-bad');
+  if (S.saving) {
+    bar.hidden = false;
+    bar.innerHTML = '<div class="bar-msg"><span class="spin"></span>저장하는 중…</div>';
+    return;
+  }
+  if (isDirty()) {
+    bar.hidden = false;
+    bar.innerHTML = '<div class="bar-msg"><div>저장 안 된 변경사항<small>' + esc(sumText(summary())) + '</small></div></div>'
+      + '<button class="btn" type="button" data-bar="revert">되돌리기</button>'
+      + '<button class="btn pri" type="button" data-bar="save">저장하고 사이트에 반영</button>';
+    return;
+  }
+  const d = S.deploy;
+  if (!d) { bar.hidden = true; bar.innerHTML = ''; return; }
+  bar.hidden = false;
+  const sec = Math.round((Date.now() - d.t0) / 1000);
+  const clock = Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0');
+  const link = (href, label) => '<a class="btn sm" href="' + esc(href) + '" target="_blank" rel="noopener">' + label + '</a>';
+  const close = '<button class="btn sm icon" type="button" data-bar="close" aria-label="닫기">×</button>';
+  if (d.phase === 'waiting' || d.phase === 'building') {
+    bar.innerHTML = '<div class="bar-msg"><span class="spin"></span><div>저장 완료 · 사이트에 반영하는 중… <b>' + clock + '</b><small>보통 1~3분 걸려요. 이 창을 닫아도 반영은 계속돼요.</small></div></div>';
+  } else if (d.phase === 'done') {
+    bar.classList.add('is-ok');
+    bar.innerHTML = '<div class="bar-msg"><span class="ok">✓</span><div>사이트에 반영됐어요<small>홈페이지에서 안 보이면 새로고침(Ctrl+F5) 해 보세요.</small></div></div>' + link(CFG.site, '홈페이지에서 확인 ↗') + close;
+  } else if (d.phase === 'failed') {
+    bar.classList.add('is-bad');
+    bar.innerHTML = '<div class="bar-msg"><span class="bad">!</span><div>사이트 반영에 실패했어요<small>저장은 됐어요. 자세히 보기 링크를 Claude에게 보내 주세요.</small></div></div>' + link(d.url, '자세히 보기 ↗') + close;
+  } else if (d.phase === 'slow') {
+    bar.innerHTML = '<div class="bar-msg"><div>반영이 평소보다 오래 걸려요<small>저장은 됐어요. 잠시 뒤 홈페이지를 확인해 보세요.</small></div></div>' + link(d.url || 'https://github.com/' + CFG.owner + '/' + CFG.repo + '/actions', '진행 상황 보기 ↗') + close;
+  } else {
+    bar.classList.add('is-ok');
+    bar.innerHTML = '<div class="bar-msg"><span class="ok">✓</span><div>저장했어요<small>보통 1~3분 뒤 홈페이지에 반영돼요.</small></div></div>' + link(CFG.site, '홈페이지 열기 ↗') + close;
+  }
+}
+function renderAll() { renderHead(); renderList(); renderBar(); renderPreview(); }
+function afterChange() { renderHead(); renderBar(); renderPreview(); }
+
+let toastT = null;
+function toast(msg, label, fn) {
+  const el = $('#toast');
+  el.innerHTML = '<span>' + esc(msg) + '</span>' + (label ? '<button class="btn sm inv" type="button">' + esc(label) + '</button>' : '');
+  el.hidden = false;
+  if (label) $('button', el).onclick = () => { el.hidden = true; fn(); };
+  clearTimeout(toastT);
+  toastT = setTimeout(() => { el.hidden = true; }, label ? 8000 : 3500);
+}
+
+/* ---------------- 편집 동작 ---------------- */
+function showWarn(name, on) { const w = $('.ed [data-w="' + name + '"]'); if (w) w.hidden = !on; }
+function openEditor(k, isNew) {
+  if (S.open != null && S.open !== k && !closeEditor(true)) return;
+  const it = byKey(k);
+  if (!it) return;
+  S.open = k; S.snap = Object.assign({}, it); S.isNew = !!isNew;
+  renderList();
+  const card = $('.card[data-k="' + k + '"]');
+  if (card) {
+    card.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    const target = isNew ? $('.rt', card) : $('#ed-date', card);
+    if (target) target.focus();
+  }
+}
+function closeEditor(validate) {
+  if (S.open == null) return true;
+  const it = byKey(S.open);
+  if (it) {
+    it.sub = escText(unesc(it.sub).replace(/\s+/g, ' ').trim());
+    if (validate && !plain(it.text)) {
+      showWarn('text', true);
+      const rt = $('.ed .rt'); if (rt) rt.focus();
+      return false;
+    }
+  }
+  S.open = null; S.snap = null; S.isNew = false;
+  renderList(); afterChange();
+  return true;
+}
+function cancelEditor() {
+  const k = S.open;
+  if (k == null) return;
+  if (S.isNew) S.items.splice(idxOf(k), 1);
+  else Object.assign(byKey(k), S.snap);
+  S.open = null; S.snap = null; S.isNew = false;
+  renderList(); afterChange();
+}
+function addNew() {
+  if (S.open != null && !closeEditor(true)) return;
+  const it = toItem({ date: thisMonth(), icon: '🏆', text: '', sub: '', note: '', hidden: false });
+  S.items.unshift(it);
+  openEditor(it._k, true);
+  afterChange();
+}
+function move(k, dir) {
+  const i = idxOf(k), j = i + dir;
+  if (i < 0 || j < 0 || j >= S.items.length) return;
+  const t = S.items[i]; S.items[i] = S.items[j]; S.items[j] = t;
+  renderList(); afterChange();
+  const btn = $('.card[data-k="' + k + '"] [data-act="' + (dir < 0 ? 'up' : 'down') + '"]');
+  if (btn && !btn.disabled) btn.focus();
+}
+function removeItem(k) {
+  const i = idxOf(k);
+  if (i < 0) return;
+  const it = S.items.splice(i, 1)[0];
+  if (S.open === k) { S.open = null; S.snap = null; S.isNew = false; }
+  renderList(); afterChange();
+  if (plain(it.text)) toast('소식을 지웠어요. 저장 전까지는 되돌릴 수 있어요.', '되돌리기', () => {
+    S.items.splice(Math.min(i, S.items.length), 0, it); renderList(); afterChange();
+  });
+}
+function onField(el) {
+  const ed = el.closest('.ed'); if (!ed) return;
+  const k = Number(ed.dataset.k), it = byKey(k); if (!it) return;
+  const f = el.dataset.f;
+  if (f === 'date') { it.date = escText(el.value.trim()); showWarn('date', !!el.value.trim() && !/^\d{4}\.\d{1,2}$/.test(el.value.trim())); }
+  else if (f === 'icon') { const v = el.value.trim(); if (v) { it.icon = escText(v); ed.querySelectorAll('.chip').forEach(c => c.classList.remove('on')); } }
+  else if (f === 'text') { it.text = cleanRich(el.innerHTML); if (plain(it.text)) showWarn('text', false); }
+  else if (f === 'sub') it.sub = escText(el.value);
+  else if (f === 'note') it.note = el.value;
+  else if (f === 'hidden') it.hidden = el.checked;
+  updateCard(k); afterChange();
+}
+function runCmd(cmd, rt) {
+  rt.focus();
+  if (cmd === 'brackets') {
+    const sel = window.getSelection();
+    const txt = sel && sel.rangeCount && rt.contains(sel.anchorNode) ? sel.toString() : '';
+    document.execCommand('insertText', false, '「' + txt + '」');
+    if (!txt && sel && sel.modify) sel.modify('move', 'backward', 'character');
+  } else {
+    try { document.execCommand('styleWithCSS', false, false); } catch (_) { /* 일부 브라우저 미지원 */ }
+    document.execCommand(cmd, false, null);
+  }
+  onField(rt);
+}
+
+/* ---------------- 불러오기 · 저장 · 반영 확인 ---------------- */
+async function loadNews() {
+  $('#list').innerHTML = '<li class="loading"><span class="spin"></span>불러오는 중…</li>';
+  try {
+    const f = await gh(REPO + '/contents/' + CFG.newsPath + '?ref=' + CFG.branch);
+    const doc = JSON.parse(fromB64(f.content));
+    S.doc = doc; S.sha = f.sha;
+    S.items = (Array.isArray(doc.items) ? doc.items : []).map(toItem);
+    S.base = S.items.map(x => Object.assign({}, x));
+    S.open = null; S.snap = null; S.isNew = false;
+    renderAll();
+    loadLastEdit();
+  } catch (e) {
+    const why = e instanceof SyntaxError ? 'news.json 파일 형식이 깨져 있어요. Claude에게 알려 주세요.'
+      : e.status === 404 ? '저장소에 _data/news.json 파일이 없어요. 설치 단계를 확인해 주세요.' : errText(e);
+    $('#list').innerHTML = '<li class="empty">' + esc(why) + '<br><br><button class="btn" type="button" data-act="reload">다시 불러오기</button></li>';
+  }
+}
+async function loadLastEdit() {
+  try {
+    const c = await gh(REPO + '/commits?path=' + encodeURIComponent(CFG.newsPath) + '&sha=' + CFG.branch + '&per_page=1');
+    if (c && c[0]) { S.lastEdit = { when: c[0].commit.author.date, who: (c[0].author && c[0].author.login) || c[0].commit.author.name }; renderHead(); }
+  } catch (_) { /* 표시만 생략 */ }
+}
+async function save() {
+  if (S.saving || !isDirty()) return;
+  if (S.open != null && !closeEditor(true)) return;
+  S.saving = true; renderBar();
+  const sum = summary();
+  const doc = Object.assign({}, S.doc, { items: S.items.map(strip) });
+  const body = JSON.stringify(Object.assign({ about: doc.about }, doc), null, 2) + '\n';
+  try {
+    const r = await gh(REPO + '/contents/' + CFG.newsPath, {
+      method: 'PUT',
+      body: JSON.stringify({ message: '최근 소식 수정: ' + sumText(sum) + ' (관리자 페이지)', content: toB64(body), sha: S.sha, branch: CFG.branch }),
+    });
+    S.sha = r.content.sha;
+    S.doc = JSON.parse(body);
+    S.base = S.items.map(x => Object.assign({}, x));
+    S.saving = false;
+    renderAll();
+    trackDeploy(r.commit.sha);
+    loadLastEdit();
+  } catch (e) {
+    S.saving = false; renderBar();
+    if (e.status === 401) { showLogin('토큰이 만료됐어요. 새 토큰으로 다시 연결하면 고친 내용 그대로 저장할 수 있어요.'); return; }
+    if (e.status === 409) {
+      toast(errText(e) + ' 최신 내용을 불러오면 지금 고친 내용은 사라져요.', '최신 내용 불러오기', loadNews);
+      return;
+    }
+    toast(errText(e));
+  }
+}
+async function trackDeploy(sha) {
+  const d = S.deploy = { sha, phase: 'waiting', t0: Date.now(), url: null };
+  clearInterval(tick);
+  tick = setInterval(() => { if (S.deploy === d && !isDirty()) renderBar(); }, 1000);
+  renderBar();
+  for (let n = 0; n < 75 && S.deploy === d; n++) {
+    await sleep(n === 0 ? 4000 : 8000);
+    if (S.deploy !== d) break;
+    try {
+      const r = await gh(REPO + '/actions/runs?head_sha=' + sha + '&per_page=30');
+      const runs = (r.workflow_runs || []).filter(x => x.path === CFG.deployWorkflow || x.name === 'Build and Deploy to GitHub Pages');
+      if (!runs.length) continue;
+      const ok = runs.find(x => x.status === 'completed' && x.conclusion === 'success');
+      if (ok) { d.phase = 'done'; d.url = ok.html_url; break; }
+      const active = runs.find(x => x.status !== 'completed');
+      if (active) { d.phase = 'building'; d.url = active.html_url; continue; }
+      const bad = runs.find(x => ['failure', 'timed_out', 'startup_failure'].indexOf(x.conclusion) >= 0);
+      if (bad) { d.phase = 'failed'; d.url = bad.html_url; break; }
+    } catch (e) {
+      if (e.status === 403 || e.status === 404) { d.phase = 'unknown'; break; }
+    }
+  }
+  if (S.deploy === d) {
+    if (d.phase === 'waiting' || d.phase === 'building') d.phase = 'slow';
+    clearInterval(tick);
+    renderBar();
+  }
+}
+
+/* ---------------- 로그인 ---------------- */
+function showLogin(msg) {
+  $('#app').hidden = true; $('#login').hidden = false;
+  $('#who').hidden = true; $('#logout').hidden = true;
+  const err = $('#login-err');
+  err.hidden = !msg; err.textContent = msg || '';
+  $('#tok').focus();
+}
+function showApp() {
+  $('#login').hidden = true; $('#app').hidden = false;
+  $('#logout').hidden = false;
+  if (S.user) {
+    $('#who').hidden = false;
+    $('#who-name').textContent = S.user.login;
+    const img = $('#who-img');
+    img.onerror = () => { img.hidden = true; };
+    if (/^https:\/\//.test(S.user.avatar_url || '')) img.src = S.user.avatar_url; else img.hidden = true;
+  }
+}
+async function connect(token, remember) {
+  S.token = token;
+  S.user = await gh('/user');
+  if (remember !== undefined) { dropToken(); keepToken(token, remember); }
+  showApp();
+  if (!S.doc) await loadNews(); else renderAll();
+}
+
+/* ---------------- 이벤트 연결 ---------------- */
+$('#tok-link').href = TOKEN_URL;
+$('#tok-eye').addEventListener('click', () => {
+  const t = $('#tok'); const show = t.type === 'password';
+  t.type = show ? 'text' : 'password'; $('#tok-eye').textContent = show ? '숨기기' : '보기';
+});
+$('#login-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const t = $('#tok').value.trim();
+  const err = $('#login-err');
+  if (!t) { err.hidden = false; err.textContent = '토큰을 붙여넣어 주세요.'; return; }
+  const btn = $('#login-btn'); btn.disabled = true; btn.textContent = '확인하는 중…';
+  try { await connect(t, $('#remember').checked); $('#tok').value = ''; }
+  catch (e2) { S.token = null; err.hidden = false; err.textContent = e2.status === 401 ? '토큰이 올바르지 않아요. 복사할 때 빠진 글자가 없는지 확인해 주세요.' : errText(e2); }
+  finally { btn.disabled = false; btn.textContent = '연결하기'; }
+});
+$('#logout').addEventListener('click', () => {
+  if (isDirty() && !window.confirm('저장 안 된 변경사항이 있어요. 그래도 로그아웃할까요?')) return;
+  dropToken();
+  Object.assign(S, { token: null, user: null, doc: null, items: [], base: [], sha: null, open: null, snap: null, isNew: false, deploy: null });
+  renderBar();
+  showLogin();
+});
+$('#add').addEventListener('click', addNew);
+$('#sitepv').addEventListener('toggle', renderPreview);
+
+const list = $('#list');
+list.addEventListener('click', e => {
+  const chip = e.target.closest('[data-icon]');
+  if (chip) {
+    const ed = chip.closest('.ed'), it = byKey(Number(ed.dataset.k));
+    it.icon = chip.dataset.icon;
+    ed.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === chip));
+    $('[data-f="icon"]', ed).value = '';
+    updateCard(it._k); afterChange();
+    return;
+  }
+  const cmd = e.target.closest('[data-cmd]');
+  if (cmd) { runCmd(cmd.dataset.cmd, $('.rt', cmd.closest('.ed'))); return; }
+  const b = e.target.closest('[data-act]');
+  if (!b) return;
+  const act = b.dataset.act;
+  if (act === 'reload') { loadNews(); return; }
+  const card = b.closest('.card'); if (!card) return;
+  const k = Number(card.dataset.k), it = byKey(k);
+  if (act === 'edit') openEditor(k);
+  else if (act === 'up') move(k, -1);
+  else if (act === 'down') move(k, 1);
+  else if (act === 'hide') {
+    it.hidden = !it.hidden;
+    const box = $('.ed [data-f="hidden"]', card); if (box) box.checked = it.hidden;
+    updateCard(k); afterChange();
+  }
+  else if (act === 'del') removeItem(k);
+  else if (act === 'done') closeEditor(true);
+  else if (act === 'cancel') cancelEditor();
+  else if (act === 'month') { const inp = $('#ed-date', card); inp.value = thisMonth(); onField(inp); }
+});
+list.addEventListener('mousedown', e => { if (e.target.closest('[data-cmd]')) e.preventDefault(); });
+list.addEventListener('input', e => { if (e.target.closest('[data-f]')) onField(e.target.closest('[data-f]')); });
+list.addEventListener('change', e => { if (e.target.matches('[data-f="hidden"]')) onField(e.target); });
+list.addEventListener('keydown', e => {
+  if (e.target.matches('.rt') && e.key === 'Enter') e.preventDefault();
+  if (e.key === 'Escape' && S.open != null) closeEditor(true);
+});
+list.addEventListener('paste', e => {
+  if (!e.target.closest('.rt')) return;
+  e.preventDefault();
+  const text = (e.clipboardData || window.clipboardData).getData('text/plain').replace(/\s+/g, ' ');
+  document.execCommand('insertText', false, text);
+});
+$('#bar').addEventListener('click', e => {
+  const b = e.target.closest('[data-bar]'); if (!b) return;
+  if (b.dataset.bar === 'save') save();
+  else if (b.dataset.bar === 'revert') {
+    if (!window.confirm('저장하지 않은 변경사항을 모두 되돌릴까요?')) return;
+    S.items = S.base.map(x => Object.assign({}, x)); S.open = null; S.snap = null; S.isNew = false;
+    renderAll();
+  } else if (b.dataset.bar === 'close') { S.deploy = null; clearInterval(tick); renderBar(); }
+});
+document.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's' && !$('#app').hidden) { e.preventDefault(); save(); }
+});
+window.addEventListener('beforeunload', e => { if (isDirty()) { e.preventDefault(); e.returnValue = ''; } });
+
+/* ---------------- 시작 ---------------- */
+(async () => {
+  const t = loadToken();
+  if (!t) { showLogin(); return; }
+  try { await connect(t); }
+  catch (e) {
+    if (e.status === 401) { dropToken(); showLogin('저장된 토큰이 만료됐거나 사용할 수 없어요. 새 토큰을 넣어 주세요.'); }
+    else showLogin(errText(e));
+  }
+})();
+
+window.__sasslAdmin = { cleanRich, toItem, strip, toB64, fromB64, S };   // 점검용
+})();
+</script>
+</body>
+</html>
