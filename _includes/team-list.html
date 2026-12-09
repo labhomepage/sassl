@@ -1,0 +1,45 @@
+{%- comment -%}
+  Team 구성원 목록
+  - 내용은 _data/team.json 에 있음 → 관리자 페이지(/sassl/admin/)에서 편집
+  - 그룹마다 제목(## ...)과 카드 묶음이 나오고, 그룹 사이에는 구분 띠(section)가 들어감
+  - layout: wide = 넓은 카드(team-grid), narrow = 좁은 카드(team-grid-narrow)
+  - 카드 모양(색·크기)은 team/index.md 의 <style> 에서 수정
+{%- endcomment -%}
+{%- capture base %}{{ site.url }}{{ site.baseurl }}/{% endcapture -%}
+{%- for g in site.data.team.groups %}
+{%- unless forloop.first %}
+
+{% include section.html %}
+{%- endunless %}
+
+## {{ g.title }}
+<div class="{% if g.layout == 'narrow' %}team-grid-narrow{% else %}team-grid{% endif %}">
+{%- for m in g.members %}
+{%- unless m.hidden %}
+  <div class="member-card">
+    {%- if m.photo and m.photo != "" %}
+    {%- assign src = m.photo %}{% unless src contains '://' %}{% assign src = base | append: src %}{% endunless %}
+    <img src="{{ src }}" alt="{{ m.name | escape_once }}" class="member-photo">
+    {%- endif %}
+    <div class="member-info">
+      <h3 class="member-name">{{ m.name }}{% if m.name_en and m.name_en != "" %} <span class="{% if g.layout == 'narrow' %}member-name-en-block{% else %}member-name-en{% endif %}">({{ m.name_en }})</span>{% endif %}</h3>
+      <p class="member-role">{{ m.role }}</p>
+      {%- for d in m.details %}
+      <p class="member-detail"><b>{{ d.label }}:</b> {{ d.value }}</p>
+      {%- endfor %}
+      {%- if m.research.size > 0 %}
+      <div class="member-detail">
+        <b>Research:</b>
+        <ul class="member-research-list">
+          {%- for r in m.research %}
+          <li>{{ r }}</li>
+          {%- endfor %}
+        </ul>
+      </div>
+      {%- endif %}
+    </div>
+  </div>
+{%- endunless %}
+{%- endfor %}
+</div>
+{%- endfor %}

@@ -1,0 +1,290 @@
+{
+  "about": "Team 페이지 구성원 목록입니다. 관리자 페이지(labhomepage.github.io/sassl/admin/)에서 편집하세요. groups 순서대로 제목과 카드가 나오고, layout이 narrow면 좁은 카드(학부연구생), wide면 넓은 카드입니다.",
+  "groups": [
+    {
+      "title": "M.S. Students",
+      "layout": "wide",
+      "members": [
+        {
+          "name": "정성훈",
+          "name_en": "Jung, Sunghoon",
+          "photo": "images/ms1.png",
+          "role": "M.S. Student",
+          "details": [
+            {
+              "label": "Email",
+              "value": "wjdtjdgns404@naver.com"
+            }
+          ],
+          "research": [
+            "Bond performance of GFRP rebar and CO2 cured concrete"
+          ],
+          "note": "",
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "title": "Undergraduate Researchers (Senior)",
+      "layout": "narrow",
+      "members": [
+        {
+          "name": "김주영",
+          "name_en": "Kim, Juyoung",
+          "photo": "images/김주영.png",
+          "role": "Senior",
+          "details": [
+            {
+              "label": "Email",
+              "value": "juyong1229@gmail.com"
+            }
+          ],
+          "research": [],
+          "note": "",
+          "hidden": false
+        },
+        {
+          "name": "박채영",
+          "name_en": "Park, Chaeyoung",
+          "photo": "images/박채영.jpg",
+          "role": "Senior",
+          "details": [
+            {
+              "label": "Email",
+              "value": "chae05220@naver.com"
+            }
+          ],
+          "research": [],
+          "note": "",
+          "hidden": false
+        },
+        {
+          "name": "정민경",
+          "name_en": "Jung, Minkyung",
+          "photo": "images/정민경.png",
+          "role": "Senior",
+          "details": [
+            {
+              "label": "Email",
+              "value": "alsrudwjddoli@naver.com"
+            }
+          ],
+          "research": [],
+          "note": "",
+          "hidden": false
+        },
+        {
+          "name": "허진영",
+          "name_en": "Heo, Jinyoung",
+          "photo": "images/허진영.jpg",
+          "role": "Senior",
+          "details": [
+            {
+              "label": "Email",
+              "value": "gjwlsdud021210@naver.com"
+            }
+          ],
+          "research": [],
+          "note": "",
+          "hidden": false
+        },
+        {
+          "name": "황해원",
+          "name_en": "Hwang, Haewon",
+          "photo": "images/황해원.jpg",
+          "role": "Senior",
+          "details": [
+            {
+              "label": "Email",
+              "value": "hwanghw512@naver.com"
+            }
+          ],
+          "research": [],
+          "note": "",
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "title": "Undergraduate Researchers (Junior)",
+      "layout": "narrow",
+      "members": [
+        {
+          "name": "윤성수",
+          "name_en": "Yoon, Seongsu",
+          "photo": "images/윤성수.jpg",
+          "role": "Junior",
+          "details": [
+            {
+              "label": "Email",
+              "value": "yss031226@naver.com"
+            }
+          ],
+          "research": [],
+          "note": "",
+          "hidden": false
+        },
+        {
+          "name": "금승우",
+          "name_en": "Geum, Seungwoo",
+          "photo": "images/금승우.jpg",
+          "role": "Junior",
+          "details": [
+            {
+              "label": "Email",
+              "value": "rmatmddn0815@naver.com"
+            }
+          ],
+          "research": [],
+          "note": "",
+          "hidden": false
+        },
+        {
+          "name": "백종우",
+          "name_en": "Baek, Jongwoo",
+          "photo": "images/백종우.jpg",
+          "role": "Junior",
+          "details": [
+            {
+              "label": "Email",
+              "value": "baekjohn8821@gmail.com"
+            }
+          ],
+          "research": [],
+          "note": "",
+          "hidden": false
+        },
+        {
+          "name": "손현우",
+          "name_en": "Son, Hyunwoo",
+          "photo": "images/손현우.jpg",
+          "role": "Junior",
+          "details": [
+            {
+              "label": "Email",
+              "value": "mn030307@gmail.com"
+            }
+          ],
+          "research": [],
+          "note": "",
+          "hidden": false
+        },
+        {
+          "name": "조현민",
+          "name_en": "Cho, Hyunmin",
+          "photo": "images/조현민.jpg",
+          "role": "Junior",
+          "details": [
+            {
+              "label": "Email",
+              "value": "whgusals0808@naver.com"
+            }
+          ],
+          "research": [],
+          "note": "",
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "title": "Collaborating Researchers",
+      "layout": "wide",
+      "members": [
+        {
+          "name": "최창식 교수",
+          "name_en": "Choi, Chang-Sik",
+          "photo": "images/최창식 교수.jpg",
+          "role": "Professor",
+          "details": [
+            {
+              "label": "Affiliation",
+              "value": "Dept. of Architectural Engineering, Hanyang University"
+            }
+          ],
+          "research": [],
+          "note": "",
+          "hidden": false
+        },
+        {
+          "name": "배백일 교수",
+          "name_en": "Bae, Baek-Il",
+          "photo": "images/배백일 교수.jpg",
+          "role": "Professor",
+          "details": [
+            {
+              "label": "Affiliation",
+              "value": "Dept. of Architectural and Urban Engineering, Hanyang Cyber University"
+            }
+          ],
+          "research": [],
+          "note": "",
+          "hidden": false
+        },
+        {
+          "name": "정주홍 교수",
+          "name_en": "Jung, Joo-Hong",
+          "photo": "images/정주홍 교수.jpg",
+          "role": "Professor",
+          "details": [
+            {
+              "label": "Affiliation",
+              "value": "Dept. of Architectural Engineering, Daejin University"
+            }
+          ],
+          "research": [],
+          "note": "",
+          "hidden": false
+        },
+        {
+          "name": "석승욱 교수",
+          "name_en": "Seok, Seungwook",
+          "photo": "images/석승욱 교수.jpg",
+          "role": "Professor",
+          "details": [
+            {
+              "label": "Affiliation",
+              "value": "Dept. of Architectural Engineering, Gachon University"
+            }
+          ],
+          "research": [],
+          "note": "",
+          "hidden": false
+        },
+        {
+          "name": "서형원 교수",
+          "name_en": "Suh, Heongwon",
+          "photo": "images/서형원 교수.jpg",
+          "role": "Professor",
+          "details": [
+            {
+              "label": "Affiliation",
+              "value": "Dept. of Architectural Engineering, Pusan National University"
+            }
+          ],
+          "research": [],
+          "note": "",
+          "hidden": false
+        },
+        {
+          "name": "이장재 박사",
+          "name_en": "Lee, Jangjae",
+          "photo": "images/collab1.JPG",
+          "role": "Postdoctoral Researcher",
+          "details": [
+            {
+              "label": "Affiliation",
+              "value": "University of Houston"
+            }
+          ],
+          "research": [
+            "Community/infrastructure resilience",
+            "Application of machine learning to RC structure",
+            "Mitigation of damage from natural hazard"
+          ],
+          "note": "",
+          "hidden": false
+        }
+      ]
+    }
+  ]
+}

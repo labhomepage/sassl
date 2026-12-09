@@ -1,0 +1,50 @@
+{%- comment -%}
+  Professor 페이지 아래쪽 목록 5개 (Education · Experience · Technical Activity · Honors and Awards · Journal Reviewer)
+  - 내용은 _data/professor.json 에 있음 → 관리자 페이지(/sassl/admin/)에서 편집
+  - 마크다운 목록으로 만들어짐: {{ br }} = 줄 끝 공백 2칸(줄바꿈). 편집기가 공백을 지워도 안전하도록 변수로 넣음
+  - 위쪽 사진·이름·연락처는 professor/index.md 에 그대로 있음
+{%- endcomment -%}
+{%- assign P = site.data.professor %}
+{%- assign br = "  " %}
+{% include section.html %}
+
+## Education
+{% for e in P.education %}{% unless e.hidden %}
+- **{{ e.degree }}**, {{ e.school }}{{ br }}
+  {{ e.period }}{% if e.thesis_en and e.thesis_en != "" %}{{ br }}
+  {{ e.thesis_label }}: *{{ e.thesis_en }}*{% endif %}{% if e.thesis_ko and e.thesis_ko != "" %}{{ br }}
+  <span style="color:#666;">{{ e.thesis_ko }}</span>{% endif %}
+{% endunless %}{% endfor %}
+
+{% include section.html %}
+
+## Experience
+{%- for x in P.experience %}{% unless x.hidden %}
+- **{{ x.org }}**{{ br }}
+  {{ x.role_en }}{{ br }}
+  {{ x.role_ko }}{{ br }}
+  {{ x.period }}
+{%- endunless %}{% endfor %}
+
+{% include section.html %}
+
+## Technical Activity
+{%- for a in P.activities %}{% unless a.hidden %}
+- **{{ a.title }}**{{ br }}
+  {{ a.period }}
+{%- endunless %}{% endfor %}
+
+{% include section.html %}
+
+## Honors and Awards
+{%- for a in P.awards %}{% unless a.hidden %}
+- **{{ a.title }}**{{ br }}
+  {{ a.detail }}
+{%- endunless %}{% endfor %}
+
+{% include section.html %}
+
+## Journal Reviewer
+{%- for r in P.reviewer %}{% unless r.hidden %}
+- *{{ r.journal }}* — {{ r.publisher }}
+{%- endunless %}{% endfor %}

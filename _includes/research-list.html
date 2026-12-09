@@ -1,0 +1,35 @@
+{%- comment -%}
+  Research 연구 분야 카드
+  - 내용은 _data/research.json 에 있음 → 관리자 페이지(/sassl/admin/)에서 편집
+  - 카드 모양(색·크기)은 research/index.md 의 <style> 에서 수정
+{%- endcomment -%}
+<div class="research-container">
+{%- for a in site.data.research.areas %}
+{%- unless a.hidden %}
+
+  <div class="research-item">
+    {%- if a.image and a.image != "" %}
+    {%- assign src = a.image %}{% unless src contains '://' %}{% assign src = site.baseurl | append: '/' | append: src %}{% endunless %}
+    <div class="research-figure">
+      <img src="{{ src }}" alt="{{ a.alt | default: a.title_en | escape_once }}">
+    </div>
+    {%- endif %}
+    <div class="research-body">
+      <h3 class="research-title-en">{{ a.title_en }}</h3>
+      <p class="research-title-ko">{{ a.title_ko }}</p>
+      <div class="research-divider"></div>
+      <p class="research-desc-en">{{ a.desc_en }}</p>
+      <p class="research-desc-ko">{{ a.desc_ko }}</p>
+      {%- if a.points.size > 0 %}
+      <ul class="research-list">
+        {%- for p in a.points %}
+        <li><span class="li-en">{{ p.en }}</span><span class="li-ko">{{ p.ko }}</span></li>
+        {%- endfor %}
+      </ul>
+      {%- endif %}
+    </div>
+  </div>
+{%- endunless %}
+{%- endfor %}
+
+</div>

@@ -1,0 +1,425 @@
+{
+  "about": "Publications 페이지에서 직접 입력하는 논문 목록입니다(SCI(E)는 ORCID에서 자동). 관리자 페이지(labhomepage.github.io/sassl/admin/)에서 편집하세요. 위에 있을수록 먼저 보이고 번호는 자동입니다.",
+  "under_review": [
+    {
+      "text": "<strong><u>Son, D. H.</u></strong>, Lee, M. S., Choi, C. S., Lee, J., Bae, B. I.* (2026). Horizontal Shear Strength of Composite Concrete Beams under Positive and Negative Bending Moments. <em>Engineering Structures</em>",
+      "if": "IF: 7.6 (Q1)",
+      "status": "Under Review"
+    },
+    {
+      "text": "<strong><u>Son, D. H.</u></strong>, Bae, B. I.* (2026). Theoretical Modeling of Stiffness Reduction Mechanisms in Vertically Divided RC Shear Walls by Finite Element Analysis. <em>Journal of Building Engineering</em>",
+      "if": "IF: 8.1 (Q1)",
+      "status": "Under Review"
+    },
+    {
+      "text": "Lee, J., <strong><u>Son, D. H.*</u></strong> (2026). Knowledge Transfer Predictive Model for the Shear Capacity of Steel Fiber Reinforced Concrete Beams without Stirrups. <em>Engineering Structures</em>",
+      "if": "IF: 7.6 (Q1)",
+      "status": "Under Review"
+    },
+    {
+      "text": "<strong><u>Son, D. H.</u></strong>, Lee, M. S., Choi, C. S., Kim, S. Y., Bae, B. I.* (2026). Flexural Retrofit Design of Existing Reinforced Concrete Structural Walls with a Boundary Element Retrofit. <em>International Journal of Concrete Structures and Materials</em>",
+      "if": "IF: 4.6 (Q1)",
+      "status": "Accepted"
+    }
+  ],
+  "scopus": [
+    {
+      "text": "정희진, 이문석, 김문희, <strong><u>손동희</u></strong>, 최창식, 배백일. (2026). 프리캐스트 콘크리트 보-기둥 연성접합부의 강섬유 보강에 따른 횡보강 상세 완화 효과 및 내진성능평가. 콘크리트학회 논문집, 38(5), 611-619.",
+      "doi": "https://doi.org/10.4334/JKCI.2026.38.5.611"
+    },
+    {
+      "text": "오채연, 이문석, <strong><u>손동희</u></strong>, 최창식, 배백일. (2026). 삼축 응력을 받는 강섬유 보강 콘크리트의 재료적 특성에 따른 강도 기준 개선에 대한 연구. 콘크리트학회 논문집, 38(4), 481-489.",
+      "doi": "https://doi.org/10.4334/JKCI.2026.38.4.481"
+    },
+    {
+      "text": "김유민, 이문석, <strong><u>손동희</u></strong>, 배백일, 최창식. (2026). 폴리프로필렌 섬유의 형상 및 혼입률에 따른 섬유보강 콘크리트의 온도별 기계적 성능 평가. 콘크리트학회 논문집, 38(2), 129-137.",
+      "doi": "https://doi.org/10.4334/JKCI.2026.38.2.129"
+    },
+    {
+      "text": "조성원, 이문석, <strong><u>손동희</u></strong>, 배백일, 최창식 (2026). 비선형 유한요소해석을 통한 PC 보강재가 삽입된 슬래브 계면의 균열각 변화에 따른 뚫림전단강도 평가. 콘크리트학회 논문집, 38(1), 31-39.",
+      "doi": "https://doi.org/10.4334/JKCI.2026.38.1.031"
+    },
+    {
+      "text": "정유진, 이문석, <strong><u>손동희</u></strong>, 배백일, 최창식. (2025). 분리타설구간에 180도 표준갈고리 철근으로 겹침이음된 슬래브에 대한 이음길이 영향 분석. 콘크리트학회 논문집, 37(6), 747-755.",
+      "doi": "https://doi.org/10.4334/JKCI.2025.37.6.747"
+    },
+    {
+      "text": "오경수, <strong><u>손동희</u></strong>, 최현기, 배백일, 최창식. (2024). 크기효과를 고려한 강섬유 콘크리트 보의 전단강도 분석. 콘크리트학회 논문집, 36(4), 367-374.",
+      "doi": "https://doi.org/10.4334/JKCI.2024.36.4.367"
+    },
+    {
+      "text": "주조린, 이문석, <strong><u>손동희</u></strong>, 최창식, 최현기, 배백일. (2024). 피복두께와 강섬유 혼입률에 따른 초고성능 콘크리트의 균열거동과 인장증강효과. 대한건축학회논문집, 40(1), 235-243.",
+      "doi": "https://doi.org/10.5659/JAIK.2024.40.1.235"
+    },
+    {
+      "text": "박성준, <strong><u>손동희</u></strong>, 배백일, 정다운, 최창식. (2023). 전단키를 갖는 프리캐스트 콘크리트 합성보의 수평전단강도. 콘크리트학회 논문집, 35(6), 625-633.",
+      "doi": "https://doi.org/10.4334/JKCI.2023.35.6.625"
+    },
+    {
+      "text": "이혜원, <strong><u>손동희</u></strong>, 배백일, 최창식. (2023). 직접전단 시험을 통한 분리타설된 강섬유 보강 콘크리트의 전단마찰강도 분석. 대한건축학회논문집, 39(10), 243-250.",
+      "doi": "https://doi.org/10.5659/JAIK.2023.39.10.243"
+    },
+    {
+      "text": "유진규, <strong><u>손동희</u></strong>, 배백일, 유창기, 최창식 (2023). 겹침이음실험을 통한 삼중나노소재 혼입 철근콘크리트보의 부착성능에 대한 실험적 고찰. 대한건축학회 논문집, 39(10), 235-242.",
+      "doi": "https://doi.org/10.5659/JAIK.2023.39.10.235"
+    },
+    {
+      "text": "<strong><u>손동희</u></strong>, 정다운, 유무영, 배백일, 최창식 (2022). 확대머리철근이 정착된 강섬유 보강 콘크리트 외부 보-기둥 접합부의 내진성능. 대한건축학회 논문집, 38(11), 307-315.",
+      "doi": "https://doi.org/10.5659/JAIK.2022.38.11.307"
+    },
+    {
+      "text": "<strong><u>손동희</u></strong>, 유무영, 배백일, 최창식 (2022). 단부 파쇄 후 수직철근 보강공법이 적용된 2층 철근콘크리트 구조벽체의 휨 거동 특성. 대한건축학회 논문집, 38(10), 283-291.",
+      "doi": "https://doi.org/10.5659/JAIK.2022.38.10.283"
+    },
+    {
+      "text": "김종규, <strong><u>손동희</u></strong>, 배백일, 엄순섭, 최창식 (2022). 반복하중을 받는 조립형 CFT 기둥의 리브길이에 따른 휨 성능 평가. 대한건축학회 논문집, 38(6), 213-220.",
+      "doi": "https://doi.org/10.5659/JAIK.2022.38.6.213"
+    },
+    {
+      "text": "유별이, <strong><u>손동희</u></strong>, 배백일, 엄순섭, 최창식. (2022). 조립형 CFT 기둥의 리브 길이에 따른 중심 압축 성능. 콘크리트학회 논문집, 34(2), 143-151.",
+      "doi": "https://doi.org/10.4334/JKCI.2022.34.2.143"
+    },
+    {
+      "text": "안효준, <strong><u>손동희</u></strong>, 정주홍, 최창식. (2021). 매크로 합성섬유를 혼입한 데크슬래브의 열적특성. 콘크리트학회 논문집, 33(4), 373-380.",
+      "doi": "https://doi.org/10.4334/JKCI.2021.33.4.373"
+    },
+    {
+      "text": "이문석, 정주홍, <strong><u>손동희</u></strong>, 최창식. (2020). 매크로 합성섬유를 혼입한 철근콘크리트 슬래브의 휨 강도평가. 대한건축학회논문집, 36(12), 241-248.",
+      "doi": "https://doi.org/10.5659/JAIK.2020.36.12.241"
+    },
+    {
+      "text": "<strong><u>손동희</u></strong>, 정주홍, 좌동훈, 이종민, 최창식. (2018). 일체형 전단보강재로 보강된 철근콘크리트 보의 전단강도에 대한 실험적 연구. 콘크리트학회 논문집, 30(5), 543-551.",
+      "doi": "https://doi.org/10.4334/JKCI.2018.30.5.543"
+    }
+  ],
+  "domestic": [
+    {
+      "text": "<strong><u>손동희</u></strong> (2025). 유한요소해석에 의한 단부파쇄 후 수직철근이 보강된 철근콘크리트 전단벽의 휨 보강설계기법 제안. 교통건축 논문집, 8(1), 1-6.",
+      "doi": ""
+    },
+    {
+      "text": "송성휘, <strong><u>손동희</u></strong>, 배백일, 최창식. (2023). 일반 철근 배근 상세를 갖는 강섬유 보강 콘크리트 연결보의 전단강도 평가. 한국구조물진단유지관리공학회 논문집, 27(1), 37-45.",
+      "doi": "https://doi.org/10.11112/jksmi.2023.27.1.37"
+    },
+    {
+      "text": "황보동선, <strong><u>손동희</u></strong>, 배백일, 최창식 (2022). 반복하중을 받는 수직분할된 철근콘크리트 전단벽의 강성저감효과. 한국구조물진단유지관리공학회 논문집, 26(3), 103-110.",
+      "doi": "https://doi.org/10.11112/jksmi.2022.26.3.103"
+    },
+    {
+      "text": "최지윤, <strong><u>손동희</u></strong>, 배백일, 최창식 (2022). 반복하중을 받는 대각보강된 철근콘크리트 연결보의 강섬유 형상비와 혼입률에 따른 이력거동. 한국구조물진단유지관리공학회 논문집, 26(3), 84-91.",
+      "doi": "https://doi.org/10.11112/jksmi.2022.26.3.84"
+    },
+    {
+      "text": "배백일, <strong><u>손동희</u></strong>, 최현기, 정형석, 최창식 (2021). 이음된 초고강도 강섬유보강콘크리트 보의 휨강도에 관한 실험적 연구. 한국구조물진단유지관리공학회 논문집.",
+      "doi": "https://doi.org/10.11112/jksmi.2021.25.6.76"
+    }
+  ],
+  "intl": [
+    {
+      "text": "<strong><u>Son, D. H.</u></strong> (2026). Data-Efficient Shear Strength Prediction of SFRC Beams without Stirrups Using Transfer Learning from Reinforced Concrete, 15th International Symposium on Architectural Interchanges in Asia, October, 2026, Daejeon, Korea",
+      "doi": ""
+    },
+    {
+      "text": "Kim, M. H., Lee, M. S., <strong><u>Son, D. H.</u></strong>, Choi, C. S. (2026). Ductility Evaluation based on Transverse Reinforcement Details of Steel Fiber-Reinforced Internal Precast Beam-Column Ductile Joint, 15th International Symposium on Architectural Interchanges in Asia, October, 2026, Daejeon, Korea",
+      "doi": ""
+    },
+    {
+      "text": "<strong><u>Son, D. H.</u></strong>, Jeong, D. U., Choi, C. S., (2024) Mechanical Performance of Concrete Incorporated with Triple Hybrid Nanomaterials: Assessment on the bond Characteristics, 14th International Symposium on Architectural Interchanges in Asia, September",
+      "doi": ""
+    },
+    {
+      "text": "<strong><u>Son, D. H.</u></strong>, Bae, B. I., Choi, C. S., (2024) Seismic Retrofitting of Reinforced Concrete Walls through Vertical Division: Evaluating Stiffness Reduction and Load Redistribution Effect, 18th World Conference Earthquake Engineering, July",
+      "doi": ""
+    },
+    {
+      "text": "Kim, H., Choi, C. S., Seok, S., <strong><u>Son, D. H.</u></strong>, Lee, L. H., (2022) Verification of Vertically Divided walls through Finite Element Analysis, 13th International Symposium on Architectural Interchanges in Asia, November",
+      "doi": ""
+    },
+    {
+      "text": "You, B. I., <strong><u>Son, D. H.</u></strong>, Bae, B. I., Choi, C. S. (2021). Strength Evaluation of Prefabricated CFTs with saw-toothed Ribs., 11th International Symposium on Steel Structures, November, 2021, Jeju, Korea",
+      "doi": ""
+    },
+    {
+      "text": "<strong><u>Son, D. H.</u></strong>, Choi, C. S., Min, N. K., Lee, D. W. (2018). Shear Performance of RC Beam with Integrated Shear Reinforcement, 12th International Symposium on Architectural Interchanges in Asia, October, 2018, Pyeongchang, Korea",
+      "doi": ""
+    }
+  ],
+  "domconf": [
+    {
+      "text": "Kim, J. H., Lee, M. S., <strong><u>Son, D. H.</u></strong>, Bae, B. I., Choi, C. S. (2026). Effect of Flexural Reinforcement Ratio on Punching Shear Strength in Steel Fiber-Reinforced PC Composite Flat Plates. Proceedings of the Korea Concrete Institute, 38(2).",
+      "doi": ""
+    },
+    {
+      "text": "Shim, S. H., Lee, M. S., <strong><u>Son, D. H.</u></strong>, Bae, B. I., Choi, C. S. (2026). Bond Behavior between Rebar and Concrete with Transverse Reinforcement according to Steel Fiber Volume Fraction. Proceedings of the Korea Concrete Institute, 38(2).",
+      "doi": ""
+    },
+    {
+      "text": "Kim, Y. W., Kim, S. Y., Lee, M. S., <strong><u>Son, D. H.</u></strong>, Bae, B. I., Choi, C. S. (2026). Effect of Steel Fiber Volume Fraction on Tension Stiffening Coefficient of UHPC Beams. Proceedings of the Korea Concrete Institute, 38(2).",
+      "doi": ""
+    },
+    {
+      "text": "Won, J. H., Kim, J. H., Lee, M. S., <strong><u>Son, D. H.</u></strong>, Bae, B. I., Choi, C. S. (2026). Analysis of Fracture Characteristics of Triple Nano-Reinforced Concrete under Triaxial Compression. Proceedings of the Korea Concrete Institute, 38(2).",
+      "doi": ""
+    },
+    {
+      "text": "Kim, S. Y., Lee, M. S., <strong><u>Son, D. H.</u></strong>, Bae, B. I., Choi, C. S. (2026). Effect of Four-Sided Beam Confinement on Shear Strength of Precast Interior Beam-Column Joints. Proceedings of the Korea Concrete Institute, 38(2).",
+      "doi": ""
+    },
+    {
+      "text": "<strong><u>Son, D. H.</u></strong>, Bae, B. I., Lee, M. S., Choi, C. S. (2026). Shear Strength Prediction of Steel Fiber Reinforced Concrete Beams without Stirrups Using Heterogeneous Transfer Learning. Proceedings of the Korea Concrete Institute, 38(2).",
+      "doi": ""
+    },
+    {
+      "text": "Jung, S. H., <strong><u>Son, D. H.</u></strong> (2026). Evaluation of Mechanical Properties of CO<sub>2</sub>-Cured Concrete with Different Recycled Coarse Aggregate Replacement Ratios. Proceedings of the Korea Concrete Institute, 38(2).",
+      "doi": ""
+    },
+    {
+      "text": "Jung, S. H., <strong><u>Son, D. H.</u></strong> (2026). Evaluation of Uniaxial Compressive Behavior of Recycled Aggregate Concrete Subjected to CO<sub>2</sub> Carbonation Curing. Proceedings of Architectural Institute of Korea, 46(2).",
+      "doi": ""
+    },
+    {
+      "text": "Kim, J. Y., Heo, J. Y., Jung, S. H., <strong><u>Son, D. H.</u></strong> (2026). Mechanical Performance Evaluation of Carbonation Cured Recycled Coarse Aggregate Concrete by Replacement Ratio. Proceedings of Architectural Institute of Korea, 46(2).",
+      "doi": ""
+    },
+    {
+      "text": "Park, C. Y., Jeong, M. K., Hwang, H. W., <strong><u>Son, D. H.</u></strong> (2026). Seismic Performance Evaluation of Reinforced Concrete Coupling Beams with Alternative Details Using Finite Element Analysis. Proceedings of Architectural Institute of Korea, 46(2).",
+      "doi": ""
+    },
+    {
+      "text": "<strong><u>Son, D. H.</u></strong> (2026). Strengthening Techniques for Existing Reinforced Concrete Shear Walls in Vertical Extension Remodeling of Apartment Buildings. 2026 Fall Conference of the Korea Institute for Structural Maintenance and Inspection.",
+      "doi": ""
+    },
+    {
+      "text": "Jung, S. H., <strong><u>Son, D. H.</u></strong> (2026). Evaluation of Mechanical Properties of Recycled Coarse Aggregate Concrete Subjected to CO<sub>2</sub> Curing. Proceedings of Korea Institute for Structural Maintenance and Inspection, 30(2), 93.",
+      "doi": ""
+    },
+    {
+      "text": "Cheon, W. J., Jeong, S. H., Toor, M. H. Y., Seo, S. Y., <strong><u>Son, D. H.</u></strong>, (2026) Analysis of Acoustic Emission Characteristics during Damage Progress in FRP Sheet-Strengthened Reinforced Concrete Columns, Proceedings of Korea Institute for Structural Maintenance and Inspection, 30(2), 132.",
+      "doi": ""
+    },
+    {
+      "text": "<strong><u>Son, D. H.</u></strong>, (2025) Load Redistribution Effect of Existing Reinforced Concrete Structural Wall System Applying Vertical Division Technique Concrete Research Committee, 2025 Spring Conference of the Korea Concrete Institute.",
+      "doi": ""
+    },
+    {
+      "text": "<strong><u>Son, D. H.</u></strong>, (2025) Safety Assurance Strategies for Existing Reinforced Concrete Shear Walls in Vertical Extension Remodeling of Apartment Buildings, Early-Career Researchers Networking Session, 2025 Spring Conference of the Architectural Institute of Korea",
+      "doi": ""
+    },
+    {
+      "text": "Cho, S. W., Lee, M. S., <strong><u>Son, D. H.</u></strong>, Bae. B. I., Choi C. S. (2025). Nonlinear Finite Element Analysis of Punching Shear Strength in Flat Plate slabs with PC Head. Proceedings of Korea Institute for Structural Maintenance and Inspection, 29(2), 100",
+      "doi": ""
+    },
+    {
+      "text": "<strong><u>Son, D. H.</u></strong>, Lee, M. S., Bae. B. I., Choi C. S. (2025). Flexural Retrofit Design of Reinforced Concrete Shear Walls Using Finite Element Analysis. Proceedings of Korea Institute for Structural Maintenance and Inspection, 29(2), 105",
+      "doi": ""
+    },
+    {
+      "text": "Jung, Y. J., Lee, M. S., <strong><u>Son, D. H.</u></strong>, Bae. B. I., Choi C. S. (2025). Lap Splice Length Effect of 180-Degree Standard Hooked Bars in Precast Concrete Slabs. Proceedings of Korea Institute for Structural Maintenance and Inspection, 29(2), 111",
+      "doi": ""
+    },
+    {
+      "text": "Lee, M. S., <strong><u>Son, D. H.</u></strong>, Bae, B. I., Choi, C. S. (2025). Analysis of Effective Tensile Cross-Sectional Area of UHPC according to Steel Fiber. Proceeding of the Korea Concrete Institute, 37(1), 105-106",
+      "doi": ""
+    },
+    {
+      "text": "Jeong, H. J. Lee, M. S. <strong><u>Son, D. H.</u></strong>, Bae, B. I., Choi, C. S. (2025). A Study on the Reduction of Transverse Reinforcement Detailing and the Shear Strain of Joints with Steel Fiber Reinforced Ductile Connections, Proceeding of the Korea Concrete Institute, 37(2), 79-80",
+      "doi": ""
+    },
+    {
+      "text": "<strong><u>Son, D. H.</u></strong>, Bae, B. I., Choi, C. S. (2025). Statistical Analysis on the Mitigation of Size Effect in Steel Fiber Reinforced Concrete Beams Based on Data Filtering, Proceeding of the Korea Concrete Institute, 37(2), 51-52",
+      "doi": ""
+    },
+    {
+      "text": "Ha, S. J., <strong><u>Son, D. H.</u></strong> (2025). Seismic behavior evaluation of FRP reinforced concrete columns using finite element analysis. Proceedings of Korea Institute for Structural Maintenance and Inspection, 29(1), 76.",
+      "doi": ""
+    },
+    {
+      "text": "<strong><u>Son, D. H.</u></strong>, Ha, S. J., Bae, B. I., Choi, C. S. (2025). Analytical study on the stiffness reduction effect according to upper boundary conditions of vertically divided RC shear walls. Proceedings of Korea Institute for Structural Maintenance and Inspection, 29(1), 68.",
+      "doi": ""
+    },
+    {
+      "text": "Jeong, H. J., <strong><u>Son, D. H.</u></strong>, Bae, B. I., Lee, M. S., Choi, C. S. (2025). Shear strength analysis according to connection details such as splices of reinforcement and development in internal joints of precast concrete. Proceedings of Korea Institute for Structural Maintenance and Inspection, 29(1), 88.",
+      "doi": ""
+    },
+    {
+      "text": "Cho, S. W., Lee, M. S., <strong><u>Son, D. H.</u></strong>, Bae, B. I., Choi, C. S. (2025). Analytical study on the variation of punching shear crack angles at the interface of different compressive strength concrete in flat plates with PC shear member. Proceedings of Korea Institute for Structural Maintenance and Inspection, 29(1), 30.",
+      "doi": ""
+    },
+    {
+      "text": "Kim, Y. M., Lee, M. S., <strong><u>Son, D. H.</u></strong>, Bae, B. I., Choi, C. S. (2025). Mechanical performance evaluation of concrete based on the content of polypropylene fibers after high temperature exposure. Proceedings of Korea Institute for Structural Maintenance and Inspection, 29(1), 35.",
+      "doi": ""
+    },
+    {
+      "text": "Oh, C. Y., Lee, M. S., <strong><u>Son, D. H.</u></strong>, Bae, B. I., Choi, C. S. (2025). Proposal and evaluation of an expansion angle model based on statistical analysis of concrete under confining pressure. Proceedings of Korea Institute for Structural Maintenance and Inspection, 29(1), 274.",
+      "doi": ""
+    },
+    {
+      "text": "Lee, M. S., <strong><u>Son, D. H.</u></strong>, Bae, B. I., Choi, C. S. (2025). Evaluation of bond strength between concrete and rebar according to volume ratio of nano-material. Proceedings of Korea Institute for Structural Maintenance and Inspection, 29(1), 275.",
+      "doi": ""
+    },
+    {
+      "text": "Jung, Y. J., <strong><u>Son, D. H.</u></strong>, Bae, B. I., Lee, M. S., Choi, C. S. (2025). Analysis of splice length according to cover thickness in precast concrete slabs using 180-degree hooked bars. Proceedings of Korea Institute for Structural Maintenance and Inspection, 29(1), 29.",
+      "doi": ""
+    },
+    {
+      "text": "<strong><u>Son, D. H.</u></strong>, Bae, B. I., Choi, C. S. (2024). Analysis of the slab effect on reinforced concrete walls retrofitted with wall end crushing method. Proceedings of Korea Institute for Structural Maintenance and Inspection, 28(2), 60.",
+      "doi": ""
+    },
+    {
+      "text": "Cho, S. W., Lee, M. S., <strong><u>Son, D. H.</u></strong>, Bae, B. I., Choi, C. S. (2024). Analytical Study on Punching Shear of Slab-Column Connections with PC Shear Member Based on Concrete Compressive Strength. Proceeding of the Korea Concrete Institute, 36(2), 185-186",
+      "doi": ""
+    },
+    {
+      "text": "Jung, Y. J., <strong><u>Son, D. H.</u></strong>, Lee, M. S., Bae, B. I., Choi, C. S. (2024). Finite Element Analysis of Reinforced Concrete Slab with Noncontact Lap Splices Using Hooked Rebars in ABAQUS. Proceeding of the Korea Concrete Institute, 36(2), 187-188.",
+      "doi": ""
+    },
+    {
+      "text": "Park, Y. J., <strong><u>Son, D. H.</u></strong>, Bae, B. I., Choi, C. S. (2024). Analysis of Shear Contribution in PC Composite Concrete Beams Based on Transverse Reinforcement Ratio and Moment Direction. Proceeding of the Korea Concrete Institute, 36(2), 49-50.",
+      "doi": ""
+    },
+    {
+      "text": "Chae, Y. H., Park, S. H., <strong><u>Son, D. H.</u></strong>, Bae, B. I., Choi, C. S. (2024). Fracture Simulation of CT-Scanned Concrete Specimens Using Finite Element Analysis. Proceeding of the Korea Concrete Institute, 36(2), 195-196",
+      "doi": ""
+    },
+    {
+      "text": "Kim, Y. M., <strong><u>Son, D. H.</u></strong>, Bae, B. I., Choi, C. S. (2024). Statistical Analysis of Compressive Strength of High-Strength Concrete Reinforced with PP Fibers After High-Temperature Exposure. Proceeding of the Korea Concrete Institute, 36(2), 55-56.",
+      "doi": ""
+    },
+    {
+      "text": "Lee, M. S., <strong><u>Son, D. H.</u></strong>, Bae, B. I., Choi, C. S. (2024). The Analytical Study on the Bond Strength of Non-contact Lap Spliced 180-degree Hooked Rebar. Proceeding of the Korea Concrete Institute, 36(2), 135-136.",
+      "doi": ""
+    },
+    {
+      "text": "Park, S. H., <strong><u>Son, D. H.</u></strong>, Bae, B. I., Seok, S. W., Choi, C. S. (2024). Analysis of the Effects of Confining Pressure and Volumetric Changes on Concrete Dilation Angle. Proceedings of the Korea Concrete Institute, 36(2), 691-692.",
+      "doi": ""
+    },
+    {
+      "text": "Oh, G., <strong><u>Son, D. H.</u></strong>, Choi, H. K., Bae, B. I., Choi, C. S., (2024) Shear Stress Analysis of Steel Fiber-Reinforced Concrete Beams Based on Effective Depth. Proceeding of the Korea Concrete Institute, 36(2), 299-300.",
+      "doi": ""
+    },
+    {
+      "text": "<strong><u>Son, D. H.</u></strong>, Bae, B. I., Choi, C. S. (2024). Analysis of Effective Flexural and Shear Stiffness of Vertically Divided Reinforced Concrete Shear Walls, Proceeding of the Korea Concrete Institute, 36(1), 313-314",
+      "doi": ""
+    },
+    {
+      "text": "Song, S. H., <strong><u>Son, D. H.</u></strong>, Bae, B. I., Choi, C. S. (2024). Structural Behavior of Assembled CFT Column-composite Beam External Diaphragm Connection with Composite Beam Cross-section Details, Proceeding of the Korea Concrete Institute, 36(1), 349-350.",
+      "doi": ""
+    },
+    {
+      "text": "<strong><u>Son, D. H.</u></strong>, Bae, B. I., Choi, C. S. (2024). The Influence of Nanomaterial Dispersion on the Bond Performance between Concrete and Reinforcing Bars, Proceedings of Architectural Institute of Korea, 44(1), 443-443.",
+      "doi": ""
+    },
+    {
+      "text": "<strong><u>Son, D. H.</u></strong>, Choi, C. S. (2024). Structural Behavior of Reinforced Concrete Two-Story Structural Walls with Slabs Using Wall End Crushing, Proceedings of Korea Institute for Structural Maintenance and Inspection, 28(1), 62-62",
+      "doi": ""
+    },
+    {
+      "text": "<strong><u>Son, D. H.</u></strong>, Park, Y. J., Kim, Y. M., Bae, B. I., Choi, C. S. (2023). Cyclic Loading Test of Steel Fiber Reinforced Concrete Exterior Beam-Column Joints According to Anchorage Type, Proceedings of the Korea Concrete Institute, 35(2), 85-86.",
+      "doi": ""
+    },
+    {
+      "text": "<strong><u>Son, D. H.</u></strong>, Bae, B. I., Choi, C. S. (2023). Stiffness reduction model of vertically divided reinforced concrete shear walls, Proceedings of Architectural Institute of Korea, 43(2), 342-342.",
+      "doi": ""
+    },
+    {
+      "text": "<strong><u>Son, D. H.</u></strong>, Bae, B. I., Choi, C. S. (2023). Structural analysis of an old apartment building using the shear wall vertical division method. Proceedings of Korean Recycled Construction Resources Institute, 208-209.",
+      "doi": ""
+    },
+    {
+      "text": "Bae, B. I., Choi, C. S., <strong><u>Son, D. H.</u></strong> (2023). The Analytical Study on the Flexural Performance of Reinforced Concrete Flexural Members According to the Replacement ratio of Recycled Coarse Aggregate. Proceedings of Korean Recycled Construction Resources Institute, 187-188.",
+      "doi": ""
+    },
+    {
+      "text": "<strong><u>Son, D. H.</u></strong>, Bae, B. I., Choi, C. S. (2023). Structural analysis of an old apartment building using the shear wall vertical division method. Proceedings of Architectural Institute of Korea, 43(1), 915-915.",
+      "doi": ""
+    },
+    {
+      "text": "Ryu, J. G., <strong><u>Son, D. H.</u></strong>, Choi, C. S. (2023). An Analysis of Lap-splice performance of triple nano materials reinforced concrete beams. Proceedings of Architectural Institute of Korea, 43(1), 493-493.",
+      "doi": ""
+    },
+    {
+      "text": "Park, S. J., <strong><u>Son, D. H.</u></strong>, Choi, C. S. (2023). Analysis of horizontal shear strength of PC composite beams according to shear key details. Proceedings of Architectural Institute of Korea, 43(1),494-494.",
+      "doi": ""
+    },
+    {
+      "text": "<strong><u>Son, D. H.</u></strong>, Bae, B. I., Choi, C. S. (2022). Reduction of strength and stiffness of vertically divided reinforced concrete shear walls. Proceedings of Architectural Institute of Korea, 42(2), 524.",
+      "doi": ""
+    },
+    {
+      "text": "Hwangbo D., <strong><u>Son, D. H.</u></strong>, Bae, B. I., Choi, C. S. (2022). Effect of Mechanical Properties on Bond Characteristis of Concrete with Nanomaterials. Proceedings of Architectural Institute of Korea, 42(2), 529.",
+      "doi": ""
+    },
+    {
+      "text": "Hwangbo D., <strong><u>Son, D. H.</u></strong>, Bae, B. I., Choi, C. S. (2022). Evaluating the Bond Stress of Concrete with Triple Nano Materials. Proceedings of the Korea Concrete Institute, 34(1), 341-342.",
+      "doi": ""
+    },
+    {
+      "text": "Lee, S. M., <strong><u>Son, D. H.</u></strong>, Choi, C. S. (2022). Numerical Study on Mechanical Properties of Triple-Hybrid Reinforced concrete. Proceedings of the Korea Concrete Institute, 34(1), 285-286.",
+      "doi": ""
+    },
+    {
+      "text": "<strong><u>Son, D. H.</u></strong>, Bae, B. I., Choi, C. S. (2022). Stiffness Reduction Effect of Vertically Divided Reinforced Concrete Shear Walls According to Rebar Detail. Proceedings of Architectural Institute of Korea, 42(1), 426.",
+      "doi": ""
+    },
+    {
+      "text": "Kim, J. G., <strong><u>Son, D. H.</u></strong>, Bae, B. I., Choi, C. S. (2022). Evaluation of Flexural Stiffness of Assembled CFT Columns with Rib Length. Proceedings of Architectural Institute of Korea, 42(1), 425-425.",
+      "doi": ""
+    },
+    {
+      "text": "<strong><u>Son, D. H.</u></strong>, Hwangbo, D., Bae, B. I., Choi, C. S. (2022). Relationship Between Tensile Strength and Compressive Strength of Triple-Hybrid Reinforced Concrete. Proceedings of Korea Institute for Structural Maintenance and Inspection, 26(1), 165-165.",
+      "doi": ""
+    },
+    {
+      "text": "Kim, H., <strong><u>Son, D. H.</u></strong>, Bae, B. I., Choi, C. S. (2022). Finite Element Analysis of Vertically Divided Reinforced Concrete Shear wall. Proceedings of Korea Institute for Structural Maintenance and Inspection, 26(1), 43-43.",
+      "doi": ""
+    },
+    {
+      "text": "Bae, B. I., <strong><u>Son, D. H.</u></strong>, Choi, C. S. (2022). Evaluation of Fiber Reinforced Ultra High Strength Concrete Members. Proceedings of Korea Institute for Structural Maintenance and Inspection, 26(1), 51-51.",
+      "doi": ""
+    },
+    {
+      "text": "Kim, J. G., <strong><u>Son, D. H.</u></strong>, Bae, B. I., Choi, C. S. (2022). Evaluation of Ductility of Prefabricated CFT Columns with Rib Length and Height. Proceedings of Korea Institute for Structural Maintenance and Inspection. 26(1), 19-19.",
+      "doi": ""
+    },
+    {
+      "text": "Kim, J. G., <strong><u>Son, D. H.</u></strong>, Bae, B. I., Choi, C. S. (2021). Evaluation of Deformation Capacity of Prefabricated CFT Columns with Rib Length. Proceedings of Korea Institute for Structural Maintenance and Inspection, 25(2), 28-28.",
+      "doi": ""
+    },
+    {
+      "text": "Hwangbo, D., <strong><u>Son, D. H.</u></strong>, Bae, B. I., Choi, C. S. (2021). An Enhancement Effect of Concrete Strength According to Nanomaterials Incorporating Methods. Proceedings of Korea Institute for Structural Maintenance and Inspection, 25(2), 174-174.",
+      "doi": ""
+    },
+    {
+      "text": "Bae, B. I., <strong><u>Son, D. H.</u></strong>, Choi, C. S. (2021). An Experimental Study on the Flexural Performance of Lap Spliced Ultra High Strength Fiber Reinforced Concrete Members. Proceedings of the Korea Concrete Institute, 33(2), 83-84.",
+      "doi": ""
+    },
+    {
+      "text": "<strong><u>Son, D. H.</u></strong>, Hwangbo, D., Bae, B. I., Choi, C. S. (2021). Mechanical Properties of Mortar and Concrete According To the Containing Method of Nano Materials. Proceedings of the Korea Concrete Institute, 33(2), 703-704.",
+      "doi": ""
+    },
+    {
+      "text": "Ahn, H. J., <strong><u>Son, D. H.</u></strong>, Jeong, D., Choi, C. S. (2021). The Mechanical Properties of Concrete Incorporated with Macro Synthetic Fiber Dosage. Proceedings of Korea Institute for Structural Maintenance and Inspection, 25(1), 139.",
+      "doi": ""
+    },
+    {
+      "text": "<strong><u>Son, D. H.</u></strong>, Bae, B. I., Yoo, C. G., Choi, C. S. (2021). The Shear Retrofit Effect of the Vertically Divided Reinforced Concrete Squat wall. Proceedings of Korea Institute for Structural Maintenance and Inspection, 25(1), 140-141.",
+      "doi": ""
+    },
+    {
+      "text": "You, B. I., <strong><u>Son, D. H.</u></strong>, Bae, B. I., Choi, C. S. (2021). Properties of Concrete Stress-Strain Curve in Prefabricated CFT Columns. Proceedings of the Korea Concrete Institute, 33(1), 179-180.",
+      "doi": ""
+    },
+    {
+      "text": "<strong><u>Son, D. H.</u></strong>, Bae, B. I., Choi, C. S. (2021). Strength Characteristics of Cement Mortar with Triple Nano Materials. Proceedings of the Korea Concrete Institute, 33(1), 545-546.",
+      "doi": ""
+    },
+    {
+      "text": "<strong><u>Son, D. H.</u></strong>, Bae, B. I., Lee, L.H., Choi, C. S. (2021). Behavior Characteristics of Steel Fiber Reinforced Concrete Conventional Coupling Beams. Proceedings of Architectural Institute of Korea, 41(1), 398-399.",
+      "doi": ""
+    },
+    {
+      "text": "You, B. I., <strong><u>Son, D. H.</u></strong>, Bae, B. I., Choi, C. S. (2021). Analysis of Effective Width Considering Rib Length of Prefabricated CFT Columns. Proceedings of Architectural Institute of Korea, 41(1), 400-400.",
+      "doi": ""
+    }
+  ]
+}

@@ -1,0 +1,282 @@
+{
+  "about": "Professor 페이지의 목록(학력·경력·기술활동·수상·논문심사)입니다. 관리자 페이지(labhomepage.github.io/sassl/admin/)에서 편집하세요. 위에 있을수록 먼저 보입니다. 위쪽 이름·연락처 부분은 professor/index.md 에 있습니다.",
+  "education": [
+    {
+      "degree": "Ph.D. in Architectural Engineering",
+      "school": "Hanyang University",
+      "period": "Sep. 2020 – Feb. 2024",
+      "thesis_label": "Dissertation",
+      "thesis_en": "Stiffness Reduction Model of Vertically Divided Reinforced Concrete Structural Walls Under Lateral Loading",
+      "thesis_ko": "횡하중을 받는 수직분할된 철근콘크리트 구조벽체의 강성저감모델",
+      "hidden": false
+    },
+    {
+      "degree": "M.S. in Architectural Engineering",
+      "school": "Hanyang University",
+      "period": "Mar. 2017 – Feb. 2019",
+      "thesis_label": "Thesis",
+      "thesis_en": "Evaluation of Shear Strength of Reinforced Concrete Beam with Steel Plate Type Shear Reinforcement",
+      "thesis_ko": "강판형 전단보강재로 보강된 철근콘크리트 보의 전단강도 평가",
+      "hidden": false
+    },
+    {
+      "degree": "B.S. in Architectural Engineering",
+      "school": "Hanyang University",
+      "period": "Mar. 2010 – Feb. 2017",
+      "thesis_label": "",
+      "thesis_en": "",
+      "thesis_ko": "",
+      "hidden": false
+    }
+  ],
+  "experience": [
+    {
+      "org": "Korea National University of Transportation",
+      "role_en": "Assistant Professor, Department of Architectural Engineering",
+      "role_ko": "국립한국교통대학교 건축공학과 조교수",
+      "period": "Mar. 2025 – Present",
+      "hidden": false
+    },
+    {
+      "org": "The Research Institute of Industrial Science, Hanyang University",
+      "role_en": "Postdoctoral Researcher, Department of Architectural Engineering",
+      "role_ko": "한양대학교 산업과학연구소 박사후연구원",
+      "period": "Mar. 2024 – Feb. 2025",
+      "hidden": false
+    },
+    {
+      "org": "Kyonggi University",
+      "role_en": "Adjunct Faculty, Department of Civil and Energy System Engineering",
+      "role_ko": "경기대학교 사회에너지시스템공학과 강사",
+      "period": "Mar. 2024 – Feb. 2025",
+      "hidden": false
+    },
+    {
+      "org": "Hanyang University",
+      "role_en": "Adjunct Faculty, Graduate School of Engineering",
+      "role_ko": "한양대학교 공학대학원 건축공학전공 강사",
+      "period": "Sep. 2024 – Dec. 2024",
+      "hidden": false
+    },
+    {
+      "org": "Hanyang University",
+      "role_en": "Teaching Fellow, Department of Architectural Engineering",
+      "role_ko": "한양대학교 건축공학과 Teaching Fellow",
+      "period": "Mar. 2021 – Jun. 2021",
+      "hidden": false
+    },
+    {
+      "org": "SEN Structural Engineers Co., Ltd.",
+      "role_en": "Structural Engineer",
+      "role_ko": "(주)센구조 연구소 사원",
+      "period": "Mar. 2019 – Sep. 2020",
+      "hidden": false
+    }
+  ],
+  "activities": [
+    {
+      "title": "한국환경공단 기술자문위원회 위원",
+      "period": "Sep. 2026 – Aug. 2028",
+      "hidden": false
+    },
+    {
+      "title": "국토교통부 건설엔지니어링 종합심사낙찰제 심사위원",
+      "period": "Sep. 2026 – Aug. 2028",
+      "hidden": false
+    },
+    {
+      "title": "청주시 기술자문위원회 위원",
+      "period": "Aug. 2026 – Jul. 2028",
+      "hidden": false
+    },
+    {
+      "title": "한국산업단지공단 건설자문 전문위원",
+      "period": "Apr. 2026 – Apr. 2028",
+      "hidden": false
+    },
+    {
+      "title": "한국토지주택공사(LH) 기술자문위원",
+      "period": "Mar. 2026 – Mar. 2027",
+      "hidden": false
+    },
+    {
+      "title": "충청북도 건설기술심의위원회 위원",
+      "period": "Feb. 2026 – Feb. 2028",
+      "hidden": false
+    },
+    {
+      "title": "한국전력공사(KEPCO) 전력건축분야 기술자문위원",
+      "period": "Jun. 2025 – May. 2027",
+      "hidden": false
+    },
+    {
+      "title": "한국콘크리트학회(KCI) 대의원",
+      "period": "Jul. 2025 – Jun. 2028",
+      "hidden": false
+    },
+    {
+      "title": "한국콘크리트학회(KCI) 회원",
+      "period": "Jul. 2017 – Present",
+      "hidden": false
+    },
+    {
+      "title": "대한건축학회(AIK) 회원",
+      "period": "Jul. 2017 – Present",
+      "hidden": false
+    },
+    {
+      "title": "한국구조물진단유지관리공학회(KSMI) 회원",
+      "period": "Jul. 2017 – Present",
+      "hidden": false
+    }
+  ],
+  "awards": [
+    {
+      "title": "Encouragement Award in Seismic Design Competition",
+      "detail": "Pusan National University Seismic Research and Test Center, 2026",
+      "hidden": false
+    },
+    {
+      "title": "Excellence Award in 2025 KNUT Rise Capstone X-Road Design Competition",
+      "detail": "Korea National University of Transportation, 2025",
+      "hidden": false
+    },
+    {
+      "title": "Idea Excellence Award in Seismic Design Competition",
+      "detail": "Pusan National University Seismic Research and Test Center, 2025",
+      "hidden": false
+    },
+    {
+      "title": "Bronze Award in Coursework Portfolio Competition",
+      "detail": "Korea National University of Transportation, 2025",
+      "hidden": false
+    },
+    {
+      "title": "Best Paper Award",
+      "detail": "Spring Annual Conference of KSMI, 2025",
+      "hidden": false
+    },
+    {
+      "title": "Outstanding Ph.D. Dissertation Award",
+      "detail": "Hanyang University, 2024",
+      "hidden": false
+    },
+    {
+      "title": "Future Construction Technology Talent Award",
+      "detail": "Korea Construction Engineers Association, 2024",
+      "hidden": false
+    },
+    {
+      "title": "Outstanding Research Achievement Award (Outstanding Paper Category)",
+      "detail": "Hanyang University, 2023",
+      "hidden": false
+    },
+    {
+      "title": "Best Paper Award",
+      "detail": "Autumn Annual Conference of Architectural Institute of Korea, 2022",
+      "hidden": false
+    },
+    {
+      "title": "Best Paper Award",
+      "detail": "Autumn Annual Conference of KSMI, 2021",
+      "hidden": false
+    },
+    {
+      "title": "Best Paper Award",
+      "detail": "Spring Annual Conference of Architectural Institute of Korea, 2021",
+      "hidden": false
+    },
+    {
+      "title": "15th Excellent Graduation Thesis Exhibition Encouragement Award (Master’s Category)",
+      "detail": "Architectural Institute of Korea, 2019",
+      "hidden": false
+    },
+    {
+      "title": "Best Paper Award",
+      "detail": "Autumn Annual Conference of Korea Concrete Institute, 2019",
+      "hidden": false
+    },
+    {
+      "title": "ISAIA 2018 Excellent Research Award (Academic Sessions, Oral Presentation)",
+      "detail": "International Symposium on Architectural Interchanges in Asia, 2018",
+      "hidden": false
+    },
+    {
+      "title": "Certification of Scholarship",
+      "detail": "Hanyang University Association of Architectural Engineering Alumni, 2018",
+      "hidden": false
+    },
+    {
+      "title": "13th Excellent Graduation Thesis Exhibition Encouragement Award (Bachelor’s Category)",
+      "detail": "Architectural Institute of Korea, 2017",
+      "hidden": false
+    },
+    {
+      "title": "Dean's Award",
+      "detail": "Hanyang Architecture Symposium, Hanyang University, 2016",
+      "hidden": false
+    }
+  ],
+  "reviewer": [
+    {
+      "journal": "ACI Structural Journal",
+      "publisher": "American Concrete Institute (ACI)",
+      "hidden": false
+    },
+    {
+      "journal": "Journal of Computing in Civil Engineering",
+      "publisher": "American Society of Civil Engineers (ASCE)",
+      "hidden": false
+    },
+    {
+      "journal": "Engineering Structures",
+      "publisher": "Elsevier",
+      "hidden": false
+    },
+    {
+      "journal": "Structures",
+      "publisher": "Elsevier",
+      "hidden": false
+    },
+    {
+      "journal": "Journal of Building Engineering",
+      "publisher": "Elsevier",
+      "hidden": false
+    },
+    {
+      "journal": "Case Studies in Construction Materials",
+      "publisher": "Elsevier",
+      "hidden": false
+    },
+    {
+      "journal": "International Journal of Concrete Structures and Materials",
+      "publisher": "Springer",
+      "hidden": false
+    },
+    {
+      "journal": "Scientific Reports",
+      "publisher": "Springer Nature",
+      "hidden": false
+    },
+    {
+      "journal": "Materials",
+      "publisher": "MDPI",
+      "hidden": false
+    },
+    {
+      "journal": "Buildings",
+      "publisher": "MDPI",
+      "hidden": false
+    },
+    {
+      "journal": "Journal of the Korea Concrete Institute",
+      "publisher": "Korea Concrete Institute (KCI)",
+      "hidden": false
+    },
+    {
+      "journal": "Journal of the Korea Institute for Structural Maintenance and Inspection",
+      "publisher": "Korea Institute for Structural Maintenance and Inspection (KSMI)",
+      "hidden": false
+    }
+  ]
+}
