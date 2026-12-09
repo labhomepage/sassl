@@ -13,7 +13,7 @@
     <div class="activity-row">
       {%- if item.cover and item.cover != "" %}
       {%- assign src = item.cover %}{% unless src contains '://' %}{% assign src = base | append: src %}{% endunless %}
-      <img src="{{ src }}" alt="{{ item.title | escape }}"{% if nmedia > 0 %} class="activity-cover" title="사진 크게 보기"{% endif %}>
+      <img src="{{ src }}" alt="{{ item.title | escape_once }}"{% if nmedia > 0 %} class="activity-cover" title="사진 크게 보기"{% endif %}>
       {%- endif %}
       <div class="activity-text">
         <span class="activity-year">{{ item.year }}</span>
@@ -31,7 +31,7 @@
     <div class="photo-source">
       {%- for p in item.photos %}
       {%- assign src = p %}{% unless src contains '://' %}{% assign src = base | append: src %}{% endunless %}
-      <img src="{{ src }}" alt="{{ item.title | escape }} 사진 {{ forloop.index }}" loading="lazy">
+      <img src="{{ src }}" alt="{{ item.title | escape_once }} 사진 {{ forloop.index }}" loading="lazy">
       {%- endfor %}
       {%- for v in item.videos %}
       {%- assign src = v.src %}{% unless src contains '://' %}{% assign src = base | append: src %}{% endunless %}
@@ -69,6 +69,8 @@
 (function () {
   var modal = document.getElementById('photoModal');
   if (!modal) return;
+  /* 사이트 위쪽 메뉴 막대보다 위에 뜨도록 창을 페이지 맨 바깥(body)으로 옮김 */
+  if (modal.parentNode !== document.body) document.body.appendChild(modal);
   var titleEl = document.getElementById('photoModalTitle');
   var countEl = document.getElementById('photoModalCount');
   var mediaEl = document.getElementById('photoMedia');
