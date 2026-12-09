@@ -1,0 +1,25 @@
+{%- comment -%}
+  홈 화면 'Recent News' 목록
+  - 내용은 _data/news.json 에 있음 → 관리자 페이지(/sassl/admin/)에서 편집
+  - 이 파일은 모양(틀)만 담당. hidden 이 true 인 항목은 건너뜀
+{%- endcomment -%}
+<div style="line-height:1.8; margin-bottom:45px; text-align:left;">
+  <h3 style="display: inline-block; border-bottom: 2px solid #333; padding-bottom: 5px; margin-bottom: 25px;">
+    Recent News
+  </h3>
+{%- for item in site.data.news.items %}
+{%- unless item.hidden %}
+  <div style="margin-bottom:18px; display: flex; align-items: flex-start;">
+    <span style="margin-right:8px;">{{ item.icon }}</span>
+    <div>
+      <strong>[{{ item.date }}]</strong> {{ item.text }}
+      {%- if item.sub and item.sub != "" %}
+      <div style="color:#666; font-size:0.85em; margin-top:4px; line-height:1.6;">
+        {{ item.sub }}
+      </div>
+      {%- endif %}
+    </div>
+  </div>
+{%- endunless %}
+{%- endfor %}
+</div>

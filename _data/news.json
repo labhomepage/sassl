@@ -1,0 +1,77 @@
+{
+  "about": "홈 화면 'Recent News' 목록입니다. 관리자 페이지(labhomepage.github.io/sassl/admin/)에서 편집하세요. 위에 있을수록 먼저 보이고, hidden이 true인 항목은 사이트에 보이지 않습니다.",
+  "items": [
+    {
+      "date": "2026.11",
+      "icon": "🏆",
+      "text": "Team Seungwoo Geum (and 4 others) won <strong>KCI President's Award</strong> at 「2026 Concrete Technology Competition」.",
+      "sub": "",
+      "note": "2026.11 한국콘크리트학회 콘크리트기술경연대회 : 한국콘크리트학회장상 (팀장 금승우 외 4명)",
+      "hidden": false
+    },
+    {
+      "date": "2026.11",
+      "icon": "🏆",
+      "text": "Juyoung Kim and Jinyoung Heo won <strong>Excellence Award</strong> at 「2026 KCI Capstone Design Competition」.",
+      "sub": "",
+      "note": "2026.11 한국콘크리트학회 캡스톤디자인 : 우수상 (김주영, 허진영)",
+      "hidden": false
+    },
+    {
+      "date": "2026.11",
+      "icon": "🏆",
+      "text": "Minkyung Jung, Chaeyoung Park, and Haewon Hwang won <strong>Grand Prize</strong> at 「2026 KCI Excellent Graduation Thesis Competition」.",
+      "sub": "",
+      "note": "2026.11 한국콘크리트학회 우수졸업논문전 : 최우수상 (정민경, 박채영, 황해원)",
+      "hidden": false
+    },
+    {
+      "date": "2026.10",
+      "icon": "🏆",
+      "text": "Team Jongwoo Baek (and 5 others) won <strong>Bronze Award</strong> at 「2026 KNUT Creative Design Program (CDP) Competition」.",
+      "sub": "",
+      "note": "",
+      "hidden": false
+    },
+    {
+      "date": "2026.07",
+      "icon": "🏆",
+      "text": "Team Jisoo Shin (and 3 others) won <strong>Encouragement Award</strong> at 「2026 Seismic Structural Design Contest」.",
+      "sub": "",
+      "note": "",
+      "hidden": false
+    },
+    {
+      "date": "2026.04",
+      "icon": "🏆",
+      "text": "M.S. Student Sunghoon Jung received <strong>Grand Prize</strong> at 22nd Excellent Graduation Thesis Competition, AIK.",
+      "sub": "",
+      "note": "",
+      "hidden": false
+    },
+    {
+      "date": "2026.04",
+      "icon": "📑",
+      "text": "Our lab launched new research project: <em>\"Development of Fundamental Structural Design Technologies for GFRP-Reinforced Concrete Members Using Recycled Aggregates with CO₂ Sequestration Capacity over 80 kg/m³ for Low-Carbon Construction\"</em> (funded by <strong>MOLIT</strong>).",
+      "sub": "저탄소 건설기술을 위한 순환골재 활용 80kg/m³ 이상 CO₂ 고정가능한 GFRP 보강 콘크리트 부재의 구조설계 원천기술 개발 (국토교통부, 국토교통 신진연구자 지원사업)",
+      "note": "",
+      "hidden": false
+    },
+    {
+      "date": "2025.11",
+      "icon": "🏆",
+      "text": "Team Seongjin Park (and 3 others) won <strong>Excellence Award</strong> at 「KNUT RISE Capstone X-Road 2025」.",
+      "sub": "",
+      "note": "",
+      "hidden": true
+    },
+    {
+      "date": "2025.07",
+      "icon": "🏆",
+      "text": "Team Sunghoon Jung (and 2 others) won <strong>Best Idea Award</strong> at 「2025 Seismic Structural Design Contest」.",
+      "sub": "",
+      "note": "",
+      "hidden": true
+    }
+  ]
+}

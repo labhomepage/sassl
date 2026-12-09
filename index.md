@@ -25,79 +25,9 @@ Through this interdisciplinary research approach, SASSL aims to advance sustaina
 SASSL은 융합적 연구를 통해 지속가능한 건축 구조시스템의 고도화, 건축구조 설계기준 재·개정 그리고 차세대 구조공학 리더 양성을 이끌어갑니다.
 </div>
 
-<div style="line-height:1.8; margin-bottom:45px; text-align:left;">
-  <h3 style="display: inline-block; border-bottom: 2px solid #333; padding-bottom: 5px; margin-bottom: 25px;">
-    Recent News
-  </h3>
-    <!-- 2026.11 한국콘크리트학회 콘크리트기술경연대회 : 한국콘크리트학회장상 (팀장 금승우 외 4명) -->
-  <div style="margin-bottom:18px; display: flex; align-items: flex-start;">
-    <span style="margin-right:8px;">🏆</span>
-    <div>
-      <strong>[2026.11]</strong> Team Seungwoo Geum (and 4 others) won <strong>KCI President's Award</strong> at 「2026 Concrete Technology Competition」.
-    </div>
-  </div>
+<!-- 최근 소식(Recent News): 내용은 _data/news.json, 모양은 _includes/news.html → 관리자 페이지(/sassl/admin/)에서 편집 -->
 
-  <!-- 2026.11 한국콘크리트학회 캡스톤디자인 : 우수상 (김주영, 허진영) -->
-  <div style="margin-bottom:18px; display: flex; align-items: flex-start;">
-    <span style="margin-right:8px;">🏆</span>
-    <div>
-      <strong>[2026.11]</strong> Juyoung Kim and Jinyoung Heo won <strong>Excellence Award</strong> at 「2026 KCI Capstone Design Competition」.
-    </div>
-  </div>
-
-  <!-- 2026.11 한국콘크리트학회 우수졸업논문전 : 최우수상 (정민경, 박채영, 황해원) -->
-  <div style="margin-bottom:18px; display: flex; align-items: flex-start;">
-    <span style="margin-right:8px;">🏆</span>
-    <div>
-      <strong>[2026.11]</strong> Minkyung Jung, Chaeyoung Park, and Haewon Hwang won <strong>Grand Prize</strong> at 「2026 KCI Excellent Graduation Thesis Competition」.
-    </div>
-  </div>
-  <div style="margin-bottom:18px; display: flex; align-items: flex-start;">
-    <span style="margin-right:8px;">🏆</span>
-    <div>
-      <strong>[2026.10]</strong> Team Jongwoo Baek (and 5 others) won <strong>Bronze Award</strong> at 「2026 KNUT Creative Design Program (CDP) Competition」.
-    </div>
-  </div>
-  
-  <div style="margin-bottom:18px; display: flex; align-items: flex-start;">
-    <span style="margin-right:8px;">🏆</span>
-    <div>
-      <strong>[2026.07]</strong> Team Jisoo Shin (and 3 others) won <strong>Encouragement Award</strong> at 「2026 Seismic Structural Design Contest」.
-    </div>
-  </div>
-  
-  <div style="margin-bottom:18px; display: flex; align-items: flex-start;">
-    <span style="margin-right:8px;">🏆</span>
-    <div>
-      <strong>[2026.04]</strong> M.S. Student Sunghoon Jung received <strong>Grand Prize</strong> at 22nd Excellent Graduation Thesis Competition, AIK.
-    </div>
-  </div>
-
-  <div style="margin-bottom:18px; display: flex; align-items: flex-start;">
-    <span style="margin-right:8px;">📑</span>
-    <div>
-      <strong>[2026.04]</strong> Our lab launched new research project: <em>"Development of Fundamental Structural Design Technologies for GFRP-Reinforced Concrete Members Using Recycled Aggregates with CO₂ Sequestration Capacity over 80 kg/m³ for Low-Carbon Construction"</em> (funded by <strong>MOLIT</strong>).
-      <div style="color:#666; font-size:0.85em; margin-top:4px; line-height:1.6;">
-        저탄소 건설기술을 위한 순환골재 활용 80kg/m³ 이상 CO₂ 고정가능한 GFRP 보강 콘크리트 부재의 구조설계 원천기술 개발 (국토교통부, 국토교통 신진연구자 지원사업)
-      </div>
-    </div>
-  </div>
-  <!-- ▼▼ 숨김 처리 : 다시 보이게 하려면 이 줄과 아래 '숨김 끝' 줄만 지우면 됨 ▼▼
-  <div style="margin-bottom:18px; display: flex; align-items: flex-start;">
-    <span style="margin-right:8px;">🏆</span>
-    <div>
-      <strong>[2025.11]</strong> Team Seongjin Park (and 3 others) won <strong>Excellence Award</strong> at 「KNUT RISE Capstone X-Road 2025」.
-    </div>
-  </div>
-
-  <div style="margin-bottom:18px; display: flex; align-items: flex-start;">
-    <span style="margin-right:8px;">🏆</span>
-    <div>
-      <strong>[2025.07]</strong> Team Sunghoon Jung (and 2 others) won <strong>Best Idea Award</strong> at 「2025 Seismic Structural Design Contest」.
-    </div>
-  </div>
-  ▲▲ 숨김 끝 ▲▲ -->
-</div>
+{% include news.html %}
 
 
 {% include section.html %}
@@ -159,7 +89,7 @@ Recent journal papers, conference publications, and major academic outputs of SA
 
 {%
   include button.html
-  link="publications"
+  link="publication"
   text="See our publications"
   icon="fa-solid fa-arrow-right"
   flip=true
@@ -171,7 +101,7 @@ Recent journal papers, conference publications, and major academic outputs of SA
 {%
   include feature.html
   image="images/논문집표지.jpg"
-  link="publications"
+  link="publication"
   title="Publications"
   flip=true
   style="bare"
