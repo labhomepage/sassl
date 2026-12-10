@@ -9,8 +9,9 @@
 /* =====================================================================
    SASSL 홈페이지 관리 페이지  (labhomepage.github.io/sassl/admin/)
    - 이 파일 하나에 화면(HTML)·모양(CSS)·동작(JS)이 모두 들어 있음
-   - 메뉴마다 _data/*.json 파일 하나를 편집 (아래 스크립트의 MENUS 참고)
+   - 메뉴마다 _data 파일 하나(json 또는 yaml)를 편집 (아래 스크립트의 MENUS 참고)
    - 저장: GitHub API로 바뀐 파일(글+사진)을 커밋 1개로 올림 → pages.yml이 사이트를 다시 만들어 배포
+   - yaml 파일은 같은 폴더의 js-yaml.min.js(MIT)로 읽고 씀
    - 앞부분 front matter(---)가 없어서 Jekyll이 손대지 않고 그대로 복사함
    ===================================================================== */
 :root{
@@ -260,6 +261,29 @@ textarea.in{resize:vertical;min-height:60px}
 .grp-row{display:flex;gap:6px;align-items:center;margin-bottom:6px;flex-wrap:wrap}
 .grp-row .in{flex:1;min-width:180px;padding:7px 10px;font-size:15px}
 .grp-row select.in{flex:0 0 130px;min-width:0}
+
+/* SCI(E) 논문 · 학술지 IF */
+.bd-warn{background:#fff0e3;color:#b14a00}
+.bd-soft{background:#eef2f6;color:#4f5c69}
+.pv-paper .pv-img{object-fit:contain;background:#fff;border:1px solid var(--line)}
+.pv-paper .pv-noimg{display:grid;place-items:center;border-style:dashed;color:#9aa6b2;font-size:12.5px}
+.pv-paper .pv-sub{overflow-wrap:anywhere}
+.imgf img.contain{object-fit:contain;background:#fff}
+@media (max-width:640px){.pv-paper{flex-direction:column}.pv-paper .pv-img{width:100%;max-width:260px;height:130px}}
+.pv-pnum{color:#9aa5b1;font-weight:700;margin-right:6px}
+.pv-auth{font-size:14px;color:#333;margin-top:2px}
+.pv-noif{font-size:12px;color:#9aa6b2;font-weight:600}
+.pinfo{font-size:13.5px;color:#46535f;background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 12px;line-height:1.55}
+.sect{border-top:1px solid var(--line);padding-top:14px}
+.sect b{font-size:14.5px}
+.ov-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 6px}
+.ov-head .lb{margin:0}
+.ov-flag{display:inline-flex;align-items:center;gap:6px}
+.cors{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.cor{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:4px 12px;border:1px solid var(--line);border-radius:99px;background:#fff;cursor:pointer;font-size:14px}
+.cor input{width:16px;height:16px;margin:0;accent-color:var(--pri)}
+.cor.on{border-color:var(--pri);background:var(--pri-soft);color:var(--pri-dark);font-weight:700}
+.cor small{font-weight:600;color:var(--warn)}
 </style>
 
 <!-- ===== 알림 ===== -->
@@ -268,6 +292,7 @@ textarea.in{resize:vertical;min-height:60px}
 </style>
 <div class="toast" id="toast" role="status" hidden></div>
 <input type="file" id="file-pick" hidden>
+<script src="js-yaml.min.js"></script>
 
 <script>
 (() => {
@@ -437,16 +462,17 @@ function thumbUrl(p) {
   if (/:\/\//.test(p)) return p;
   return CFG.site + thumbPathOf(p);
 }
-/* 미리보기 파일이 없으면 원본으로 */
+/* 그림을 못 불러오면: 미리보기(thumbs) → 사이트의 원본 → GitHub 저장소의 원본(방금 저장해서 사이트 배포 전일 때) */
+const rawUrl = p => (p && !/:\/\//.test(p) && !S.uploads.has(p) ? 'https://raw.githubusercontent.com/' + CFG.owner + '/' + CFG.repo + '/' + CFG.branch + '/' + encPath(p.replace(/^\/+/, '')) : '');
 document.addEventListener('error', e => {
   const im = e.target;
   if (!im || im.tagName !== 'IMG' || !im.dataset.full) return;
-  if (im.dataset.tried) return;
-  im.dataset.tried = '1';
-  im.src = im.dataset.full;
+  const step = Number(im.dataset.step || 0);
+  if (step === 0 && new URL(im.dataset.full, location.href).href !== im.src) { im.dataset.step = '1'; im.src = im.dataset.full; return; }
+  if (step < 2 && im.dataset.raw) { im.dataset.step = '2'; im.src = im.dataset.raw; }
 }, true);
 const imgTag = (p, cls, thumb) => p
-  ? '<img class="' + cls + '" loading="lazy" alt="" src="' + esc(thumb ? thumbUrl(p) : assetUrl(p)) + '" data-full="' + esc(assetUrl(p)) + '">'
+  ? '<img class="' + cls + '" loading="lazy" alt="" src="' + esc(thumb ? thumbUrl(p) : assetUrl(p)) + '" data-full="' + esc(assetUrl(p)) + '" data-raw="' + esc(rawUrl(p)) + '">'
   : '<div class="' + cls + '"></div>';
 function loadImage(file) {
   return new Promise((res, rej) => {
@@ -488,6 +514,155 @@ async function addVideo(file) {
   const path = 'images/activity/' + t.y + String(t.m).padStart(2, '0') + String(t.d).padStart(2, '0') + '-' + rid() + '.' + ext;
   S.uploads.set(path, { b64: toB64(bytes), url: URL.createObjectURL(file) });
   return path;
+}
+
+/* ======================= YAML 파일 · SCI(E) 논문 정보 =======================
+   - 읽기: CORE 스키마 → 날짜처럼 보이는 값도 글자 그대로(2026-10-22) 읽음
+   - 쓰기: 글자 값은 모두 "큰따옴표" → Jekyll·cite.py(PyYAML)가 날짜·숫자·yes/no로 잘못 읽지 않음 */
+const YAML_OUT = { lineWidth: -1, noRefs: true, quotingType: '"', forceQuotes: true };
+function yamlLib() {
+  if (!window.jsyaml) { const e = new Error('yaml'); e.status = -1; throw e; }
+  return window.jsyaml;
+}
+const yamlLoad = text => yamlLib().load(text, { schema: yamlLib().CORE_SCHEMA });
+const yamlEntries = arr => arr.map(e => yamlLib().dump([e], YAML_OUT)).join('\n');
+const isObj = x => !!x && typeof x === 'object' && !Array.isArray(x);
+function restOf(x, known) {
+  const o = {};
+  Object.keys(x || {}).forEach(k => { if (known.indexOf(k) < 0) o[k] = x[k]; });
+  return o;
+}
+
+/* 자동으로 만들어지는 논문 목록(_data/citations.yaml): 읽기만 함. 메뉴 두 곳(SCI·학술지 IF)이 같이 씀 */
+const AUX = { cites: null, citesP: null };
+function loadCites(force) {
+  if (AUX.citesP && !force) return AUX.citesP;
+  AUX.citesP = (async () => {
+    const f = await gh(REPO + '/contents/' + encPath('_data/citations.yaml') + '?ref=' + CFG.branch);
+    const data = yamlLoad(fromB64(f.content));
+    AUX.cites = Array.isArray(data) ? data.filter(isObj) : [];
+    return AUX.cites;
+  })();
+  AUX.citesP.catch(() => { AUX.citesP = null; });
+  return AUX.citesP;
+}
+
+/* DOI로 Crossref에서 논문 정보 미리 보기 (자동 목록에 아직 없는 논문용 · 화면 표시만, 저장 안 함) */
+S.cr = {};
+function crossref(id) {
+  if (S.cr[id]) return S.cr[id].p;
+  const rec = S.cr[id] = { state: 'loading' };
+  rec.p = (async () => {
+    try {
+      const res = await fetch('https://api.crossref.org/works/' + encPath(id.replace(/^doi:/i, '')), { cache: 'no-store' });
+      if (res.status === 404) { rec.state = 'missing'; return rec; }
+      if (!res.ok) { rec.state = 'fail'; return rec; }
+      const w = (await res.json()).message || {};
+      rec.title = str((w.title || [])[0]).replace(/\s+/g, ' ').trim();
+      rec.authors = (w.author || []).map(a => [str(a.given).trim(), str(a.family).trim()].filter(Boolean).join(' ')).filter(Boolean);
+      rec.publisher = str((w['container-title'] || [])[0] || w.publisher).trim();
+      const dp = ((w.issued || {})['date-parts'] || [[]])[0] || [];
+      rec.date = dp[0] ? dp[0] + '-' + String(dp[1] || 1).padStart(2, '0') + '-' + String(dp[2] || 1).padStart(2, '0') : '';
+      rec.state = 'ok';
+    } catch (_) { rec.state = 'fail'; }
+    return rec;
+  })();
+  return rec.p;
+}
+
+const ME = 'Dong-Hee Son';                     // 사이트에서 굵게+밑줄로 보이는 이름 (citation.html과 같음)
+const OVK = ['title', 'authors', 'publisher', 'date'];
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const fmtDate = d => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(str(d)); return m ? m[3] + ' ' + MONTHS[Number(m[2]) - 1] + ' ' + m[1] : str(d); };
+const normText = v => (Array.isArray(v) ? v.map(x => str(x).replace(/\s+/g, ' ').trim()).filter(Boolean) : str(v).replace(/\s+/g, ' ').trim());
+const sameVal = (a, b) => JSON.stringify(normText(a)) === JSON.stringify(normText(b));
+/* 자동으로 가져온 값: 자동 목록(citations.yaml) → 없으면 Crossref 미리 보기 */
+function autoVal(it, k) {
+  const cr = S.cr[it.id];
+  const src = it._a || (cr && cr.state === 'ok' ? cr : null);
+  const v = src ? src[k] : null;
+  return k === 'authors' ? (Array.isArray(v) ? v.map(str) : []) : str(v);
+}
+const effv = (it, k) => (it[k] != null ? it[k] : autoVal(it, k));
+function journalsNow() {
+  const m = S.menus.journals;
+  return m && m.loaded ? m.doc.items : [];
+}
+const ifOf = pub => { const p = str(pub).toLowerCase(); return p ? journalsNow().find(j => str(j.name).toLowerCase() === p) || null : null; };
+const isCor = (it, a) => (it.corresponding || []).some(c => c && a.indexOf(c) >= 0);
+function sciNum(arr, it) {
+  const on = arr.filter(x => x._a && !x.hidden), i = on.indexOf(it);
+  return i < 0 ? '' : '#' + (on.length - i);
+}
+function sciItem(id, e, c, order) {
+  e = e || {};
+  const has = k => k in e && e[k] != null && e[k] !== '';
+  const cor = e.corresponding;
+  return {
+    id,
+    _a: c ? { title: str(c.title), authors: (Array.isArray(c.authors) ? c.authors : []).map(str), publisher: str(c.publisher), date: str(c.date), orcid: !!c.orcid } : null,
+    _o: order,
+    image: /:\/\//.test(str(e.image)) ? str(e.image) : str(e.image).replace(/^\/+/, ''),
+    corresponding: (Array.isArray(cor) ? cor : cor == null ? [] : [cor]).map(x => str(x).trim()).filter(Boolean),
+    title: has('title') ? str(e.title) : null,
+    authors: Array.isArray(e.authors) && e.authors.length ? e.authors.map(str) : null,
+    publisher: has('publisher') ? str(e.publisher) : null,
+    date: has('date') ? str(e.date) : null,
+    hidden: e.remove === true,
+    _x: restOf(e, ['id', 'corresponding', 'image', 'title', 'authors', 'publisher', 'date', 'remove', 'file', 'plugin']),
+  };
+}
+/* 화면용 논문 목록 = 자동 목록 + sources.yaml(덧붙인 정보). 순서: 새로 추가 → 출판일 최신순 → 숨긴 것 */
+async function sciParse(data, force) {
+  const cites = await loadCites(force);
+  await loadMenu('journals');                 // IF 배지 미리 보기용
+  const src = (Array.isArray(data) ? data : []).filter(x => isObj(x) && str(x.id).trim());
+  const byId = new Map();
+  cites.forEach(c => { if (c.id && !byId.has(str(c.id).trim())) byId.set(str(c.id).trim(), c); });
+  const items = [], seen = new Set();
+  src.forEach((e, i) => { const id = str(e.id).trim(); if (seen.has(id)) return; seen.add(id); items.push(sciItem(id, e, byId.get(id), i)); });
+  cites.forEach(c => { const id = str(c.id).trim(); if (!id || seen.has(id)) return; seen.add(id); items.push(sciItem(id, null, c, -1)); });
+  const rank = it => (it._a ? 1 : it.hidden ? 2 : 0);
+  items.sort((a, b) => rank(a) - rank(b) || str(b._a && b._a.date).localeCompare(str(a._a && a._a.date)));
+  return { items };
+}
+function sciEntry(it) {
+  const e = { id: it.id };
+  const cor = (it.corresponding || []).map(x => str(x).trim()).filter(Boolean);
+  if (cor.length === 1) e.corresponding = cor[0];
+  else if (cor.length > 1) e.corresponding = cor;
+  if (it.image) e.image = /:\/\//.test(it.image) ? it.image : '/' + it.image.replace(/^\/+/, '');
+  OVK.forEach(k => {
+    const v = it[k] == null ? null : normText(it[k]);
+    if (v && v.length) e[k] = v;
+  });
+  if (it.hidden) e.remove = true;
+  Object.keys(it._x || {}).forEach(k => { if (!(k in e)) e[k] = it._x[k]; });
+  if (Object.keys(e).length === 1 && it._a && it._a.orcid) return null;   // ORCID 논문인데 덧붙일 정보가 없으면 줄을 안 남김
+  return e;
+}
+const SCI_HEAD = '# SCI(E) 논문에 덧붙이는 정보 — 관리자 페이지(/sassl/admin/#sci)에서 고쳐요\n'
+  + '#  · 논문 목록은 ORCID에서 자동으로 가져와요 (_data/orcid.yaml → _data/citations.yaml)\n'
+  + '#  · image 대표 사진 / corresponding 교신저자(여러 명이면 목록) / title·authors·publisher·date 자동 정보 고치기 / remove: true 숨기기\n'
+  + '#  · ORCID에 없는 논문은 id(DOI)만 적어도 자동으로 추가돼요\n\n';
+function sciDump(doc) {
+  const rows = doc.items.map((it, i) => ({ it, i, e: sciEntry(it) })).filter(r => r.e);
+  rows.sort((a, b) => (a.it._o < 0 ? -1 : a.it._o) - (b.it._o < 0 ? -1 : b.it._o) || a.i - b.i);
+  return SCI_HEAD + yamlEntries(rows.map(r => r.e));
+}
+const J_HEAD = '# 학술지 IF 배지 — SCI(E) 논문 옆 빨간 글씨 [IF: 8.1 (Q1)]. 관리자 페이지(/sassl/admin/#journals)에서 고쳐요\n'
+  + '#  · name이 논문의 학술지 이름과 같으면(대소문자 무시) 배지가 붙어요\n\n';
+function papersIn(name) {
+  const n = str(name).toLowerCase(); if (!n) return 0;
+  const m = S.menus.sci;
+  if (m && m.loaded) return m.doc.items.filter(it => !it.hidden && str(effv(it, 'publisher')).toLowerCase() === n).length;
+  return (AUX.cites || []).filter(c => str(c.publisher).toLowerCase() === n).length;
+}
+function knownJournals() {
+  const set = new Set();
+  (AUX.cites || []).forEach(c => { if (c.publisher) set.add(str(c.publisher)); });
+  journalsNow().forEach(j => { if (j.name) set.add(str(j.name)); });
+  return Array.from(set).sort();
 }
 
 /* ======================= 메뉴 정의 =======================
@@ -680,6 +855,55 @@ const SCHEMA = {
       + '<div class="pv-desc">' + richClean(it.desc_en) + '</div>'
       + '<div class="pv-count">세부 항목 ' + (it.points || []).length + '개</div></div></div>',
   },
+  sci: {
+    noun: '논문', addLabel: '+ DOI로 논문 추가', addFn: sciAdd, fixedOrder: true, relist: true, noFocus: true,
+    canDel: it => !(it._a && it._a.orcid) && !it.hidden,     // ORCID 논문은 지울 수 없고 숨기기만
+    fields: [
+      { key: '_info', type: 'info', full: true, html: it => {
+        const doi = it.id.replace(/^doi:/i, '');
+        const from = it._a && it._a.orcid ? 'ORCID에서 자동으로 들어온 논문' : 'DOI로 직접 추가한 논문';
+        const wait = !it._a && !it.hidden ? '<br>제목·저자 같은 정보는 저장하고 몇 분 뒤 자동으로 채워져요. 아래는 Crossref에서 미리 불러온 정보예요.' : '';
+        return '<div class="pinfo"><a href="https://doi.org/' + esc(encPath(doi)) + '" target="_blank" rel="noopener">' + esc(it.id) + ' ↗</a> · ' + from + wait + '</div>';
+      } },
+      { key: 'image', label: '대표 사진', opt: '논문 목록 왼쪽 그림 · 그래픽 초록(Graphical abstract) 등', type: 'image', folder: 'images/papers', max: 1400, thumb: true, contain: true, full: true },
+      { key: 'corresponding', label: '교신저자', opt: '이름 뒤에 * 표시 · 여러 명이면 모두 체크', type: 'cor', full: true },
+      { key: '_sect', type: 'sect', full: true, text: '자동으로 가져온 정보 고치기', sub: '틀린 곳이 있을 때만 고치세요. 칸을 비우면 원래 정보로 돌아가요. 고친 내용은 자동 갱신을 거쳐 5분쯤 뒤 사이트에 반영돼요.' },
+      { key: 'title', label: '제목', type: 'ov', kind: 'text', full: true },
+      { key: 'authors', label: '저자', opt: '한 줄에 한 명 · 순서대로', type: 'ov', kind: 'lines', full: true },
+      { key: 'publisher', label: '학술지', type: 'ov', kind: 'text', list: knownJournals },
+      { key: 'date', label: '출판일', opt: '연도별 묶음·순서에 쓰여요', type: 'ov', kind: 'date' },
+      { key: 'hidden', label: '사이트에서 숨기기', sub: 'ORCID에 있어도 SCI(E) 목록에서 빼요', type: 'check' },
+    ],
+    badges: it => (it.image ? '' : '<span class="bd bd-warn">대표 사진 없음</span>')
+      + ((it.corresponding || []).length ? '' : '<span class="bd bd-soft">교신저자 미지정</span>')
+      + (!it._a && !it.hidden ? '<span class="bd bd-soft" title="저장하면 몇 분 뒤 자동으로 채워져요">자동 정보 기다리는 중</span>' : '')
+      + (OVK.some(k => it[k] != null) ? '<span class="bd bd-soft">정보 직접 고침</span>' : ''),
+    preview: (it, arr) => {
+      const t = effv(it, 'title'), au = effv(it, 'authors'), pub = effv(it, 'publisher'), d = effv(it, 'date'), j = ifOf(pub), num = sciNum(arr, it);
+      const cr = S.cr[it.id];
+      return '<div class="pv-row pv-paper">' + (it.image ? imgTag(it.image, 'pv-img', true) : '<div class="pv-img pv-noimg">사진 없음</div>') + '<div style="flex:1">'
+        + '<div class="pv-title">' + (num ? '<span class="pv-pnum">' + num + '</span>' : '')
+        + (t ? richClean(t, ['bold', 'italic', 'sub', 'sup']) : '<span class="pv-empty">' + (cr && cr.state === 'loading' ? '정보 불러오는 중…' : '제목 정보 없음') + '</span>') + '</div>'
+        + (au.length ? '<div class="pv-auth">' + au.map(a => { let h = esc(a); if (a.indexOf(ME) >= 0) h = '<strong><u>' + h + '</u></strong>'; return h + (isCor(it, a) ? '*' : ''); }).join(', ') + '</div>' : '')
+        + '<div class="pv-sub"><i>' + esc(pub || '학술지 정보 없음') + '</i>'
+        + (j ? ' <span class="pv-if">[IF: ' + esc(j.if) + ' (' + esc(j.quartile) + ')]</span>' : pub ? ' <span class="pv-noif">IF 미등록</span>' : '')
+        + (d ? ' · ' + esc(fmtDate(d)) : '') + ' · ' + esc(it.id) + '</div></div></div>';
+    },
+  },
+  journal: {
+    noun: '학술지', addAt: 'top',
+    fields: [
+      { key: 'name', label: '학술지 이름', type: 'text', raw: true, req: true, full: true, list: knownJournals, ph: '예: Journal of Building Engineering', hint: '논문 목록에 나오는 학술지 이름과 똑같이 써 주세요 (대소문자는 상관없어요).' },
+      { key: 'if', label: 'IF', type: 'text', raw: true, req: true, ph: '예: 8.1', warn: [/^\d+(\.\d+)?$/, '숫자만 써 주세요. 예: 8.1'] },
+      { key: 'quartile', label: '분위 (JCR)', type: 'text', raw: true, list: ['Q1', 'Q2', 'Q3', 'Q4'], ph: 'Q1' },
+    ],
+    blank: () => ({ name: '', if: '', quartile: 'Q1', _x: {} }),
+    preview: it => {
+      const n = papersIn(it.name);
+      return '<div><i style="font-weight:700">' + (esc(it.name) || '<span class="pv-empty">학술지 이름</span>') + '</i> <span class="pv-if">[IF: ' + esc(it.if) + ' (' + esc(it.quartile) + ')]</span>'
+        + '<div class="pv-sub">' + (n ? 'SCI(E) 논문 ' + n + '편에 배지가 붙어요' : '지금 목록에는 이 학술지 논문이 없어요') + '</div></div>';
+    },
+  },
 };
 
 const MENUS = [
@@ -691,8 +915,27 @@ const MENUS = [
     lists: d => d.groups.map((g, i) => ({ label: plain(g.title), get: () => d.groups[i].members, schema: 'member', group: i })) },
   { key: 'projects', label: '연구과제', file: '_data/research_projects.json', desc: '<b>Projects</b> 페이지예요. 위에 있을수록 먼저 보이고 번호는 자동이에요(맨 위가 가장 큰 번호).',
     lists: d => [{ label: null, get: () => d.items, schema: 'project' }] },
+  { key: 'sci', label: 'SCI(E) 논문', file: '_data/sources.yaml', yaml: true,
+    desc: '<b>Publications</b>의 SCI(E) 목록이에요. 논문은 ORCID에서 자동으로 들어오고, 여기서는 대표 사진·교신저자 같은 덧붙일 정보를 정해요.',
+    notice: '대표 사진·교신저자는 저장하고 1~3분 뒤 반영돼요. 정보 고치기·숨기기·DOI로 추가는 논문 자동 갱신을 한 번 거쳐서 5분쯤 걸려요. 순서는 출판일 순이라 바꿀 수 없어요.',
+    parse: sciParse, dump: sciDump,
+    needsCite: m => {               // 자동 갱신(cite.py)을 거쳐야 사이트에 보이는 변경인지
+      const sig = d => d.items.map(it => JSON.stringify([it.id, it.hidden].concat(OVK.map(k => (it[k] == null ? null : normText(it[k])))))).sort().join('\n');
+      return sig(m.doc) !== sig(m.base);
+    },
+    after: m => m.doc.items.forEach(it => { if (!it._a) crossref(it.id).then(() => { if (S.cur === 'sci' && M() === m) updateCard(it._k); }); }),
+    lists: d => [{ label: null, get: () => d.items, schema: 'sci' }] },
+  { key: 'journals', label: '학술지 IF', file: '_data/journals.yaml', yaml: true,
+    desc: 'SCI(E) 논문 옆에 빨간 글씨로 나오는 <b>[IF: 8.1 (Q1)]</b> 배지예요. 논문의 학술지 이름과 같은 이름이 있으면 배지가 붙어요.',
+    notice: 'IF는 매년 6월쯤(JCR 발표) 바뀌어요. 그때 숫자만 고치면 돼요. 저장하고 1~3분 뒤 반영돼요.',
+    parse: async data => {
+      await loadCites().catch(() => null);   // “논문 N편” 표시용 (못 불러와도 편집은 가능)
+      return { items: (Array.isArray(data) ? data : []).filter(isObj).map(x => ({ name: str(x.name), if: str(x.if), quartile: str(x.quartile), _x: restOf(x, ['name', 'if', 'quartile']) })) };
+    },
+    dump: doc => J_HEAD + yamlEntries(doc.items.map(it => Object.assign({ name: str(it.name).trim(), if: str(it.if).trim(), quartile: str(it.quartile).trim() }, it._x))),
+    lists: d => [{ label: null, get: () => d.items, schema: 'journal' }] },
   { key: 'pubs', label: '논문 (직접 입력)', file: '_data/pubs.json', desc: '<b>Publications</b>에서 직접 입력하는 목록이에요. 위에 있을수록 먼저 보이고 번호는 자동이에요.',
-    notice: 'SCI(E) 논문은 ORCID에서 매일 자동으로 갱신돼요. 여기서는 Under Review와 Scopus·국내·학회 논문만 고쳐요.',
+    notice: 'SCI(E) 논문은 ORCID에서 자동으로 들어와요. 대표 사진·교신저자는 ‘SCI(E) 논문’ 메뉴에서, 여기서는 Under Review와 Scopus·국내·학회 논문을 고쳐요.',
     lists: d => [
       { label: 'Under Review', get: () => d.under_review, schema: 'pubReview' },
       { label: 'Scopus', get: () => d.scopus, schema: 'pub' },
@@ -772,7 +1015,7 @@ function renderView() {
   let h = '<div class="head"><div><h1>' + esc(def.label) + '</h1><p>' + def.desc + '</p>'
     + '<div class="stats">' + (L.label ? esc(L.label) + ' · ' : '') + '전체 <b>' + arr.length + '</b>개' + (arr.some(x => 'hidden' in x) ? ' · 사이트에 보이는 것 <b>' + shown + '</b>개' : '') + '</div></div>'
     + '<div class="head-acts">' + (S.cur === 'team' ? '<button class="btn" type="button" data-act="groups">' + (S.grpEdit ? '그룹 관리 닫기' : '그룹 관리') + '</button>' : '')
-    + '<button class="btn pri" type="button" data-act="add">+ 새 ' + esc(sch.noun) + '</button></div></div>';
+    + '<button class="btn pri" type="button" data-act="add">' + esc(sch.addLabel || '+ 새 ' + sch.noun) + '</button></div></div>';
   if (def.notice) h += '<div class="notice">' + esc(def.notice) + '</div>';
   if (S.cur === 'team' && S.grpEdit) h += groupsHTML();
   const showFilter = arr.length > 12;
@@ -791,29 +1034,31 @@ function visibleItems(arr) {
   if (!q) return arr;
   return arr.filter(x => JSON.stringify(x, stripKeys).toLowerCase().indexOf(q) >= 0 || plain(Object.values(x).join(' ')).toLowerCase().indexOf(q) >= 0);
 }
-function badges(it) {
+function badges(it, sch) {
   const st = itemState(it);
   return (st === 'new' ? '<span class="bd bd-new">새 항목</span>' : st === 'mod' ? '<span class="bd bd-mod">수정됨</span>' : '')
-    + (it.hidden ? '<span class="bd bd-hid">숨김 · 사이트에 안 보임</span>' : '');
+    + (it.hidden ? '<span class="bd bd-hid">숨김 · 사이트에 안 보임</span>' : '')
+    + (sch && sch.badges ? sch.badges(it) : '');
 }
 function cardHTML(it, i, arr, sch) {
   const open = S.open === it._k, filtering = !!S.filter.trim();
   const canHide = sch.fields.some(f => f.key === 'hidden');
+  const canDel = sch.canDel ? sch.canDel(it) : true;
   return '<li class="card' + (it.hidden ? ' is-hidden' : '') + (open ? ' is-open' : '') + '" data-k="' + it._k + '">'
-    + '<div class="card-row"><div class="pv">' + sch.preview(it, arr) + '</div><div class="meta">' + badges(it) + '</div>'
+    + '<div class="card-row"><div class="pv">' + sch.preview(it, arr) + '</div><div class="meta">' + badges(it, sch) + '</div>'
     + '<div class="acts">'
     + (open ? '' : '<button class="btn sm" type="button" data-act="edit">수정</button>')
-    + '<button class="btn sm icon" type="button" data-act="up" title="위로" aria-label="위로 올리기"' + (i === 0 || filtering ? ' disabled' : '') + '>↑</button>'
-    + '<button class="btn sm icon" type="button" data-act="down" title="아래로" aria-label="아래로 내리기"' + (i === arr.length - 1 || filtering ? ' disabled' : '') + '>↓</button>'
+    + (sch.fixedOrder ? '' : '<button class="btn sm icon" type="button" data-act="up" title="위로" aria-label="위로 올리기"' + (i === 0 || filtering ? ' disabled' : '') + '>↑</button>'
+      + '<button class="btn sm icon" type="button" data-act="down" title="아래로" aria-label="아래로 내리기"' + (i === arr.length - 1 || filtering ? ' disabled' : '') + '>↓</button>')
     + (canHide ? '<button class="btn sm" type="button" data-act="hide">' + (it.hidden ? '보이기' : '숨기기') + '</button>' : '')
-    + '<button class="btn sm danger" type="button" data-act="del">삭제</button>'
+    + (canDel ? '<button class="btn sm danger" type="button" data-act="del">삭제</button>' : '')
     + '</div></div>' + (open ? editorHTML(it, sch) : '') + '</li>';
 }
 function renderList() {
   const list = $('#list'); if (!list) return;
   const L = curLists()[S.tab], arr = L.get(), sch = SCHEMA[L.schema];
   const items = visibleItems(arr);
-  if (!arr.length) { list.innerHTML = '<li class="empty">아직 없어요. 오른쪽 위 <b>+ 새 ' + esc(sch.noun) + '</b>을 눌러 보세요.</li>'; return; }
+  if (!arr.length) { list.innerHTML = '<li class="empty">아직 없어요. 오른쪽 위 <b>' + esc(sch.addLabel || '+ 새 ' + sch.noun) + '</b>을 눌러 보세요.</li>'; return; }
   if (!items.length) { list.innerHTML = '<li class="empty">“' + esc(S.filter) + '”와 맞는 항목이 없어요.</li>'; return; }
   list.innerHTML = items.map(it => cardHTML(it, arr.indexOf(it), arr, sch)).join('');
   if (S.open != null) fillEditor();
@@ -822,7 +1067,7 @@ function updateCard(k) {
   const card = $('.card[data-k="' + k + '"]'); if (!card) return;
   const L = curLists()[S.tab], arr = L.get(), sch = SCHEMA[L.schema], it = arr.find(x => x._k === k); if (!it) return;
   $('.pv', card).innerHTML = sch.preview(it, arr);
-  $('.meta', card).innerHTML = badges(it);
+  $('.meta', card).innerHTML = badges(it, sch);
   card.classList.toggle('is-hidden', !!it.hidden);
   const hb = $('[data-act="hide"]', card); if (hb) hb.textContent = it.hidden ? '보이기' : '숨기기';
 }
@@ -842,6 +1087,22 @@ const TOOLBTN = {
   bold: '<b>B</b> 굵게', italic: '<i>I</i> 기울임', underline: '<u>U</u> 밑줄', sub: 'x<sub>2</sub>', sup: 'x<sup>2</sup>',
   brackets: '「 」 넣기', award: '🏆 수상 배지', me: '<b><u>내 이름</u></b> 강조',
 };
+/* 교신저자 고르기: 지금 저자 목록(고친 저자 또는 자동 저자)에서 체크. 목록에 없는 이름은 따로 표시 */
+function corInner(it) {
+  const names = effv(it, 'authors'), sel = it.corresponding || [];
+  const all = names.concat(sel.filter(n => names.indexOf(n) < 0));
+  return (all.length ? all.map(n => {
+    const on = sel.indexOf(n) >= 0;
+    return '<label class="cor' + (on ? ' on' : '') + '"><input type="checkbox" data-cor value="' + esc(n) + '"' + (on ? ' checked' : '') + '>'
+      + (n.indexOf(ME) >= 0 ? '<u>' + esc(n) + '</u>' : esc(n)) + (names.indexOf(n) < 0 ? ' <small>저자 목록에 없음</small>' : '') + '</label>';
+  }).join('') : '<span class="hint" style="margin:0">저자 정보가 아직 없어요.</span>')
+    + '<button type="button" class="btn xs" data-coradd="1">+ 이름 직접 입력</button>';
+}
+function ifHint(pub) {
+  if (!str(pub).trim()) return '';
+  const j = ifOf(pub);
+  return j ? 'IF 배지: [IF: ' + esc(j.if) + ' (' + esc(j.quartile) + ')]' : '이 학술지는 ‘학술지 IF’ 목록에 없어서 IF 배지가 안 붙어요.';
+}
 function fieldHTML(f, it) {
   const id = 'f-' + f.key;
   const lab = '<label class="lb" for="' + id + '">' + esc(f.label) + (f.opt ? ' <em class="opt">' + esc(f.opt) + '</em>' : '') + '</label>';
@@ -850,7 +1111,8 @@ function fieldHTML(f, it) {
   const warn = f.warn ? '<p class="warn-line" data-w="' + f.key + '" hidden>' + esc(f.warn[1]) + '</p>' : '';
   switch (f.type) {
     case 'text': {
-      const dl = f.list ? '<datalist id="dl-' + f.key + '">' + f.list.map(o => '<option value="' + esc(o) + '">').join('') + '</datalist>' : '';
+      const opts = typeof f.list === 'function' ? f.list() : f.list;
+      const dl = opts ? '<datalist id="dl-' + f.key + '">' + opts.map(o => '<option value="' + esc(o) + '">').join('') + '</datalist>' : '';
       const input = '<input id="' + id + '" class="in" data-f="' + f.key + '" value="' + esc(f.raw ? str(v) : unesc(v)) + '" placeholder="' + esc(f.ph || '') + '" autocomplete="off"' + (f.list ? ' list="dl-' + f.key + '"' : '') + '>';
       return wrap(lab + (f.btn ? '<div class="row2">' + input + '<button type="button" class="btn sm" data-fill="' + f.key + '">' + esc(f.btn[0]) + '</button></div>' : input) + dl + warn + (f.hint ? '<p class="hint">' + esc(f.hint) + '</p>' : ''));
     }
@@ -874,7 +1136,7 @@ function fieldHTML(f, it) {
     case 'image': {
       const p = str(v);
       return wrap('<span class="lb">' + esc(f.label) + (f.opt ? ' <em class="opt">' + esc(f.opt) + '</em>' : '') + '</span><div class="imgf">'
-        + (p ? imgTag(p, '', !!f.thumb) : '<div class="noimg">사진 없음</div>')
+        + (p ? imgTag(p, f.contain ? 'contain' : '', !!f.thumb) : '<div class="noimg">사진 없음</div>')
         + '<div class="col"><button type="button" class="btn sm" data-pick="' + f.key + '">' + (p ? '사진 바꾸기' : '사진 올리기') + '</button>'
         + (p ? '<button type="button" class="btn sm danger" data-clear="' + f.key + '">사진 빼기</button>' : '')
         + '<div class="path">' + esc(p) + '</div></div></div>');
@@ -897,7 +1159,29 @@ function fieldHTML(f, it) {
         + '<div><button type="button" class="btn sm" data-vadd="' + f.key + '">+ 영상 추가</button></div></div>');
     }
     case 'lines':
-      return wrap(lab + '<textarea id="' + id + '" class="in" data-f="' + f.key + '" rows="3" placeholder="한 줄에 하나씩">' + esc((v || []).map(unesc).join('\n')) + '</textarea>');
+      return wrap(lab + '<textarea id="' + id + '" class="in" data-f="' + f.key + '" rows="3" placeholder="한 줄에 하나씩">' + esc((v || []).map(f.raw ? str : unesc).join('\n')) + '</textarea>');
+    case 'info':
+      return wrap(f.html(it));
+    case 'sect':
+      return wrap('<div class="sect"><b>' + esc(f.text) + '</b>' + (f.sub ? '<p class="hint">' + esc(f.sub) + '</p>' : '') + '</div>');
+    case 'cor':
+      return wrap('<span class="lb">' + esc(f.label) + (f.opt ? ' <em class="opt">' + esc(f.opt) + '</em>' : '') + '</span><div class="cors" data-corbox="1">' + corInner(it) + '</div>');
+    case 'ov': {
+      /* 자동으로 가져온 정보 고치기: 칸에는 지금 값(고친 값 또는 자동 값)을 보여 주고, 자동 값과 다를 때만 고친 값으로 저장 */
+      const has = v != null, val = has ? v : autoVal(it, f.key);
+      const wasOv = !!(S.snap && S.snap[f.key] != null);
+      const opts = typeof f.list === 'function' ? f.list() : f.list;
+      const head = '<div class="ov-head"><label class="lb" for="' + id + '">' + esc(f.label) + (f.opt ? ' <em class="opt">' + esc(f.opt) + '</em>' : '') + '</label>'
+        + '<span class="ov-flag" data-ovb="' + f.key + '"' + (has ? '' : ' hidden') + '><span class="bd bd-mod">직접 고침</span><button type="button" class="btn xs" data-ovreset="' + f.key + '">원래대로</button></span></div>';
+      let input;
+      if (f.kind === 'lines') input = '<textarea id="' + id + '" class="in" data-f="' + f.key + '" rows="' + Math.max(3, Math.min(9, val.length + 1)) + '" placeholder="한 줄에 한 명">' + esc(val.join('\n')) + '</textarea>';
+      else if (f.kind === 'date') input = '<input id="' + id + '" class="in" type="date" data-f="' + f.key + '" value="' + esc(/^\d{4}-\d{2}-\d{2}$/.test(val) ? val : '') + '">';
+      else input = '<input id="' + id + '" class="in" data-f="' + f.key + '" value="' + esc(val) + '" autocomplete="off"' + (opts ? ' list="dl-' + f.key + '"' : '') + '>'
+        + (opts ? '<datalist id="dl-' + f.key + '">' + opts.map(o => '<option value="' + esc(o) + '">').join('') + '</datalist>' : '');
+      const back = !has && wasOv ? '<p class="hint">저장하면 자동으로 가져온 원래 정보로 돌아가요 (몇 분 뒤 반영).</p>' : '';
+      const ifh = f.key === 'publisher' ? '<p class="hint" data-ifh="1">' + ifHint(val) + '</p>' : '';
+      return wrap(head + input + back + ifh);
+    }
     case 'kv': case 'pairs': {
       const arr = v || [];
       const a = f.type === 'kv' ? ['label', 'value'] : ['en', 'ko'];
@@ -950,7 +1234,8 @@ function normalizeItem(it, sch) {
   sch.fields.forEach(f => {
     const v = it[f.key];
     if (f.type === 'text' || f.type === 'area') it[f.key] = f.raw ? str(v).trim() : escText(unesc(v).replace(/\s+/g, ' ').trim());
-    if (f.type === 'lines') it[f.key] = (v || []).map(x => escText(unesc(x).trim())).filter(Boolean);
+    if (f.type === 'lines') it[f.key] = (v || []).map(x => (f.raw ? str(x).trim() : escText(unesc(x).trim()))).filter(Boolean);
+    if (f.type === 'ov' && v != null && JSON.stringify(v) !== JSON.stringify(S.snap ? S.snap[f.key] : null)) { const nv = normText(v); it[f.key] = nv.length ? nv : null; }
     if (f.type === 'kv' || f.type === 'pairs') {
       const a = f.type === 'kv' ? ['label', 'value'] : ['en', 'ko'];
       it[f.key] = (v || []).map(r => { const o = {}; o[a[0]] = escText(unesc(r[a[0]]).trim()); o[a[1]] = escText(unesc(r[a[1]]).trim()); return o; }).filter(r => r[a[0]] || r[a[1]]);
@@ -965,7 +1250,7 @@ function openEditor(k, isNew) {
   const card = $('.card[data-k="' + k + '"]');
   if (card) {
     card.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-    const target = $('.ed .rt, .ed input.in, .ed textarea', card);
+    const target = curSchema().noFocus ? null : $('.ed .rt, .ed input.in, .ed textarea', card);
     if (target) target.focus();
   }
 }
@@ -995,7 +1280,32 @@ function cancelEditor() {
   S.open = null; S.snap = null; S.isNew = false;
   renderView(); afterChange();
 }
+/* SCI(E): DOI로 논문 추가 → Crossref로 있는 DOI인지 확인 (없는 DOI가 들어가면 자동 갱신 전체가 멈춤) */
+async function sciAdd() {
+  if (S.open != null && !closeEditor(true)) return;
+  const raw = (window.prompt('추가할 논문의 DOI를 붙여넣어 주세요.\n예: 10.1016/j.istruc.2026.112818 또는 https://doi.org/10.1016/...') || '').trim();
+  if (!raw) return;
+  const doi = raw.replace(/^(?:https?:\/\/(?:dx\.)?doi\.org\/|doi:\s*)/i, '').trim();
+  if (!/^10\.\d{4,9}\/\S+$/.test(doi)) { toast('DOI 모양이 아니에요. 10. 으로 시작하는 값을 넣어 주세요.'); return; }
+  const id = 'doi:' + doi.toLowerCase();
+  const menu = S.cur, m = M(), arr = curLists()[S.tab].get();
+  const dup = arr.find(x => x.id.toLowerCase() === id);
+  if (dup) { toast('이미 목록에 있는 논문이에요.'); S.filter = ''; renderList(); openEditor(dup._k); return; }
+  toast('DOI 확인하는 중…');
+  const cr = await crossref(id);
+  if (S.cur !== menu || M() !== m) return;
+  if (cr.state === 'missing') { delete S.cr[id]; toast('이 DOI를 찾을 수 없어요. 다시 확인해 주세요: ' + doi); return; }
+  const it = sciItem(id, null, null, -1);
+  it._k = S.key++;
+  arr.unshift(it);
+  S.filter = '';
+  renderView();
+  openEditor(it._k, true);
+  afterChange();
+  toast(cr.state === 'ok' ? '추가했어요. 대표 사진과 교신저자를 정하고 저장하세요.' : 'DOI를 미리 확인하지 못했어요. 맞는 DOI인지 한 번 더 확인해 주세요.');
+}
 function addNew() {
+  if (curSchema().addFn) { curSchema().addFn(); return; }
   if (S.open != null && !closeEditor(true)) return;
   if (S.filter) { S.filter = ''; }
   const L = curLists()[S.tab], sch = SCHEMA[L.schema], it = sch.blank();
@@ -1032,7 +1342,17 @@ function onField(el) {
   else if (f.type === 'check') it[f.key] = el.checked;
   else if (f.type === 'icon') { const v = el.value.trim(); if (v) { it[f.key] = escText(v); $$('.ed .chip').forEach(c => c.classList.remove('on')); } }
   else if (f.type === 'rich') { it[f.key] = richClean(el.innerHTML, f.tools); if (plain(it[f.key])) showWarn(f.key, false); }
-  else if (f.type === 'lines') it[f.key] = el.value.split('\n').map(escText);
+  else if (f.type === 'lines') it[f.key] = el.value.split('\n').map(f.raw ? str : escText);
+  else if (f.type === 'ov') {
+    const nv = f.kind === 'lines' ? el.value.split('\n').map(x => x.trim()).filter(Boolean) : el.value.trim();
+    const empty = f.kind === 'lines' ? !nv.length : !nv;
+    const had = !!(S.snap && S.snap[f.key] != null);
+    it[f.key] = empty || (!had && sameVal(nv, autoVal(it, f.key))) ? null : nv;   // 비우거나 자동 값과 같으면 = 고치지 않음
+    const flag = $('.ed [data-ovb="' + f.key + '"]'); if (flag) flag.hidden = it[f.key] == null;
+    if (f.key === 'authors') { const box = $('.ed [data-corbox]'); if (box) box.innerHTML = corInner(it); }
+    if (f.key === 'publisher') { const h = $('.ed [data-ifh]'); if (h) h.innerHTML = ifHint(effv(it, 'publisher')); }
+  }
+  if (sch.relist && f.key === 'hidden') { renderList(); afterChange(); return; }
   updateCard(it._k); afterChange();
 }
 function runCmd(cmd, rt, f) {
@@ -1088,21 +1408,30 @@ function pickFiles(accept, multiple) {
 }
 
 /* ======================= 불러오기 · 저장 · 반영 ======================= */
-async function loadMenu(key, force) {
-  const def = menuDef(key);
-  if (S.menus[key] && S.menus[key].loaded && !force) return;
-  S.menus[key] = { loaded: false };
+function loadMenu(key, force) {
+  const def = menuDef(key), old = S.menus[key];
+  if (old && !force && (old.loaded || old.p)) return old.p || Promise.resolve();
+  const st = S.menus[key] = { loaded: false };
   if (S.cur === key) renderView();
-  try {
-    const f = await gh(REPO + '/contents/' + encPath(def.file) + '?ref=' + CFG.branch);
-    const doc = JSON.parse(fromB64(f.content));
-    def.lists(doc);                   // 형식 확인 (목록이 없으면 여기서 오류)
-    keyAll(doc, def);
-    S.menus[key] = { loaded: true, doc, base: clone(doc), sha: f.sha };
-  } catch (e) {
-    S.menus[key] = { loaded: false, error: e instanceof SyntaxError || e instanceof TypeError ? def.file + ' 파일 형식이 맞지 않아요. Claude에게 알려 주세요.' : e.status === 404 ? '저장소에 ' + def.file + ' 파일이 없어요.' : errText(e) };
-  }
-  if (S.cur === key) { renderView(); renderNav(); }
+  st.p = (async () => {
+    let next;
+    try {
+      const f = await gh(REPO + '/contents/' + encPath(def.file) + '?ref=' + CFG.branch);
+      const text = fromB64(f.content);
+      const doc = def.yaml ? await def.parse(yamlLoad(text), force) : JSON.parse(text);
+      def.lists(doc);                 // 형식 확인 (목록이 없으면 여기서 오류)
+      keyAll(doc, def);
+      next = { loaded: true, doc, base: clone(doc), sha: f.sha };
+    } catch (e) {
+      const bad = !e || typeof e.status !== 'number';     // GitHub 오류가 아니면 파일 내용 문제
+      next = { loaded: false, error: e && e.status === -1 ? '파일 읽기 도구(js-yaml)를 못 불러왔어요. 새로고침(Ctrl+F5) 해 보세요.' : bad ? def.file + ' 파일 형식이 맞지 않아요. Claude에게 알려 주세요.' : e.status === 404 ? '저장소에 ' + def.file + ' 파일이 없어요.' : errText(e) };
+    }
+    if (S.menus[key] !== st) return;   // 그사이 다시 불러오기가 시작됨
+    S.menus[key] = next;
+    if (next.loaded && def.after) def.after(next);
+    if (S.cur === key) { renderView(); renderNav(); }
+  })();
+  return st.p;
 }
 function collectPaths(doc, set) {
   JSON.stringify(doc, (k, v) => { if (typeof v === 'string' && S.uploads.has(v)) set.add(v); return v; });
@@ -1117,9 +1446,10 @@ async function saveAll() {
     const files = [], used = new Set(), pending = [];
     dirty.forEach(d => {
       const m = S.menus[d.key];
-      files.push({ path: d.file, content: JSON.stringify(m.doc, stripKeys, 2) + '\n', encoding: 'utf-8', expect: m.sha });
+      files.push({ path: d.file, content: d.dump ? d.dump(m.doc) : JSON.stringify(m.doc, stripKeys, 2) + '\n', encoding: 'utf-8', expect: m.sha });
       collectPaths(m.doc, used);
     });
+    const cite = dirty.some(d => d.needsCite && d.needsCite(S.menus[d.key]));
     used.forEach(p => {
       const up = S.uploads.get(p);
       if (up.saved) return;
@@ -1134,7 +1464,7 @@ async function saveAll() {
     pending.forEach(up => { up.saved = true; up.b64 = null; up.thumbB64 = null; });
     S.saving = false;
     renderView(); renderNav();
-    trackDeploy(r.commit);
+    trackDeploy(r.commit, cite);
   } catch (e) {
     S.saving = false; renderBar();
     if (e.status === 401) { showLogin('토큰이 만료됐어요. 새 토큰으로 다시 연결하면 고친 내용 그대로 저장할 수 있어요.'); return; }
@@ -1147,32 +1477,52 @@ async function saveAll() {
   }
 }
 let tick = null;
-async function trackDeploy(sha) {
-  const d = S.deploy = { sha, phase: 'waiting', t0: Date.now(), url: null };
+/* 저장 뒤 배포 확인. cite=true면 그다음 “논문 자동 갱신(on-push) → 한 번 더 배포”까지 기다림 */
+const BAD_END = ['failure', 'timed_out', 'startup_failure', 'cancelled'];
+async function trackDeploy(sha, cite) {
+  const d = S.deploy = { sha, phase: 'waiting', t0: Date.now(), url: null, cite: !!cite };
   clearInterval(tick);
   tick = setInterval(() => { if (S.deploy === d && !anyDirty()) renderBar(); }, 1000);
   renderBar();
-  for (let n = 0; n < 75 && S.deploy === d; n++) {
+  for (let n = 0; n < 120 && S.deploy === d; n++) {
     await sleep(n === 0 ? 4000 : 8000);
     if (S.deploy !== d) break;
+    if (d.phase !== 'citing' && n >= 75) break;
     try {
       const r = await gh(REPO + '/actions/runs?head_sha=' + sha + '&per_page=30');
       const all = r.workflow_runs || [];
       const pages = all.filter(x => x.path === CFG.deployWorkflow);
+      if (d.phase === 'citing') {
+        const push = all.find(x => /\/on-push\.ya?ml$/.test(x.path || ''));
+        if (push && push.status === 'completed' && push.conclusion !== 'success') { d.phase = 'citefail'; d.url = push.html_url; break; }
+        const wr = pages.filter(x => x.event === 'workflow_run');
+        if (wr.some(x => x.status === 'completed' && x.conclusion === 'success')) { d.phase = 'done'; d.url = wr[0].html_url; break; }
+        const badWr = wr.find(x => x.status === 'completed' && BAD_END.indexOf(x.conclusion) >= 0);
+        if (badWr && !wr.some(x => x.status !== 'completed')) { d.phase = 'failed'; d.url = badWr.html_url; break; }
+        d.url = (wr.find(x => x.status !== 'completed') || push || {}).html_url || d.url;
+        continue;
+      }
       const main = pages.filter(x => x.event !== 'workflow_run');
       const pick = main.length ? main : pages;
-      if (pick.some(x => x.status === 'completed' && x.conclusion === 'success')) { d.phase = 'done'; d.url = pick[0].html_url; break; }
+      if (pick.some(x => x.status === 'completed' && x.conclusion === 'success')) {
+        d.url = pick[0].html_url;
+        if (d.cite) { d.phase = 'citing'; d.t1 = Date.now(); renderBar(); continue; }
+        d.phase = 'done'; break;
+      }
       const active = pick.find(x => x.status !== 'completed');
       if (active) { d.phase = 'building'; d.url = active.html_url; continue; }
-      const bad = pick.find(x => ['failure', 'timed_out', 'startup_failure', 'cancelled'].indexOf(x.conclusion) >= 0);
+      const bad = pick.find(x => BAD_END.indexOf(x.conclusion) >= 0);
       if (bad && !all.some(x => x.status !== 'completed')) { d.phase = 'failed'; d.url = bad.html_url; break; }
     } catch (e) {
       if (e.status === 403 || e.status === 404) { d.phase = 'unknown'; break; }
     }
   }
   if (S.deploy === d) {
-    if (d.phase === 'waiting' || d.phase === 'building') d.phase = 'slow';
+    if (d.phase === 'waiting' || d.phase === 'building' || d.phase === 'citing') d.phase = 'slow';
     clearInterval(tick); renderBar();
+    /* 자동 갱신이 끝났으면 SCI 목록을 새로 불러와서 바뀐 정보를 보여 줌 (고치는 중이면 그대로 둠) */
+    const m = S.menus.sci;
+    if (d.cite && d.phase === 'done' && m && m.loaded && !isDirty('sci') && !(S.cur === 'sci' && S.open != null)) loadMenu('sci', true);
   }
 }
 function renderBar() {
@@ -1194,7 +1544,9 @@ function renderBar() {
   const link = (href, label) => '<a class="btn sm" href="' + esc(href) + '" target="_blank" rel="noopener">' + label + '</a>';
   const close = '<button class="btn sm icon" type="button" data-bar="close" aria-label="닫기">×</button>';
   if (d.phase === 'waiting' || d.phase === 'building') bar.innerHTML = '<div class="bar-msg"><span class="spin"></span><div>저장 완료 · 사이트에 반영하는 중… <b>' + clock + '</b><small>보통 1~3분 걸려요. 이 창을 닫아도 반영은 계속돼요.</small></div></div>';
-  else if (d.phase === 'done') { bar.classList.add('is-ok'); bar.innerHTML = '<div class="bar-msg"><span class="ok">✓</span><div>사이트에 반영됐어요<small>홈페이지에서 안 보이면 새로고침(Ctrl+F5) 해 보세요.</small></div></div>' + link(CFG.site, '홈페이지에서 확인 ↗') + close; }
+  else if (d.phase === 'citing') bar.innerHTML = '<div class="bar-msg"><span class="spin"></span><div>1차 반영 완료 · 논문 정보 자동 갱신 중… <b>' + clock + '</b><small>사진·교신저자는 이미 반영됐어요. 고친 정보·숨기기·새 논문은 보통 3~5분 더 걸려요. 창을 닫아도 계속돼요.</small></div></div>' + link(CFG.site + 'publication/', '홈페이지에서 확인 ↗');
+  else if (d.phase === 'citefail') { bar.classList.add('is-bad'); bar.innerHTML = '<div class="bar-msg"><span class="bad">!</span><div>논문 자동 갱신 작업이 실패했어요<small>저장과 사진·교신저자 반영은 됐어요. 방금 DOI로 추가한 논문이 있으면 DOI가 맞는지 확인하고, 자세히 보기 링크를 Claude에게 보내 주세요.</small></div></div>' + link(d.url, '자세히 보기 ↗') + close; }
+  else if (d.phase === 'done') { bar.classList.add('is-ok'); bar.innerHTML = '<div class="bar-msg"><span class="ok">✓</span><div>' + (d.cite ? '논문 정보까지 모두 반영됐어요' : '사이트에 반영됐어요') + '<small>홈페이지에서 안 보이면 새로고침(Ctrl+F5) 해 보세요.</small></div></div>' + link(CFG.site + (d.cite ? 'publication/' : ''), '홈페이지에서 확인 ↗') + close; }
   else if (d.phase === 'failed') { bar.classList.add('is-bad'); bar.innerHTML = '<div class="bar-msg"><span class="bad">!</span><div>사이트 반영에 실패했어요<small>저장은 됐어요. 자세히 보기 링크를 Claude에게 보내 주세요.</small></div></div>' + link(d.url, '자세히 보기 ↗') + close; }
   else if (d.phase === 'slow') bar.innerHTML = '<div class="bar-msg"><div>반영이 평소보다 오래 걸려요<small>저장은 됐어요. 잠시 뒤 홈페이지를 확인해 보세요.</small></div></div>' + link(d.url || 'https://github.com/' + CFG.owner + '/' + CFG.repo + '/actions', '진행 상황 보기 ↗') + close;
   else { bar.classList.add('is-ok'); bar.innerHTML = '<div class="bar-msg"><span class="ok">✓</span><div>저장했어요<small>보통 1~3분 뒤 홈페이지에 반영돼요.</small></div></div>' + link(CFG.site, '홈페이지 열기 ↗') + close; }
@@ -1274,6 +1626,7 @@ $('#logout').addEventListener('click', () => {
   if (anyDirty() && !window.confirm('저장 안 된 변경사항이 있어요. 그래도 로그아웃할까요?')) return;
   dropToken();
   Object.assign(S, { token: null, user: null, menus: {}, cur: null, open: null, snap: null, isNew: false, deploy: null });
+  AUX.cites = null; AUX.citesP = null;
   renderBar(); showLogin();
 });
 
@@ -1311,6 +1664,16 @@ view.addEventListener('click', async e => {
   }
   const vdel = t.closest('[data-vdel]');
   if (vdel) { const it = openItem(); it.videos.splice(Number(vdel.dataset.vdel), 1); rerenderEditor(); return; }
+  const ovr = t.closest('[data-ovreset]');
+  if (ovr) { const it = openItem(); it[ovr.dataset.ovreset] = null; rerenderEditor(); return; }
+  const cadd = t.closest('[data-coradd]');
+  if (cadd) {
+    const it = openItem(), name = (window.prompt('교신저자 이름 (논문에 나온 그대로, 예: Dong-Hee Son)') || '').trim();
+    if (!name) return;
+    it.corresponding = it.corresponding || [];
+    if (it.corresponding.indexOf(name) < 0) it.corresponding.push(name);
+    rerenderEditor(); return;
+  }
   const rop = t.closest('[data-rop]');
   if (rop) {
     const it = openItem(), key = rop.closest('[data-rows]').dataset.rows, f = curSchema().fields.find(x => x.key === key);
@@ -1341,7 +1704,12 @@ view.addEventListener('click', async e => {
   if (act === 'edit') openEditor(k);
   else if (act === 'up') moveItem(k, -1);
   else if (act === 'down') moveItem(k, 1);
-  else if (act === 'hide') { it.hidden = !it.hidden; const box = $('.ed [data-f="hidden"]', card); if (box) box.checked = it.hidden; updateCard(k); afterChange(); }
+  else if (act === 'hide') {
+    it.hidden = !it.hidden;
+    if (curSchema().relist) { renderList(); afterChange(); return; }
+    const box = $('.ed [data-f="hidden"]', card); if (box) box.checked = it.hidden;
+    updateCard(k); afterChange();
+  }
   else if (act === 'del') removeItem(k);
   else if (act === 'done') closeEditor(true);
   else if (act === 'cancel') cancelEditor();
@@ -1358,6 +1726,12 @@ view.addEventListener('change', e => {
   const t = e.target;
   if (t.matches('select[data-gf]')) { const g = M().doc.groups[Number(t.closest('[data-g]').dataset.g)]; g.layout = t.value; afterChange(); return; }
   if (t.matches('[data-f="hidden"], [data-f="ongoing"], select[data-f]')) { onField(t); return; }
+  if (t.matches('[data-cor]')) {
+    const it = openItem(); if (!it) return;
+    it.corresponding = $$('.ed [data-cor]').filter(c => c.checked).map(c => c.value);
+    t.closest('.cor').classList.toggle('on', t.checked);
+    updateCard(it._k); afterChange(); return;
+  }
   if (t.matches('[data-move]')) {
     const it = openItem(), from = curLists()[S.tab].get(), to = M().doc.groups[Number(t.value)].members;
     if (!it || from === to) return;
@@ -1416,7 +1790,7 @@ window.addEventListener('beforeunload', e => { if (anyDirty()) { e.preventDefaul
   }
 })();
 
-window.__sasslAdmin = { richClean, S, MENUS, SCHEMA };   // 점검용
+window.__sasslAdmin = { richClean, S, MENUS, SCHEMA, AUX, yamlLoad, sciDump };   // 점검용
 })();
 </script>
 </body>

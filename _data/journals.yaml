@@ -1,3 +1,6 @@
+# 학술지 IF 배지 — SCI(E) 논문 옆 빨간 글씨 [IF: 8.1 (Q1)]. 관리자 페이지(/sassl/admin/#journals)에서 고쳐요
+#  · name이 논문의 학술지 이름과 같으면(대소문자 무시) 배지가 붙어요
+
 - name: "Buildings"
   if: "3.4"
   quartile: "Q2"

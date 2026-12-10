@@ -136,14 +136,19 @@
         {% endif %}
         tabindex="0">
 
-        {% assign cor_name = source_entry.corresponding %}
+        {%- comment -%} 교신저자(*): _data/sources.yaml의 corresponding (관리자 페이지에서 고름) · 한 명이면 이름, 여러 명이면 목록 {%- endcomment %}
+        {% assign cor_names = source_entry.corresponding %}
 
         {% for author in citation.authors %}
           {%- assign display_name = author -%}
           {%- if author contains "Dong-Hee Son" -%}
             {%- assign display_name = "<strong><u>" | append: author | append: "</u></strong>" -%}
           {%- endif -%}
-          {%- if cor_name and author contains cor_name -%}
+          {%- assign is_cor = false -%}
+          {%- for cor_name in cor_names -%}
+            {%- if cor_name != "" and author contains cor_name -%}{%- assign is_cor = true -%}{%- endif -%}
+          {%- endfor -%}
+          {%- if is_cor -%}
             {%- assign display_name = display_name | append: "*" -%}
           {%- endif -%}
           {{ display_name }}{% unless forloop.last %}, {% endunless %}
