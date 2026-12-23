@@ -21,6 +21,21 @@
           ],
           "note": "",
           "hidden": false
+        },
+        {
+          "name": "정민경",
+          "name_en": "Jung, Minkyung",
+          "photo": "images/team/20261223-kq8gl8.jpg",
+          "role": "M.S. Student",
+          "details": [
+            {
+              "label": "Email",
+              "value": "alsrudwjddoli@naver.com"
+            }
+          ],
+          "research": [],
+          "note": "",
+          "hidden": false
         }
       ]
     },
@@ -41,7 +56,7 @@
           ],
           "research": [],
           "note": "",
-          "hidden": false
+          "hidden": true
         },
         {
           "name": "박채영",
@@ -56,7 +71,7 @@
           ],
           "research": [],
           "note": "",
-          "hidden": false
+          "hidden": true
         },
         {
           "name": "정민경",
@@ -71,7 +86,7 @@
           ],
           "research": [],
           "note": "",
-          "hidden": false
+          "hidden": true
         },
         {
           "name": "허진영",
@@ -86,7 +101,7 @@
           ],
           "research": [],
           "note": "",
-          "hidden": false
+          "hidden": true
         },
         {
           "name": "황해원",
@@ -101,7 +116,7 @@
           ],
           "research": [],
           "note": "",
-          "hidden": false
+          "hidden": true
         }
       ]
     },
@@ -122,7 +137,7 @@
           ],
           "research": [],
           "note": "",
-          "hidden": false
+          "hidden": true
         },
         {
           "name": "금승우",
@@ -137,7 +152,7 @@
           ],
           "research": [],
           "note": "",
-          "hidden": false
+          "hidden": true
         },
         {
           "name": "백종우",
@@ -152,7 +167,7 @@
           ],
           "research": [],
           "note": "",
-          "hidden": false
+          "hidden": true
         },
         {
           "name": "손현우",
@@ -167,7 +182,7 @@
           ],
           "research": [],
           "note": "",
-          "hidden": false
+          "hidden": true
         },
         {
           "name": "조현민",
@@ -182,7 +197,7 @@
           ],
           "research": [],
           "note": "",
-          "hidden": false
+          "hidden": true
         }
       ]
     },
