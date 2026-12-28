@@ -2,8 +2,8 @@
   "about": "Publications 페이지에서 직접 입력하는 논문 목록입니다(SCI(E)는 ORCID에서 자동). 관리자 페이지(labhomepage.github.io/sassl/admin/)에서 편집하세요. 위에 있을수록 먼저 보이고 번호는 자동입니다.",
   "under_review": [
     {
-      "text": "<strong><u>Son, D. H.</u></strong>, Lee, M. S., Choi, C. S., Lee, J., Bae, B. I.* (2026). Horizontal Shear Strength of Composite Concrete Beams under Positive and Negative Bending Moments. <em>Engineering Structures</em>",
-      "if": "IF: 7.6 (Q1)",
+      "text": "<strong><u>Son, D. H.</u></strong>, Lee, M. S., Choi, C. S., Lee, J., Bae, B. I.* (2026). Horizontal Shear Strength of Composite Concrete Beams under Positive and Negative Bending Moments. <em>Structures</em>",
+      "if": "IF: 4.9 (Q1)",
       "status": "Under Review"
     },
     {
